@@ -14,7 +14,7 @@ flowchart LR
     subgraph data["Подготовка данных DATA-01"]
         raw[("CSV и локальный DVC-кэш")]
         audit["Аудит CSV и окон imu-window-v1"]
-        split["Разбиение group-split-v1 по сессиям"]
+        split["Разбиение group-split-v2 по сессиям"]
         report[("Аудит, версия источника и SHA-256")]
         manifest[("DVC: манифест split")]
         reject["Остановка и диагностика входа"]

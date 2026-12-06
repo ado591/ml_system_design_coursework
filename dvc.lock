@@ -18,12 +18,12 @@ stages:
       size: 2538
     - path: src/imu_surface/data_split.py
       hash: md5
-      md5: 845e8fcb9f40f1c0f00cf159508e10ff
-      size: 2645
+      md5: 8054328a286553b270586fc5299dd195
+      size: 3048
     - path: src/imu_surface/prepare_data.py
       hash: md5
-      md5: 4e2a44f7d41f03f57ce9c993f9f12afe
-      size: 13383
+      md5: eb59a0e32592973dd70ca7d5cf06c612
+      size: 13870
     - path: uv.lock
       hash: md5
       md5: 6d2f4343673ffff51634eb76f1608972
@@ -34,3 +34,38 @@ stages:
       md5: bfdd09ea2f085ea4937ad28335d6a7e0.dir
       size: 789
       nfiles: 1
+  prepare:
+    cmd: uv run --locked --group data python -m imu_surface.prepare_data prepare
+      --source career-con-2019
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: c010c1dd2a2c302f53fa2e2434c4568d.dir
+      size: 98672037
+      nfiles: 4
+    - path: pyproject.toml
+      hash: md5
+      md5: 18622e394205bf490af0b2211549dc63
+      size: 751
+    - path: src/imu_surface/data_contract.py
+      hash: md5
+      md5: 81a17d6f2119c90ce64397c563a6a897
+      size: 2538
+    - path: src/imu_surface/data_split.py
+      hash: md5
+      md5: 8054328a286553b270586fc5299dd195
+      size: 3048
+    - path: src/imu_surface/prepare_data.py
+      hash: md5
+      md5: eb59a0e32592973dd70ca7d5cf06c612
+      size: 13870
+    - path: uv.lock
+      hash: md5
+      md5: 6d2f4343673ffff51634eb76f1608972
+      size: 166286
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: a6c33ae7c68cb257dcc6ef897dd7ee74.dir
+      size: 325712
+      nfiles: 2

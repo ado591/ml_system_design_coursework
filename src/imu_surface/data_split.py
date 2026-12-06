@@ -6,7 +6,7 @@ from random import Random
 
 from imu_surface.data_contract import DataContractError
 
-SPLIT_VERSION = "group-split-v1"
+SPLIT_VERSION = "group-split-v2"
 SPLIT_SEED = 42
 CANDIDATES = 4096
 PARTITIONS = ("train", "validation", "holdout")
@@ -19,7 +19,9 @@ class Label:
     surface: str
 
 
-def assign_groups(labels: dict[int, Label]) -> dict[int, str]:
+def assign_groups(
+    labels: dict[int, Label], *, train_only_surface: str | None = None
+) -> dict[int, str]:
     by_group = defaultdict(Counter)
     for label in labels.values():
         by_group[label.group_id][label.surface] += 1
@@ -27,10 +29,12 @@ def assign_groups(labels: dict[int, Label]) -> dict[int, str]:
     total = Counter(label.surface for label in labels.values())
     if len(groups) < len(PARTITIONS):
         raise DataContractError("at least three distinct labelled groups are required")
+    group_support = Counter(surface for counts in by_group.values() for surface in counts)
+    evaluation_classes = total.keys() - {train_only_surface}
+    if train_only_surface is not None and group_support[train_only_surface] != 1:
+        raise DataContractError("the train-only exception requires exactly one recording group")
     scarce = sorted(
-        surface
-        for surface in total
-        if sum(surface in counts for counts in by_group.values()) < len(PARTITIONS)
+        surface for surface in evaluation_classes if group_support[surface] < len(PARTITIONS)
     )
     if scarce:
         raise DataContractError(f"classes occur in fewer than three groups: {', '.join(scarce)}")
@@ -51,7 +55,9 @@ def assign_groups(labels: dict[int, Label]) -> dict[int, str]:
         for group_slice, tally in zip(slices, counts, strict=True):
             for group in group_slice:
                 tally.update(by_group[group])
-        if any(tally.keys() != total.keys() for tally in counts):
+        if counts[0].keys() != total.keys() or any(
+            tally.keys() != evaluation_classes for tally in counts[1:]
+        ):
             continue
         score = sum(
             abs(tally.total() / len(labels) - fraction)
@@ -68,6 +74,6 @@ def assign_groups(labels: dict[int, Label]) -> dict[int, str]:
             }
     if best is None:
         raise DataContractError(
-            f"{CANDIDATES} seeded candidates yielded no split with every class in each partition"
+            f"{CANDIDATES} seeded candidates yielded no split satisfying class coverage"
         )
     return best

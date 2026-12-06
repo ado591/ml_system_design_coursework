@@ -79,6 +79,13 @@ uv run --locked --group data dvc add data/raw
 uv run --locked --group data dvc repro prepare
 ```
 
+При наличии локального кэша используйте `uv run --locked --group data dvc checkout data/raw.dvc`
+для исходных файлов и `uv run --locked --group data dvc checkout prepare` для отчета и
+манифеста. Восстановление проверено для зафиксированного снимка. Манифест
+`group-split-v2` содержит согласованное исключение для единственной сессии
+`hard_tiles`. Параметры, ограничение оценки и результаты приведены в
+[отчете DATA-01](report.md) и [ADR 0003](../architecture/adr/0003-hard-tiles-coverage.md).
+
 Можно также передать путь к уже распакованным данным в
 `uv run --locked python -m imu_surface.prepare_data prepare --raw /path/to/csv --source career-con-2019`.
 CLI сохраняет отчет и манифест одним каталогом и принимает повторный запуск с теми же

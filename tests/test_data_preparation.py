@@ -12,6 +12,7 @@ from imu_surface.data_contract import (
     LABEL_COLUMNS,
     MEASUREMENT_COLUMNS,
     SUBMISSION_COLUMNS,
+    SURFACES,
     WINDOW_SIZE,
     DataContractError,
     canonical_window,
@@ -65,7 +66,8 @@ def test_preparation_is_reproducible_and_group_disjoint(raw, tmp_path):
     rows = split["series"]
     assert [row["series_id"] for row in rows] == list(range(20))
     assert split["seed"] == 42
-    assert split["split_version"] == "group-split-v1"
+    assert split["split_version"] == "group-split-v2"
+    assert split["train_only_classes"] == []
     assert split["data_version"] == audit["data_version"]
     assert audit["split_sha256"] == hashlib.sha256(split_bytes).hexdigest()
     for name, digest in split["raw_sha256"].items():
@@ -103,6 +105,37 @@ def test_missing_class_support_fails_closed():
     labels = {group: Label(group, "rare" if group < 2 else "common") for group in range(6)}
     with pytest.raises(DataContractError, match="fewer than three groups: rare"):
         assign_groups(labels)
+
+
+def test_official_single_session_hard_tiles_stays_in_train(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    labels = [
+        (series, group, surface)
+        for series, (group, surface) in enumerate(
+            (group, surface)
+            for group in range(10)
+            for surface in sorted(SURFACES)
+            if surface != "hard_tiles" or group == 0
+        )
+    ]
+    write_csv(raw / "y_train.csv", LABEL_COLUMNS, labels)
+    write_csv(raw / "X_train.csv", MEASUREMENT_COLUMNS, measurements(range(len(labels))))
+    write_csv(raw / "X_test.csv", MEASUREMENT_COLUMNS, measurements([0]))
+    write_csv(raw / "sample_submission.csv", SUBMISSION_COLUMNS, [(0, "placeholder")])
+    output = tmp_path / "prepared"
+    prepare_data(raw, output, "career-con-2019")
+
+    split = json.loads((output / "split.json").read_bytes())
+    audit = json.loads((output / "audit.json").read_bytes())
+    assert split["train_only_classes"] == audit["train_only_classes"] == ["hard_tiles"]
+    assert {row["split"] for row in split["series"] if row["group_id"] == 0} == {"train"}
+    for partition, summary in audit["labels"]["partitions"].items():
+        assert summary["classes"]["hard_tiles"] == (1 if partition == "train" else 0)
+        assert all(summary["classes"][surface] > 0 for surface in SURFACES - {"hard_tiles"})
+    assert set(audit["labels"]["group_intersections"].values()) == {0}
+    with pytest.raises(DataContractError, match="fewer than three groups: hard_tiles"):
+        prepare_data(raw, tmp_path / "strict", "synthetic")
 
 
 def test_canonical_window_keeps_channel_order_and_removes_ids():

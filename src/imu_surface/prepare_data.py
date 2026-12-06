@@ -191,8 +191,9 @@ def partition_audit(labels: dict[int, Label], assignment: dict[int, str]) -> dic
     if any(intersections.values()):
         raise DataContractError("split partitions contain overlapping groups")
     groups_by_class_count = Counter(group for ids in class_groups.values() for group in ids)
+    classes = Counter(label.surface for label in labels.values())
     return {
-        "classes": Counter(label.surface for label in labels.values()),
+        "classes": classes,
         "groups": len(window_counts),
         "groups_per_class": {surface: len(ids) for surface, ids in class_groups.items()},
         "mixed_class_groups": sum(count > 1 for count in groups_by_class_count.values()),
@@ -201,7 +202,7 @@ def partition_audit(labels: dict[int, Label], assignment: dict[int, str]) -> dic
             partition: {
                 "groups": len(partition_groups[partition]),
                 "windows": counts.total(),
-                "classes": counts,
+                "classes": {surface: counts[surface] for surface in classes},
             }
             for partition, counts in by_partition.items()
         },
@@ -250,7 +251,13 @@ def prepare_data(raw: Path, output: Path, source: str) -> None:
     hashes = input_hashes(raw)
     labels = read_labels(raw / "y_train.csv", source)
     kaggle_test_ids = read_submission_ids(raw / "sample_submission.csv")
-    assignment = assign_groups(labels)
+    train_only_classes = []
+    hard_tiles_groups = {
+        label.group_id for label in labels.values() if label.surface == "hard_tiles"
+    }
+    if source == "career-con-2019" and len(hard_tiles_groups) == 1:
+        train_only_classes.append("hard_tiles")
+    assignment = assign_groups(labels, train_only_surface=next(iter(train_only_classes), None))
     reference_ids = {
         series for series, label in labels.items() if assignment[label.group_id] == "train"
     }
@@ -271,6 +278,7 @@ def prepare_data(raw: Path, output: Path, source: str) -> None:
             "split_version": SPLIT_VERSION,
             "seed": SPLIT_SEED,
             "candidates": CANDIDATES,
+            "train_only_classes": train_only_classes,
             "target_window_fractions": dict(zip(PARTITIONS, TARGET_FRACTIONS, strict=True)),
             "series": [
                 {
@@ -287,6 +295,7 @@ def prepare_data(raw: Path, output: Path, source: str) -> None:
         "split_sha256": hashlib.sha256(split).hexdigest(),
         "split_version": SPLIT_VERSION,
         "channels": CHANNELS,
+        "train_only_classes": train_only_classes,
         "labelled_measurements": train_audit,
         "kaggle_test_measurements": test_audit,
         "labels": partition_audit(labels, assignment),

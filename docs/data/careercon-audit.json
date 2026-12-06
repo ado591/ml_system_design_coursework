@@ -1,0 +1,212 @@
+{
+  "channels": [
+    "orientation_X",
+    "orientation_Y",
+    "orientation_Z",
+    "orientation_W",
+    "angular_velocity_X",
+    "angular_velocity_Y",
+    "angular_velocity_Z",
+    "linear_acceleration_X",
+    "linear_acceleration_Y",
+    "linear_acceleration_Z"
+  ],
+  "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+  "kaggle_test_measurements": {
+    "duplicate_row_ids": 0,
+    "duplicate_window_indices": 0,
+    "missing_or_invalid_sensor_values": 0,
+    "order_breaks": 0,
+    "rows": 488448,
+    "window_length_histogram": {
+      "128": 3816
+    },
+    "windows": 3816
+  },
+  "labelled_measurements": {
+    "duplicate_row_ids": 0,
+    "duplicate_window_indices": 0,
+    "missing_or_invalid_sensor_values": 0,
+    "order_breaks": 0,
+    "rows": 487680,
+    "train_reference": {
+      "channels": {
+        "angular_velocity_X": {
+          "max": 2.2822,
+          "min": -2.371,
+          "zeros": 2
+        },
+        "angular_velocity_Y": {
+          "max": 0.83621,
+          "min": -0.90875,
+          "zeros": 1
+        },
+        "angular_velocity_Z": {
+          "max": 1.3873,
+          "min": -1.2688,
+          "zeros": 1
+        },
+        "linear_acceleration_X": {
+          "max": 36.797,
+          "min": -36.067,
+          "zeros": 0
+        },
+        "linear_acceleration_Y": {
+          "max": 73.008,
+          "min": -121.49,
+          "zeros": 0
+        },
+        "linear_acceleration_Z": {
+          "max": 65.839,
+          "min": -75.386,
+          "zeros": 0
+        },
+        "orientation_W": {
+          "max": 0.15395,
+          "min": -0.15662,
+          "zeros": 0
+        },
+        "orientation_X": {
+          "max": 0.98891,
+          "min": -0.9891,
+          "zeros": 0
+        },
+        "orientation_Y": {
+          "max": 0.98893,
+          "min": -0.98905,
+          "zeros": 0
+        },
+        "orientation_Z": {
+          "max": 0.15571,
+          "min": -0.15054,
+          "zeros": 0
+        }
+      },
+      "rows": 291456
+    },
+    "window_length_histogram": {
+      "128": 3810
+    },
+    "windows": 3810
+  },
+  "labels": {
+    "classes": {
+      "carpet": 189,
+      "concrete": 779,
+      "fine_concrete": 363,
+      "hard_tiles": 21,
+      "hard_tiles_large_space": 308,
+      "soft_pvc": 732,
+      "soft_tiles": 297,
+      "tiled": 514,
+      "wood": 607
+    },
+    "group_intersections": {
+      "train/holdout": 0,
+      "train/validation": 0,
+      "validation/holdout": 0
+    },
+    "groups": 73,
+    "groups_per_class": {
+      "carpet": 4,
+      "concrete": 15,
+      "fine_concrete": 7,
+      "hard_tiles": 1,
+      "hard_tiles_large_space": 5,
+      "soft_pvc": 14,
+      "soft_tiles": 6,
+      "tiled": 9,
+      "wood": 12
+    },
+    "mixed_class_groups": 0,
+    "partitions": {
+      "holdout": {
+        "classes": {
+          "carpet": 11,
+          "concrete": 137,
+          "fine_concrete": 114,
+          "hard_tiles": 0,
+          "hard_tiles_large_space": 45,
+          "soft_pvc": 171,
+          "soft_tiles": 57,
+          "tiled": 106,
+          "wood": 140
+        },
+        "groups": 15,
+        "windows": 781
+      },
+      "train": {
+        "classes": {
+          "carpet": 127,
+          "concrete": 420,
+          "fine_concrete": 143,
+          "hard_tiles": 21,
+          "hard_tiles_large_space": 206,
+          "soft_pvc": 497,
+          "soft_tiles": 171,
+          "tiled": 351,
+          "wood": 341
+        },
+        "groups": 43,
+        "windows": 2277
+      },
+      "validation": {
+        "classes": {
+          "carpet": 51,
+          "concrete": 222,
+          "fine_concrete": 106,
+          "hard_tiles": 0,
+          "hard_tiles_large_space": 57,
+          "soft_pvc": 64,
+          "soft_tiles": 69,
+          "tiled": 57,
+          "wood": 126
+        },
+        "groups": 15,
+        "windows": 752
+      }
+    },
+    "windows_per_group_histogram": {
+      "3": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "17": 1,
+      "18": 1,
+      "21": 1,
+      "29": 1,
+      "34": 1,
+      "36": 2,
+      "38": 1,
+      "41": 1,
+      "45": 1,
+      "48": 1,
+      "51": 1,
+      "53": 1,
+      "54": 1,
+      "56": 5,
+      "57": 19,
+      "60": 2,
+      "64": 2,
+      "70": 18,
+      "71": 5
+    }
+  },
+  "raw_sha256": {
+    "X_test.csv": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+    "X_train.csv": "3832255baaaf8ab28223ddd1187f6fcfd1ba9912f6cf3e71571d50003de4be76",
+    "sample_submission.csv": "d7d777fd0d39c4e868ea01142a8a061ee7a09f95a2f8c966899435e84f13b847",
+    "y_train.csv": "4f8b557b368d8b4111b5497a1055698943627f65577ac0b2fe91cbc76b6961fe"
+  },
+  "schema_version": "imu-window-v1",
+  "source": "career-con-2019",
+  "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+  "split_version": "group-split-v2",
+  "train_only_classes": [
+    "hard_tiles"
+  ]
+}

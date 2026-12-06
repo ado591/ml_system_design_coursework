@@ -30,7 +30,7 @@ uv run --locked python -m imu_surface.prepare_data audit-test --input X_test.csv
 ```
 
 [Контракт и команды DVC](docs/data/README.md) описывают импорт полного набора и
-групповое разбиение. Фактические результаты аудита и условия полной приемки DATA-01
+групповое разбиение. Фактические результаты аудита и группового разбиения DATA-01
 приведены в [отчете для PR](docs/data/report.md). Workflow запускает локальные команды
 на Ubuntu с Python 3.11 при push и pull request.
 
