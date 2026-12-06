@@ -34,7 +34,6 @@ dist/
 /checkpoints/
 /models/
 /reports/generated/
-*.md
 *.sqlite*
 *.db
 *.pkl
