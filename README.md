@@ -39,5 +39,6 @@ uv run --locked python -m imu_surface.prepare_data audit-test --input data/raw/X
 - [Состояние и следующая задача](PROJECT_STATE.md)
 - [План](PROJECT_PLAN.md) и [реестр задач](TASKS.md)
 - [Требования](docs/requirements.md) и [методические указания](docs/reference/ML_System_Design_Final_Project.md)
+- [SAD 2.1 и 2.3](docs/architecture/sad.md) и [отчет ARC-01](docs/architecture/arc-01-report.md)
 - [Диаграммы](docs/architecture/diagrams/README.md) и [ADR](docs/architecture/adr/README.md)
 - [Правила для агентов](AGENTS.md) и [журнал экспериментов](EXPERIMENTS.md)

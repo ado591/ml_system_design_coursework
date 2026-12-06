@@ -4,11 +4,11 @@
 
 | Диаграмма | Файл | Задача |
 | --- | --- | --- |
-| C4 Context | `c4-context.md` | ARC-01 |
+| C4 Context | [c4-context.md](c4-context.md) | ARC-01 |
 | C4 Container | `c4-container.md` | ARC-02 |
 | C4 Component для критических подсистем | `c4-component.md` | ARC-02 |
 | Data Flow Diagram и жизненный цикл данных | [data-flow.md](data-flow.md) | DATA-01 |
-| Модельная подсистема и принятие решения | `model-and-decision.md` | ARC-01, ARC-03 |
+| Модельная подсистема и принятие решения | [model-and-decision.md](model-and-decision.md) | ARC-01, ARC-03 |
 | Training Pipeline | `training.md` | ML-00 |
 | Развертывание | `deployment.md` | SVC-01 |
 | Последовательность критического запроса | `inference-sequence.md` | SVC-01 |
