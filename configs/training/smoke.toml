@@ -1,0 +1,20 @@
+version = 1
+
+[experiment]
+name = "ml-00-synthetic-smoke"
+task = "ML-00"
+seed = 42
+baseline = "Synthetic pipeline validation only"
+
+[data]
+raw = "../../artifacts/ml-00-smoke/raw"
+split = "../../artifacts/ml-00-smoke/prepared/split.json"
+split_sha256 = "3334ebd5bb5f32a27be40b923e782713c8ae89de8c3562bf04509691ce290265"
+
+[model]
+factory = "imu_surface.training._smoke_model:make_model"
+
+[benchmark]
+batch_size = 1
+warmup = 3
+repeats = 10

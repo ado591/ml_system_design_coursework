@@ -8,3 +8,4 @@
 
 | ID | Задача | Модель и изменение | Статус | MLflow Run ID | Git commit | Данные и split, seed | Accuracy | Macro F1 | Метрики по классам | Обучение, с | Инференс, мс | Размер, МиБ | Вывод |
 | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| ml-00-synthetic-smoke | ML-00 | imu_surface.training._smoke_model:make_model | FINISHED | 440bc08b094d404c8fdde92c03452b55 | d17338ec3d3dee3681d404f6d443a799c3e4f4da | synthetic sha256:64d006db6d5a3ec647bc28d3e85c3e9f4cd4c3691745db2bc5e18adba5ca1e85, 3334ebd5bb5f32a27be40b923e782713c8ae89de8c3562bf04509691ce290265, seed 42 | 1.0 | 1.0 | summary.json → quality.per_class | 0.000233917 | p95 0.115375 | 0.000466347 | Сравнение: Synthetic pipeline validation only |
