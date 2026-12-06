@@ -9,7 +9,7 @@
 | SETUP-00 | Инициализация Python-проекта, проверок и проектного контекста | DONE | — |
 | ARC-01 | Постановка задачи и формализация ML | DONE | SETUP-00 |
 | DATA-01 | Контракты, версия, аудит данных и фиксированное групповое разбиение | DONE | SETUP-00 |
-| ARC-02 | Высокоуровневая архитектура и C4 | TODO | ARC-01, DATA-01 |
+| ARC-02 | Высокоуровневая архитектура и C4 | DONE | ARC-01, DATA-01 |
 | ARC-03 | Модельная подсистема и альтернативы | TODO | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
 | ML-01 | Dummy Classifier | TODO | ML-00 |
@@ -67,6 +67,19 @@ CSV в `data/raw` прошли общий `dvc repro` и команды ауди
 манифеста. Независимая оценка `hard_tiles` остается недоступной.
 ARC-02 и ML-00 готовы к параллельному старту после принятия PR в `main`.
 [Отчет ARC-01](docs/architecture/arc-01-report.md)
+
+## Приемка ARC-02
+
+[SAD 2.4](docs/architecture/sad.md#24-высокоуровневая-архитектура-high-level-design)
+задает ответственность, интерфейсы, пять контуров, версии, критические пути
+и реакции на F1–F5. [C4 Context](docs/architecture/diagrams/c4-context.md)
+расширяет контекст ARC-01. [C4 Container](docs/architecture/diagrams/c4-container.md)
+и [C4 Component](docs/architecture/diagrams/c4-component.md) показывают границы
+и состав подсистем. [ADR 0004](docs/architecture/adr/0004-offline-online-boundary.md)
+закрепляет разделение офлайн-контура и онлайн-исполнения.
+
+Проверки и ограничения описаны в [отчете ARC-02](docs/architecture/arc-02-report.md).
+ARC-03 готова к старту после принятия PR ARC-02.
 
 ## Приемка ML-00
 
