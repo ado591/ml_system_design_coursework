@@ -2,9 +2,9 @@ schema: '2.0'
 stages:
   audit-test:
     cmd: uv run --locked --group data python -m imu_surface.prepare_data
-      audit-test --input data/X_test.csv
+      audit-test --input data/raw/X_test.csv
     deps:
-    - path: data/X_test.csv
+    - path: data/raw/X_test.csv
       hash: md5
       md5: 4d3d395639427812a41f56349892e028
       size: 49273442

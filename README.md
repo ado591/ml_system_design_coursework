@@ -23,10 +23,10 @@ make check
 
 ## Подготовка данных
 
-Для аудита предоставленного файла из корня проекта:
+После импорта или восстановления данных запустите аудит из корня проекта:
 
 ```bash
-uv run --locked python -m imu_surface.prepare_data audit-test --input X_test.csv
+uv run --locked python -m imu_surface.prepare_data audit-test --input data/raw/X_test.csv
 ```
 
 [Контракт и команды DVC](docs/data/README.md) описывают импорт полного набора и

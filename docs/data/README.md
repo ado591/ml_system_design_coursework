@@ -51,21 +51,15 @@ CSV может отличаться. Порядок измерений внут�
 uv sync --locked --group data
 ```
 
-Аудит предоставленного `X_test.csv` из корня проекта:
+Для отдельного аудита положите `X_test.csv` в `data/raw/X_test.csv` или восстановите
+этот путь из DVC-снимка по инструкции ниже. Из корня проекта можно запустить любую
+из двух команд:
 
 ```bash
-uv run --locked python -m imu_surface.prepare_data audit-test --input X_test.csv
-```
-
-Для воспроизведения через DVC положите тот же файл в `data/X_test.csv`, проверьте его
-SHA-256 по [сохраненному отчету](x-test-audit.json) и выполните:
-
-```bash
+uv run --locked python -m imu_surface.prepare_data audit-test --input data/raw/X_test.csv
 uv run --locked --group data dvc repro audit-test
 ```
 
-При наличии кэша DVC сначала восстановите вход командой
-`uv run --locked --group data dvc checkout data/X_test.csv.dvc`.
 Юнит-тесты и основной CI работают без доступа к CSV.
 
 Для полной подготовки используйте свежий каталог `data/raw` с четырьмя официальными CSV:
@@ -76,12 +70,17 @@ kaggle competitions download -c career-con-2019 --path data/raw
 unzip data/raw/career-con-2019.zip -d data/raw
 rm data/raw/career-con-2019.zip
 uv run --locked --group data dvc add data/raw
-uv run --locked --group data dvc repro prepare
+uv run --locked --group data dvc repro
 ```
 
-При наличии локального кэша используйте `uv run --locked --group data dvc checkout data/raw.dvc`
-для исходных файлов и `uv run --locked --group data dvc checkout prepare` для отчета и
-манифеста. Восстановление проверено для зафиксированного снимка. Манифест
+Обе стадии читают один файл внешнего теста из `data/raw/X_test.csv`.
+`dvc repro` создает `data/test-audit/audit.json` и пару `audit.json`, `split.json`
+в `data/prepared`.
+
+При наличии локального кэша восстановите входы командой
+`uv run --locked --group data dvc checkout data/raw.dvc`.
+Команда `uv run --locked --group data dvc checkout audit-test prepare` восстанавливает
+результаты обеих стадий. Манифест
 `group-split-v2` содержит согласованное исключение для единственной сессии
 `hard_tiles`. Параметры, ограничение оценки и результаты приведены в
 [отчете DATA-01](report.md) и [ADR 0003](../architecture/adr/0003-hard-tiles-coverage.md).

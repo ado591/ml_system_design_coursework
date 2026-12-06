@@ -1,8 +1,8 @@
 stages:
   audit-test:
-    cmd: uv run --locked --group data python -m imu_surface.prepare_data audit-test --input data/X_test.csv
+    cmd: uv run --locked --group data python -m imu_surface.prepare_data audit-test --input data/raw/X_test.csv
     deps:
-      - data/X_test.csv
+      - data/raw/X_test.csv
       - src/imu_surface/data_contract.py
       - src/imu_surface/data_split.py
       - src/imu_surface/prepare_data.py

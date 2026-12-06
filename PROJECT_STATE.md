@@ -14,6 +14,10 @@
 | Архитектура | [DFD](docs/architecture/diagrams/data-flow.md), [ADR разбиения](docs/architecture/adr/0001-group-split.md), [ADR хранения](docs/architecture/adr/0002-data-storage.md) |
 | Проверки | `uv sync --locked --group data`, `make check`, `uv lock --check` прошли в чистой копии на Python 3.11.15, Ruff и 21 тест. [Отчет для PR](docs/data/report.md) |
 
+После ревью проверили общий `dvc repro` и команды аудита из обоих README в чистой
+копии с единственным набором CSV в `data/raw`. Оба аудита и манифест воспроизвелись
+побайтово.
+
 На новых сессиях `hard_tiles` качество пока не измеряется. DVC-объекты доступны
 из локального кэша. Общий remote требует разрешенного хранилища.
 Модельных экспериментов нет.
