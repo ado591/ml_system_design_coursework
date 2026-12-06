@@ -46,7 +46,7 @@ backend в режиме совместимости. Если сервер или
 публикации, проверьте локальный каталог по напечатанному ID. При аварийном завершении
 процесса статус MLflow может остаться `RUNNING`. Проверьте уже записанные фолдовые
 артефакты и завершите такой run с причиной перед повтором. Повтор создает новый ID.
-[ADR 0004](../architecture/adr/0004-ml-00-training-tracking.md) ·
+[ADR 0005](../architecture/adr/0005-ml-00-training-tracking.md) ·
 [MLflow Tracking Server](https://mlflow.org/docs/latest/self-hosting/architecture/tracking-server/)
 
 ## Данные и адаптер
