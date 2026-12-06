@@ -1,0 +1,36 @@
+schema: '2.0'
+stages:
+  audit-test:
+    cmd: uv run --locked --group data python -m imu_surface.prepare_data
+      audit-test --input data/X_test.csv
+    deps:
+    - path: data/X_test.csv
+      hash: md5
+      md5: 4d3d395639427812a41f56349892e028
+      size: 49273442
+    - path: pyproject.toml
+      hash: md5
+      md5: 18622e394205bf490af0b2211549dc63
+      size: 751
+    - path: src/imu_surface/data_contract.py
+      hash: md5
+      md5: 81a17d6f2119c90ce64397c563a6a897
+      size: 2538
+    - path: src/imu_surface/data_split.py
+      hash: md5
+      md5: 845e8fcb9f40f1c0f00cf159508e10ff
+      size: 2645
+    - path: src/imu_surface/prepare_data.py
+      hash: md5
+      md5: 4e2a44f7d41f03f57ce9c993f9f12afe
+      size: 13383
+    - path: uv.lock
+      hash: md5
+      md5: 6d2f4343673ffff51634eb76f1608972
+      size: 166286
+    outs:
+    - path: data/test-audit
+      hash: md5
+      md5: bfdd09ea2f085ea4937ad28335d6a7e0.dir
+      size: 789
+      nfiles: 1
