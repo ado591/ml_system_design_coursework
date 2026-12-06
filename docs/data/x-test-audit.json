@@ -1,0 +1,30 @@
+{
+  "channels": [
+    "orientation_X",
+    "orientation_Y",
+    "orientation_Z",
+    "orientation_W",
+    "angular_velocity_X",
+    "angular_velocity_Y",
+    "angular_velocity_Z",
+    "linear_acceleration_X",
+    "linear_acceleration_Y",
+    "linear_acceleration_Z"
+  ],
+  "input_sha256": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+  "input_size_bytes": 49273442,
+  "measurements": {
+    "duplicate_row_ids": 0,
+    "duplicate_window_indices": 0,
+    "missing_or_invalid_sensor_values": 0,
+    "order_breaks": 0,
+    "rows": 488448,
+    "window_length_histogram": {
+      "128": 3816
+    },
+    "windows": 3816
+  },
+  "schema_version": "imu-window-v1",
+  "source": "provided-unlabelled-test-csv",
+  "submission_series_check": "not_run_without_sample_submission"
+}
