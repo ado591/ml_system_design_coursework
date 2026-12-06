@@ -11,6 +11,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = []
 
 [dependency-groups]
+train = ["mlflow-skinny>=3.10,<4"]
 data = [
     "dvc>=3.60,<4",
 ]
