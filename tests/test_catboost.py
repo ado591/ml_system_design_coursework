@@ -1,6 +1,8 @@
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+import pytest
 from catboost import CatBoostClassifier
 
 from imu_surface.training.config import load_config
@@ -61,3 +63,30 @@ def test_catboost_uses_ml04_features_and_restores_fold_probabilities(tmp_path):
     assert evidence["fit_feature_seconds"] > 0
     assert len(evidence["feature_ns"]) == len(evidence["inference_ns"]) == 100
     assert evidence["model_bytes"] > 0
+
+
+def test_catboost_early_stopping_uses_only_fixed_validation(tmp_path):
+    path = Path(__file__).resolve().parents[1] / "configs/training/ml-05.toml"
+    baseline = load_config(path, path.read_bytes())
+    # Reverse the classes on the validation group so more trees worsen MultiClass.
+    train = (
+        Example(1, 10, "carpet", ((1.0,) * 10,) * 128),
+        Example(2, 10, "wood", ((5.0,) * 10,) * 128),
+    )
+    validation = (
+        Example(3, 20, "wood", train[0].window),
+        Example(4, 20, "carpet", train[1].window),
+    )
+    fold = Fold("fixed-validation", train, validation)
+    model = replace(
+        baseline.model,
+        params=baseline.model.params | {"iterations": 20, "early_stopping_rounds": 2},
+    )
+    config = replace(baseline, model=model)
+    with pytest.raises(ValueError, match="only supported on fixed tuning validation"):
+        evaluate_fold(fold, config, ("carpet", "wood"), tmp_path, {"inference_ns": []}, [])
+
+    fixed = replace(config, data=replace(config.data, cv=None, cv_sha256=None))
+    evidence = {"inference_ns": []}
+    evaluate_fold(fold, fixed, ("carpet", "wood"), tmp_path, evidence, [])
+    assert evidence["tree_count"] == 1

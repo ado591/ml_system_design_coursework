@@ -1,0 +1,2022 @@
+{
+  "elapsed_seconds": 95.63891474995762,
+  "lineage": {
+    "candidates": 4096,
+    "cv_sha256": null,
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "development_windows": 3029,
+    "evaluation": "fixed-validation",
+    "oof_windows": 752,
+    "raw_sha256": {
+      "X_test.csv": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+      "X_train.csv": "3832255baaaf8ab28223ddd1187f6fcfd1ba9912f6cf3e71571d50003de4be76",
+      "sample_submission.csv": "d7d777fd0d39c4e868ea01142a8a061ee7a09f95a2f8c966899435e84f13b847",
+      "y_train.csv": "4f8b557b368d8b4111b5497a1055698943627f65577ac0b2fe91cbc76b6961fe"
+    },
+    "schema_version": "imu-window-v1",
+    "seed": 42,
+    "source": "career-con-2019",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "split_version": "group-split-v2",
+    "target_window_fractions": {
+      "holdout": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "train_only_classes": [
+      "hard_tiles"
+    ]
+  },
+  "objective": "fixed grouped validation Macro F1",
+  "plan": {
+    "baseline_config": "ml-05.toml",
+    "baseline_run": "865529bd88ad44f080d50dd8a93eaf22",
+    "early_stopping_rounds": 35,
+    "search": {
+      "depth": [
+        4,
+        6
+      ],
+      "iterations": [
+        150,
+        225,
+        300
+      ],
+      "l2_leaf_reg": [
+        1.0,
+        10.0
+      ],
+      "learning_rate": [
+        0.06,
+        0.2
+      ]
+    },
+    "startup_trials": 4,
+    "timeout_seconds": 600,
+    "trials": 10
+  },
+  "sampler": "TPESampler",
+  "seed": 42,
+  "selection": {
+    "model_params": {
+      "depth": 6,
+      "iterations": 71,
+      "l2_leaf_reg": 1.0422259339479671,
+      "learning_rate": 0.06043479452691242
+    },
+    "trial": 4
+  },
+  "study": "ml-06-catboost",
+  "trials": [
+    {
+      "best_tree_count": 12,
+      "duration_seconds": 5.847463,
+      "fit_seconds": 5.488015917,
+      "latency": {
+        "mean_ms_per_window": 0.57966988,
+        "p50_ms": 0.562625,
+        "p95_ms": 0.595958,
+        "p99_ms": 0.893584
+      },
+      "mlflow_run_id": "2879c0752c944d3d97085767a082e94b",
+      "model_bytes": 48126,
+      "number": 0,
+      "params": {
+        "depth": 5,
+        "iterations": 150,
+        "l2_leaf_reg": 1.4321698289111515,
+        "learning_rate": 0.18847751799107762
+      },
+      "quality": {
+        "accuracy": 0.34175531914893614,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 32,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 15,
+            "soft_tiles": 2,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 0,
+            "concrete": 90,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 4,
+            "soft_pvc": 20,
+            "soft_tiles": 5,
+            "tiled": 95,
+            "wood": 6
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 24,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 12,
+            "soft_tiles": 4,
+            "tiled": 52,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 17,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 16,
+            "soft_tiles": 7,
+            "tiled": 10,
+            "wood": 5
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 4,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 43,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 14
+          },
+          "soft_tiles": {
+            "carpet": 1,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 13,
+            "soft_tiles": 47,
+            "tiled": 0,
+            "wood": 5
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 17,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 5,
+            "soft_tiles": 0,
+            "tiled": 26,
+            "wood": 7
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 25,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 19,
+            "soft_tiles": 0,
+            "tiled": 30,
+            "wood": 51
+          }
+        },
+        "macro_f1": 0.27135228090457136,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 1,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.4147465437788018,
+            "precision": 0.42452830188679247,
+            "predicted": 212,
+            "recall": 0.40540540540540543,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": 0.0,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 9,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.41545893719806765,
+            "precision": 0.3006993006993007,
+            "predicted": 143,
+            "recall": 0.671875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7014925373134329,
+            "precision": 0.7230769230769231,
+            "predicted": 65,
+            "recall": 0.6811594202898551,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.1897810218978102,
+            "precision": 0.11981566820276497,
+            "predicted": 217,
+            "recall": 0.45614035087719296,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.44933920704845814,
+            "precision": 0.504950495049505,
+            "predicted": 101,
+            "recall": 0.40476190476190477,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.27135228090457136
+    },
+    {
+      "best_tree_count": 26,
+      "duration_seconds": 4.131974,
+      "fit_seconds": 3.812506916,
+      "latency": {
+        "mean_ms_per_window": 0.5680666999999999,
+        "p50_ms": 0.561417,
+        "p95_ms": 0.592792,
+        "p99_ms": 0.694333
+      },
+      "mlflow_run_id": "e6e88167861b40a6a278182cb15b47f3",
+      "model_bytes": 52268,
+      "number": 1,
+      "params": {
+        "depth": 4,
+        "iterations": 225,
+        "l2_leaf_reg": 9.330606024425668,
+        "learning_rate": 0.1702379365909551
+      },
+      "quality": {
+        "accuracy": 0.32845744680851063,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 32,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 18,
+            "soft_tiles": 1,
+            "tiled": 0,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 74,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 17,
+            "soft_tiles": 5,
+            "tiled": 111,
+            "wood": 10
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 16,
+            "fine_concrete": 3,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 11,
+            "soft_tiles": 5,
+            "tiled": 56,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 11,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 15,
+            "soft_tiles": 12,
+            "tiled": 15,
+            "wood": 3
+          },
+          "soft_pvc": {
+            "carpet": 1,
+            "concrete": 5,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 42,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 13
+          },
+          "soft_tiles": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 12,
+            "soft_tiles": 48,
+            "tiled": 0,
+            "wood": 6
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 19,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 3,
+            "soft_tiles": 0,
+            "tiled": 31,
+            "wood": 3
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 22,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 21,
+            "soft_tiles": 0,
+            "tiled": 33,
+            "wood": 49
+          }
+        },
+        "macro_f1": 0.27018646423629944,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 2,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.36633663366336633,
+            "precision": 0.4065934065934066,
+            "predicted": 182,
+            "recall": 0.3333333333333333,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.05357142857142857,
+            "precision": 0.5,
+            "predicted": 6,
+            "recall": 0.02830188679245283,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.41379310344827586,
+            "precision": 0.302158273381295,
+            "predicted": 139,
+            "recall": 0.65625,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.6857142857142857,
+            "precision": 0.676056338028169,
+            "predicted": 71,
+            "recall": 0.6956521739130435,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.20261437908496732,
+            "precision": 0.12449799196787148,
+            "predicted": 249,
+            "recall": 0.543859649122807,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.43946188340807174,
+            "precision": 0.5051546391752577,
+            "predicted": 97,
+            "recall": 0.3888888888888889,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.27018646423629944
+    },
+    {
+      "best_tree_count": 45,
+      "duration_seconds": 15.607145,
+      "fit_seconds": 15.290489167,
+      "latency": {
+        "mean_ms_per_window": 0.5563866700000001,
+        "p50_ms": 0.555375,
+        "p95_ms": 0.563375,
+        "p99_ms": 0.565458
+      },
+      "mlflow_run_id": "3756c428ad1846cf95ec7e9fda3e2d54",
+      "model_bytes": 252861,
+      "number": 2,
+      "params": {
+        "depth": 6,
+        "iterations": 300,
+        "l2_leaf_reg": 3.347776308515933,
+        "learning_rate": 0.07747808148217798
+      },
+      "quality": {
+        "accuracy": 0.32978723404255317,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 33,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 15,
+            "soft_tiles": 1,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 75,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 6,
+            "soft_pvc": 15,
+            "soft_tiles": 6,
+            "tiled": 107,
+            "wood": 10
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 22,
+            "fine_concrete": 4,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 12,
+            "soft_tiles": 5,
+            "tiled": 48,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 10,
+            "fine_concrete": 3,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 17,
+            "soft_tiles": 7,
+            "tiled": 14,
+            "wood": 6
+          },
+          "soft_pvc": {
+            "carpet": 1,
+            "concrete": 6,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 43,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 11
+          },
+          "soft_tiles": {
+            "carpet": 2,
+            "concrete": 4,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 9,
+            "soft_tiles": 51,
+            "tiled": 0,
+            "wood": 3
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 4,
+            "soft_pvc": 4,
+            "soft_tiles": 0,
+            "tiled": 25,
+            "wood": 5
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 20,
+            "soft_tiles": 0,
+            "tiled": 36,
+            "wood": 50
+          }
+        },
+        "macro_f1": 0.2776045258744741,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.36764705882352944,
+            "precision": 0.4032258064516129,
+            "predicted": 186,
+            "recall": 0.33783783783783783,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.06896551724137931,
+            "precision": 0.4,
+            "predicted": 10,
+            "recall": 0.03773584905660377,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 15,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.4321608040201005,
+            "precision": 0.31851851851851853,
+            "predicted": 135,
+            "recall": 0.671875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7338129496402878,
+            "precision": 0.7285714285714285,
+            "predicted": 70,
+            "recall": 0.7391304347826086,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.1718213058419244,
+            "precision": 0.10683760683760683,
+            "predicted": 234,
+            "recall": 0.43859649122807015,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.44642857142857145,
+            "precision": 0.5102040816326531,
+            "predicted": 98,
+            "recall": 0.3968253968253968,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.2776045258744741
+    },
+    {
+      "best_tree_count": 30,
+      "duration_seconds": 7.10943,
+      "fit_seconds": 6.790831125,
+      "latency": {
+        "mean_ms_per_window": 0.6088270699999999,
+        "p50_ms": 0.599125,
+        "p95_ms": 0.640959,
+        "p99_ms": 0.657292
+      },
+      "mlflow_run_id": "b3fb2608304c4e60b3e43e3aab4e27e8",
+      "model_bytes": 96677,
+      "number": 3,
+      "params": {
+        "depth": 5,
+        "iterations": 150,
+        "l2_leaf_reg": 2.324672848950434,
+        "learning_rate": 0.08519787795109189
+      },
+      "quality": {
+        "accuracy": 0.34441489361702127,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 33,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 16,
+            "soft_tiles": 1,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 0,
+            "concrete": 83,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 5,
+            "soft_pvc": 16,
+            "soft_tiles": 5,
+            "tiled": 104,
+            "wood": 8
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 12,
+            "soft_tiles": 5,
+            "tiled": 55,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 13,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 18,
+            "soft_tiles": 6,
+            "tiled": 13,
+            "wood": 6
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 9,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 43,
+            "soft_tiles": 0,
+            "tiled": 1,
+            "wood": 11
+          },
+          "soft_tiles": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 7,
+            "soft_tiles": 55,
+            "tiled": 0,
+            "wood": 4
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 17,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 6,
+            "soft_tiles": 0,
+            "tiled": 28,
+            "wood": 3
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 22,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 21,
+            "soft_tiles": 0,
+            "tiled": 33,
+            "wood": 49
+          }
+        },
+        "macro_f1": 0.2818053056201178,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.3952380952380952,
+            "precision": 0.41919191919191917,
+            "predicted": 198,
+            "recall": 0.3738738738738739,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.01818181818181818,
+            "precision": 0.25,
+            "predicted": 4,
+            "recall": 0.009433962264150943,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 10,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.4236453201970443,
+            "precision": 0.30935251798561153,
+            "predicted": 139,
+            "recall": 0.671875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7801418439716312,
+            "precision": 0.7638888888888888,
+            "predicted": 72,
+            "recall": 0.7971014492753623,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.1917808219178082,
+            "precision": 0.11914893617021277,
+            "predicted": 235,
+            "recall": 0.49122807017543857,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.44545454545454544,
+            "precision": 0.5212765957446809,
+            "predicted": 94,
+            "recall": 0.3888888888888889,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.2818053056201178
+    },
+    {
+      "best_tree_count": 71,
+      "duration_seconds": 20.595416,
+      "fit_seconds": 20.24605675,
+      "latency": {
+        "mean_ms_per_window": 0.56855918,
+        "p50_ms": 0.567625,
+        "p95_ms": 0.576041,
+        "p99_ms": 0.581208
+      },
+      "mlflow_run_id": "c7b0771da38d4c80a1db5a8e1d326305",
+      "model_bytes": 389862,
+      "number": 4,
+      "params": {
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 1.0422259339479671,
+        "learning_rate": 0.06043479452691242
+      },
+      "quality": {
+        "accuracy": 0.35771276595744683,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 34,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 15,
+            "soft_tiles": 1,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 0,
+            "concrete": 81,
+            "fine_concrete": 4,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 5,
+            "soft_pvc": 15,
+            "soft_tiles": 4,
+            "tiled": 101,
+            "wood": 12
+          },
+          "fine_concrete": {
+            "carpet": 1,
+            "concrete": 27,
+            "fine_concrete": 8,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 10,
+            "soft_tiles": 5,
+            "tiled": 39,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 10,
+            "fine_concrete": 6,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 16,
+            "soft_tiles": 4,
+            "tiled": 12,
+            "wood": 9
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 4,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 46,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 11
+          },
+          "soft_tiles": {
+            "carpet": 2,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 8,
+            "soft_tiles": 53,
+            "tiled": 0,
+            "wood": 3
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 17,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 4,
+            "soft_tiles": 0,
+            "tiled": 28,
+            "wood": 4
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 17,
+            "soft_tiles": 0,
+            "tiled": 36,
+            "wood": 53
+          }
+        },
+        "macro_f1": 0.30358179553304576,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 3,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.3894230769230769,
+            "precision": 0.4175257731958763,
+            "predicted": 194,
+            "recall": 0.36486486486486486,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.12698412698412698,
+            "precision": 0.4,
+            "predicted": 20,
+            "recall": 0.07547169811320754,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 12,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.4717948717948718,
+            "precision": 0.3511450381679389,
+            "predicted": 131,
+            "recall": 0.71875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7794117647058824,
+            "precision": 0.7910447761194029,
+            "predicted": 67,
+            "recall": 0.7681159420289855,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.20216606498194944,
+            "precision": 0.12727272727272726,
+            "predicted": 220,
+            "recall": 0.49122807017543857,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.4588744588744589,
+            "precision": 0.5047619047619047,
+            "predicted": 105,
+            "recall": 0.42063492063492064,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.30358179553304576
+    },
+    {
+      "best_tree_count": 26,
+      "duration_seconds": 12.060373,
+      "fit_seconds": 11.7314865,
+      "latency": {
+        "mean_ms_per_window": 0.55738749,
+        "p50_ms": 0.554417,
+        "p95_ms": 0.580833,
+        "p99_ms": 0.585875
+      },
+      "mlflow_run_id": "8fe912d512014dbeb6612c676c524391",
+      "model_bytes": 152741,
+      "number": 5,
+      "params": {
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 1.036666998662842,
+        "learning_rate": 0.11507985933180627
+      },
+      "quality": {
+        "accuracy": 0.3470744680851064,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 32,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 15,
+            "soft_tiles": 2,
+            "tiled": 2,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 86,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 4,
+            "soft_pvc": 13,
+            "soft_tiles": 6,
+            "tiled": 102,
+            "wood": 8
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 27,
+            "fine_concrete": 4,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 11,
+            "soft_tiles": 4,
+            "tiled": 45,
+            "wood": 12
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 11,
+            "fine_concrete": 3,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 15,
+            "soft_tiles": 3,
+            "tiled": 14,
+            "wood": 11
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 45,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 13
+          },
+          "soft_tiles": {
+            "carpet": 2,
+            "concrete": 4,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 9,
+            "soft_tiles": 50,
+            "tiled": 0,
+            "wood": 4
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 4,
+            "soft_tiles": 0,
+            "tiled": 26,
+            "wood": 4
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 20,
+            "soft_tiles": 0,
+            "tiled": 35,
+            "wood": 50
+          }
+        },
+        "macro_f1": 0.2880093187778563,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 3,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.4085510688836104,
+            "precision": 0.4321608040201005,
+            "predicted": 199,
+            "recall": 0.38738738738738737,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.06837606837606838,
+            "precision": 0.36363636363636365,
+            "predicted": 11,
+            "recall": 0.03773584905660377,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 13,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.45918367346938777,
+            "precision": 0.3409090909090909,
+            "predicted": 132,
+            "recall": 0.703125,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.746268656716418,
+            "precision": 0.7692307692307693,
+            "predicted": 65,
+            "recall": 0.7246376811594203,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.18309859154929578,
+            "precision": 0.1145374449339207,
+            "predicted": 227,
+            "recall": 0.45614035087719296,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.43859649122807015,
+            "precision": 0.49019607843137253,
+            "predicted": 102,
+            "recall": 0.3968253968253968,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.2880093187778563
+    },
+    {
+      "best_tree_count": 58,
+      "duration_seconds": 5.82961,
+      "fit_seconds": 5.485487917,
+      "latency": {
+        "mean_ms_per_window": 0.58832872,
+        "p50_ms": 0.576375,
+        "p95_ms": 0.630125,
+        "p99_ms": 0.745875
+      },
+      "mlflow_run_id": "18a11a5826224f1699d0146c8cf5201b",
+      "model_bytes": 97245,
+      "number": 6,
+      "params": {
+        "depth": 4,
+        "iterations": 300,
+        "l2_leaf_reg": 8.826930761126873,
+        "learning_rate": 0.06089596251572181
+      },
+      "quality": {
+        "accuracy": 0.3390957446808511,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 31,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 18,
+            "soft_tiles": 2,
+            "tiled": 0,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 75,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 15,
+            "soft_tiles": 5,
+            "tiled": 113,
+            "wood": 10
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 18,
+            "fine_concrete": 3,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 10,
+            "soft_tiles": 6,
+            "tiled": 54,
+            "wood": 14
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 13,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 17,
+            "soft_tiles": 12,
+            "tiled": 14,
+            "wood": 1
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 43,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 15
+          },
+          "soft_tiles": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 6,
+            "soft_tiles": 56,
+            "tiled": 0,
+            "wood": 4
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 17,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 5,
+            "soft_tiles": 0,
+            "tiled": 30,
+            "wood": 4
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 22,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 22,
+            "soft_tiles": 0,
+            "tiled": 33,
+            "wood": 48
+          }
+        },
+        "macro_f1": 0.2790375129262571,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 1,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.3712871287128713,
+            "precision": 0.41208791208791207,
+            "predicted": 182,
+            "recall": 0.33783783783783783,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.05454545454545454,
+            "precision": 0.75,
+            "predicted": 4,
+            "recall": 0.02830188679245283,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 5,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.43,
+            "precision": 0.3161764705882353,
+            "predicted": 136,
+            "recall": 0.671875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7466666666666667,
+            "precision": 0.691358024691358,
+            "predicted": 81,
+            "recall": 0.8115942028985508,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.19736842105263158,
+            "precision": 0.1214574898785425,
+            "predicted": 247,
+            "recall": 0.5263157894736842,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.43243243243243246,
+            "precision": 0.5,
+            "predicted": 96,
+            "recall": 0.38095238095238093,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.2790375129262571
+    },
+    {
+      "best_tree_count": 23,
+      "duration_seconds": 6.593748,
+      "fit_seconds": 6.254937583,
+      "latency": {
+        "mean_ms_per_window": 0.57183002,
+        "p50_ms": 0.564625,
+        "p95_ms": 0.597334,
+        "p99_ms": 0.6995
+      },
+      "mlflow_run_id": "a4e5bbec2f2940fcb3a19f5c93a16aec",
+      "model_bytes": 77790,
+      "number": 7,
+      "params": {
+        "depth": 5,
+        "iterations": 225,
+        "l2_leaf_reg": 4.1642226604899415,
+        "learning_rate": 0.12123860667315296
+      },
+      "quality": {
+        "accuracy": 0.3337765957446808,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 33,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 16,
+            "soft_tiles": 1,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 72,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 6,
+            "soft_pvc": 19,
+            "soft_tiles": 5,
+            "tiled": 111,
+            "wood": 8
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 19,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 13,
+            "soft_tiles": 5,
+            "tiled": 53,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 11,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 18,
+            "soft_tiles": 5,
+            "tiled": 15,
+            "wood": 6
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 7,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 44,
+            "soft_tiles": 0,
+            "tiled": 2,
+            "wood": 11
+          },
+          "soft_tiles": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 8,
+            "soft_tiles": 54,
+            "tiled": 0,
+            "wood": 4
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 14,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 6,
+            "soft_tiles": 0,
+            "tiled": 31,
+            "wood": 3
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 23,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 21,
+            "soft_tiles": 0,
+            "tiled": 32,
+            "wood": 49
+          }
+        },
+        "macro_f1": 0.27792513366136096,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 1,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.3564356435643564,
+            "precision": 0.3956043956043956,
+            "predicted": 182,
+            "recall": 0.32432432432432434,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.01818181818181818,
+            "precision": 0.25,
+            "predicted": 4,
+            "recall": 0.009433962264150943,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 11,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.42105263157894735,
+            "precision": 0.30344827586206896,
+            "predicted": 145,
+            "recall": 0.6875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7769784172661871,
+            "precision": 0.7714285714285715,
+            "predicted": 70,
+            "recall": 0.782608695652174,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.2052980132450331,
+            "precision": 0.12653061224489795,
+            "predicted": 245,
+            "recall": 0.543859649122807,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.44545454545454544,
+            "precision": 0.5212765957446809,
+            "predicted": 94,
+            "recall": 0.3888888888888889,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.27792513366136096
+    },
+    {
+      "best_tree_count": 26,
+      "duration_seconds": 11.981395,
+      "fit_seconds": 11.664800042,
+      "latency": {
+        "mean_ms_per_window": 0.5514691899999999,
+        "p50_ms": 0.551208,
+        "p95_ms": 0.55875,
+        "p99_ms": 0.562792
+      },
+      "mlflow_run_id": "91acff50082e487cb2df987a696bbf93",
+      "model_bytes": 152748,
+      "number": 8,
+      "params": {
+        "depth": 6,
+        "iterations": 150,
+        "l2_leaf_reg": 4.79043667294043,
+        "learning_rate": 0.13826765920864267
+      },
+      "quality": {
+        "accuracy": 0.3390957446808511,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 32,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 16,
+            "soft_tiles": 1,
+            "tiled": 1,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 81,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 6,
+            "soft_pvc": 15,
+            "soft_tiles": 6,
+            "tiled": 104,
+            "wood": 7
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 24,
+            "fine_concrete": 4,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 9,
+            "soft_tiles": 5,
+            "tiled": 48,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 11,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 16,
+            "soft_tiles": 7,
+            "tiled": 14,
+            "wood": 7
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 5,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 43,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 13
+          },
+          "soft_tiles": {
+            "carpet": 2,
+            "concrete": 4,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 8,
+            "soft_tiles": 52,
+            "tiled": 0,
+            "wood": 3
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 19,
+            "fine_concrete": 1,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 4,
+            "soft_tiles": 0,
+            "tiled": 26,
+            "wood": 4
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 19,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 22,
+            "soft_tiles": 0,
+            "tiled": 35,
+            "wood": 49
+          }
+        },
+        "macro_f1": 0.282432098653599,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 3,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.38848920863309355,
+            "precision": 0.4153846153846154,
+            "predicted": 195,
+            "recall": 0.36486486486486486,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.06956521739130435,
+            "precision": 0.4444444444444444,
+            "predicted": 9,
+            "recall": 0.03773584905660377,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 14,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.4365482233502538,
+            "precision": 0.3233082706766917,
+            "predicted": 133,
+            "recall": 0.671875,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.7428571428571429,
+            "precision": 0.7323943661971831,
+            "predicted": 71,
+            "recall": 0.7536231884057971,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.18055555555555555,
+            "precision": 0.11255411255411256,
+            "predicted": 231,
+            "recall": 0.45614035087719296,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.44144144144144143,
+            "precision": 0.5104166666666666,
+            "predicted": 96,
+            "recall": 0.3888888888888889,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.282432098653599
+    },
+    {
+      "best_tree_count": 60,
+      "duration_seconds": 5.842458,
+      "fit_seconds": 5.496513792,
+      "latency": {
+        "mean_ms_per_window": 0.57959291,
+        "p50_ms": 0.569917,
+        "p95_ms": 0.595625,
+        "p99_ms": 0.770292
+      },
+      "mlflow_run_id": "c6bd6b5ef710463ca7f7f4c59d41f650",
+      "model_bytes": 100070,
+      "number": 9,
+      "params": {
+        "depth": 4,
+        "iterations": 150,
+        "l2_leaf_reg": 1.8814166075210883,
+        "learning_rate": 0.06133053235578503
+      },
+      "quality": {
+        "accuracy": 0.33643617021276595,
+        "classes_with_support": 8,
+        "confusion_matrix": {
+          "carpet": {
+            "carpet": 0,
+            "concrete": 32,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 17,
+            "soft_tiles": 2,
+            "tiled": 0,
+            "wood": 0
+          },
+          "concrete": {
+            "carpet": 1,
+            "concrete": 77,
+            "fine_concrete": 2,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 2,
+            "soft_pvc": 15,
+            "soft_tiles": 5,
+            "tiled": 110,
+            "wood": 10
+          },
+          "fine_concrete": {
+            "carpet": 0,
+            "concrete": 20,
+            "fine_concrete": 4,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 3,
+            "soft_pvc": 11,
+            "soft_tiles": 5,
+            "tiled": 50,
+            "wood": 13
+          },
+          "hard_tiles": {
+            "carpet": 0,
+            "concrete": 0,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 0,
+            "soft_tiles": 0,
+            "tiled": 0,
+            "wood": 0
+          },
+          "hard_tiles_large_space": {
+            "carpet": 0,
+            "concrete": 12,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 19,
+            "soft_tiles": 9,
+            "tiled": 14,
+            "wood": 3
+          },
+          "soft_pvc": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 42,
+            "soft_tiles": 0,
+            "tiled": 3,
+            "wood": 16
+          },
+          "soft_tiles": {
+            "carpet": 0,
+            "concrete": 3,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 0,
+            "soft_pvc": 11,
+            "soft_tiles": 51,
+            "tiled": 0,
+            "wood": 4
+          },
+          "tiled": {
+            "carpet": 0,
+            "concrete": 15,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 6,
+            "soft_tiles": 0,
+            "tiled": 30,
+            "wood": 5
+          },
+          "wood": {
+            "carpet": 0,
+            "concrete": 21,
+            "fine_concrete": 0,
+            "hard_tiles": 0,
+            "hard_tiles_large_space": 1,
+            "soft_pvc": 21,
+            "soft_tiles": 0,
+            "tiled": 34,
+            "wood": 49
+          }
+        },
+        "macro_f1": 0.27722716638531186,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 1,
+            "recall": 0.0,
+            "support": 51
+          },
+          "concrete": {
+            "f1": 0.3802469135802469,
+            "precision": 0.4207650273224044,
+            "predicted": 183,
+            "recall": 0.34684684684684686,
+            "support": 222
+          },
+          "fine_concrete": {
+            "f1": 0.07142857142857142,
+            "precision": 0.6666666666666666,
+            "predicted": 6,
+            "recall": 0.03773584905660377,
+            "support": 106
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 7,
+            "recall": 0.0,
+            "support": 57
+          },
+          "soft_pvc": {
+            "f1": 0.4077669902912621,
+            "precision": 0.29577464788732394,
+            "predicted": 142,
+            "recall": 0.65625,
+            "support": 64
+          },
+          "soft_tiles": {
+            "f1": 0.723404255319149,
+            "precision": 0.7083333333333334,
+            "predicted": 72,
+            "recall": 0.7391304347826086,
+            "support": 69
+          },
+          "tiled": {
+            "f1": 0.20134228187919462,
+            "precision": 0.12448132780082988,
+            "predicted": 241,
+            "recall": 0.5263157894736842,
+            "support": 57
+          },
+          "wood": {
+            "f1": 0.4336283185840708,
+            "precision": 0.49,
+            "predicted": 100,
+            "recall": 0.3888888888888889,
+            "support": 126
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 752
+      },
+      "state": "COMPLETE",
+      "value": 0.27722716638531186
+    }
+  ]
+}

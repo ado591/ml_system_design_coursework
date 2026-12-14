@@ -1,0 +1,32 @@
+version = 1
+
+[experiment]
+name = "ml-06-catboost-selected"
+task = "ML-06"
+seed = 42
+baseline = "ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)"
+
+[data]
+raw = "../../data/raw"
+split = "../../data/prepared/split.json"
+split_sha256 = "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80"
+cv = "careercon-group-cv-v1.json"
+cv_sha256 = "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71"
+
+[model]
+factory = "imu_surface.training.catboost:make_model"
+
+[model.params]
+feature_groups = ["statistics", "physical", "dynamics", "energy", "frequency", "temporal", "correlation"]
+absolute_orientation = false
+loss_function = "MultiClass"
+iterations = 71
+depth = 6
+learning_rate = 0.06043479452691242
+l2_leaf_reg = 1.0422259339479671
+thread_count = 1
+
+[benchmark]
+batch_size = 1
+warmup = 10
+repeats = 100
