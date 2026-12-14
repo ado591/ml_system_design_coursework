@@ -19,7 +19,7 @@ C4Container
     System_Boundary(system, "Система определения поверхности") {
         ContainerDb(dvc, "Версии данных", "DVC и файловый кэш", "Реализовано DATA-01. CSV, отчеты и манифест")
         Container(prep, "Подготовка данных", "Python CLI", "Реализовано DATA-01. Аудит и групповой split")
-        Container(train, "Офлайн-обучение и оценка", "Python CLI", "План ML-00–ML-10. Development и итоговый допуск")
+        Container(train, "Офлайн-обучение и оценка", "Python CLI", "Development ML-00–ML-07 и ML-09, итоговый допуск ML-10")
         ContainerDb(mlflow, "Эксперименты и версии моделей", "MLflow", "План ML-00 и ML-10. Runs, артефакты и реестр")
         Container(api, "Сервис распознавания", "FastAPI в Docker", "План SVC-01. Готовность, прогноз и отказ")
         Container(sim, "Клиент воспроизведения", "CLI", "План SVC-01. Записи, сценарии и резервная политика")
