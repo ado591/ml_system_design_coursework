@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="580" viewBox="0 0 860 580" role="img" aria-labelledby="title description">
+  <title id="title">Матрица ошибок Random Forest</title>
+  <desc id="description">Абсолютные количества по 3 008 OOF-окнам. Строки задают истинный класс, столбцы — прогноз. Для hard_tiles нет истинных меток.</desc>
+  <rect x="1" y="1" width="858" height="578" rx="14" fill="#fff" stroke="#d1dce5"/>
+  <g font-family="system-ui, sans-serif" fill="#182939">
+    <text x="24" y="35" font-size="21" font-weight="700">Матрица ошибок Random Forest</text>
+    <text x="24" y="59" font-size="13">Development OOF · 3 008 окон · абсолютные количества</text>
+    <text x="24" y="188" font-size="13" font-weight="700">Истинный класс ↓</text>
+    <text x="600" y="59" font-size="13" font-weight="700">Предсказанный класс ↓</text>
+    <text transform="translate(245 187) rotate(-52)" font-size="12">carpet</text>
+    <text transform="translate(309 187) rotate(-52)" font-size="12">concrete</text>
+    <text transform="translate(373 187) rotate(-52)" font-size="12">fine_concrete</text>
+    <text transform="translate(437 187) rotate(-52)" font-size="12">hard_tiles</text>
+    <text transform="translate(501 187) rotate(-52)" font-size="12">hard_tiles_large_space</text>
+    <text transform="translate(565 187) rotate(-52)" font-size="12">soft_pvc</text>
+    <text transform="translate(629 187) rotate(-52)" font-size="12">soft_tiles</text>
+    <text transform="translate(693 187) rotate(-52)" font-size="12">tiled</text>
+    <text transform="translate(757 187) rotate(-52)" font-size="12">wood</text>
+    <text x="206" y="224" font-size="13" text-anchor="end">carpet</text>
+    <rect x="214" y="201" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="245" y="224" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="278" y="201" width="62" height="36" rx="2" fill="#b8cbde"/>
+    <text x="309" y="224" font-size="13" fill="#182939" text-anchor="middle">42</text>
+    <rect x="342" y="201" width="62" height="36" rx="2" fill="#d4e0eb"/>
+    <text x="373" y="224" font-size="13" fill="#182939" text-anchor="middle">15</text>
+    <rect x="406" y="201" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="437" y="224" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="470" y="201" width="62" height="36" rx="2" fill="#b6cadd"/>
+    <text x="501" y="224" font-size="13" fill="#182939" text-anchor="middle">44</text>
+    <rect x="534" y="201" width="62" height="36" rx="2" fill="#d5e1ec"/>
+    <text x="565" y="224" font-size="13" fill="#182939" text-anchor="middle">14</text>
+    <rect x="598" y="201" width="62" height="36" rx="2" fill="#e8eff5"/>
+    <text x="629" y="224" font-size="13" fill="#182939" text-anchor="middle">3</text>
+    <rect x="662" y="201" width="62" height="36" rx="2" fill="#dfe9f1"/>
+    <text x="693" y="224" font-size="13" fill="#182939" text-anchor="middle">7</text>
+    <rect x="726" y="201" width="62" height="36" rx="2" fill="#afc5da"/>
+    <text x="757" y="224" font-size="13" fill="#182939" text-anchor="middle">53</text>
+    <text x="206" y="262" font-size="13" text-anchor="end">concrete</text>
+    <rect x="214" y="239" width="62" height="36" rx="2" fill="#bccfe0"/>
+    <text x="245" y="262" font-size="13" fill="#182939" text-anchor="middle">37</text>
+    <rect x="278" y="239" width="62" height="36" rx="2" fill="#185591"/>
+    <text x="309" y="262" font-size="13" fill="#fff" text-anchor="middle">365</text>
+    <rect x="342" y="239" width="62" height="36" rx="2" fill="#c3d4e3"/>
+    <text x="373" y="262" font-size="13" fill="#182939" text-anchor="middle">30</text>
+    <rect x="406" y="239" width="62" height="36" rx="2" fill="#eef3f8"/>
+    <text x="437" y="262" font-size="13" fill="#182939" text-anchor="middle">1</text>
+    <rect x="470" y="239" width="62" height="36" rx="2" fill="#d1deea"/>
+    <text x="501" y="262" font-size="13" fill="#182939" text-anchor="middle">17</text>
+    <rect x="534" y="239" width="62" height="36" rx="2" fill="#a7bfd6"/>
+    <text x="565" y="262" font-size="13" fill="#182939" text-anchor="middle">64</text>
+    <rect x="598" y="239" width="62" height="36" rx="2" fill="#dee8f0"/>
+    <text x="629" y="262" font-size="13" fill="#182939" text-anchor="middle">8</text>
+    <rect x="662" y="239" width="62" height="36" rx="2" fill="#a4bdd5"/>
+    <text x="693" y="262" font-size="13" fill="#182939" text-anchor="middle">67</text>
+    <rect x="726" y="239" width="62" height="36" rx="2" fill="#afc5da"/>
+    <text x="757" y="262" font-size="13" fill="#182939" text-anchor="middle">53</text>
+    <text x="206" y="300" font-size="13" text-anchor="end">fine_concrete</text>
+    <rect x="214" y="277" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="245" y="300" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="278" y="277" width="62" height="36" rx="2" fill="#9eb8d2"/>
+    <text x="309" y="300" font-size="13" fill="#182939" text-anchor="middle">76</text>
+    <rect x="342" y="277" width="62" height="36" rx="2" fill="#eef3f8"/>
+    <text x="373" y="300" font-size="13" fill="#182939" text-anchor="middle">1</text>
+    <rect x="406" y="277" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="437" y="300" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="470" y="277" width="62" height="36" rx="2" fill="#b1c7db"/>
+    <text x="501" y="300" font-size="13" fill="#182939" text-anchor="middle">50</text>
+    <rect x="534" y="277" width="62" height="36" rx="2" fill="#bacddf"/>
+    <text x="565" y="300" font-size="13" fill="#182939" text-anchor="middle">39</text>
+    <rect x="598" y="277" width="62" height="36" rx="2" fill="#e3ecf3"/>
+    <text x="629" y="300" font-size="13" fill="#182939" text-anchor="middle">5</text>
+    <rect x="662" y="277" width="62" height="36" rx="2" fill="#adc4d9"/>
+    <text x="693" y="300" font-size="13" fill="#182939" text-anchor="middle">55</text>
+    <rect x="726" y="277" width="62" height="36" rx="2" fill="#cad9e7"/>
+    <text x="757" y="300" font-size="13" fill="#182939" text-anchor="middle">23</text>
+    <text x="206" y="338" font-size="13" text-anchor="end">hard_tiles</text>
+    <rect x="214" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="245" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="278" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="309" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="342" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="373" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="406" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="437" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="470" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="501" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="534" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="565" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="598" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="629" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="662" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="693" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="726" y="315" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="757" y="338" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <text x="206" y="376" font-size="13" text-anchor="end">hard_tiles_large_space</text>
+    <rect x="214" y="353" width="62" height="36" rx="2" fill="#d8e3ed"/>
+    <text x="245" y="376" font-size="13" fill="#182939" text-anchor="middle">12</text>
+    <rect x="278" y="353" width="62" height="36" rx="2" fill="#cfdce9"/>
+    <text x="309" y="376" font-size="13" fill="#182939" text-anchor="middle">19</text>
+    <rect x="342" y="353" width="62" height="36" rx="2" fill="#d1deea"/>
+    <text x="373" y="376" font-size="13" fill="#182939" text-anchor="middle">17</text>
+    <rect x="406" y="353" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="437" y="376" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="470" y="353" width="62" height="36" rx="2" fill="#88a8c7"/>
+    <text x="501" y="376" font-size="13" fill="#182939" text-anchor="middle">112</text>
+    <rect x="534" y="353" width="62" height="36" rx="2" fill="#bed0e1"/>
+    <text x="565" y="376" font-size="13" fill="#182939" text-anchor="middle">35</text>
+    <rect x="598" y="353" width="62" height="36" rx="2" fill="#eaf1f6"/>
+    <text x="629" y="376" font-size="13" fill="#182939" text-anchor="middle">2</text>
+    <rect x="662" y="353" width="62" height="36" rx="2" fill="#acc3d8"/>
+    <text x="693" y="376" font-size="13" fill="#182939" text-anchor="middle">57</text>
+    <rect x="726" y="353" width="62" height="36" rx="2" fill="#dce6f0"/>
+    <text x="757" y="376" font-size="13" fill="#182939" text-anchor="middle">9</text>
+    <text x="206" y="414" font-size="13" text-anchor="end">soft_pvc</text>
+    <rect x="214" y="391" width="62" height="36" rx="2" fill="#dbe5ef"/>
+    <text x="245" y="414" font-size="13" fill="#182939" text-anchor="middle">10</text>
+    <rect x="278" y="391" width="62" height="36" rx="2" fill="#cddbe8"/>
+    <text x="309" y="414" font-size="13" fill="#182939" text-anchor="middle">20</text>
+    <rect x="342" y="391" width="62" height="36" rx="2" fill="#b5c9dc"/>
+    <text x="373" y="414" font-size="13" fill="#182939" text-anchor="middle">46</text>
+    <rect x="406" y="391" width="62" height="36" rx="2" fill="#eef3f8"/>
+    <text x="437" y="414" font-size="13" fill="#182939" text-anchor="middle">1</text>
+    <rect x="470" y="391" width="62" height="36" rx="2" fill="#e3ecf3"/>
+    <text x="501" y="414" font-size="13" fill="#182939" text-anchor="middle">5</text>
+    <rect x="534" y="391" width="62" height="36" rx="2" fill="#225d96"/>
+    <text x="565" y="414" font-size="13" fill="#fff" text-anchor="middle">337</text>
+    <rect x="598" y="391" width="62" height="36" rx="2" fill="#b4c8dc"/>
+    <text x="629" y="414" font-size="13" fill="#182939" text-anchor="middle">47</text>
+    <rect x="662" y="391" width="62" height="36" rx="2" fill="#cddbe8"/>
+    <text x="693" y="414" font-size="13" fill="#182939" text-anchor="middle">20</text>
+    <rect x="726" y="391" width="62" height="36" rx="2" fill="#9fb9d2"/>
+    <text x="757" y="414" font-size="13" fill="#182939" text-anchor="middle">75</text>
+    <text x="206" y="452" font-size="13" text-anchor="end">soft_tiles</text>
+    <rect x="214" y="429" width="62" height="36" rx="2" fill="#e1eaf2"/>
+    <text x="245" y="452" font-size="13" fill="#182939" text-anchor="middle">6</text>
+    <rect x="278" y="429" width="62" height="36" rx="2" fill="#c8d7e6"/>
+    <text x="309" y="452" font-size="13" fill="#182939" text-anchor="middle">25</text>
+    <rect x="342" y="429" width="62" height="36" rx="2" fill="#e3ecf3"/>
+    <text x="373" y="452" font-size="13" fill="#182939" text-anchor="middle">5</text>
+    <rect x="406" y="429" width="62" height="36" rx="2" fill="#e5edf4"/>
+    <text x="437" y="452" font-size="13" fill="#182939" text-anchor="middle">4</text>
+    <rect x="470" y="429" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="501" y="452" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="534" y="429" width="62" height="36" rx="2" fill="#799dc0"/>
+    <text x="565" y="452" font-size="13" fill="#fff" text-anchor="middle">139</text>
+    <rect x="598" y="429" width="62" height="36" rx="2" fill="#b0c6da"/>
+    <text x="629" y="452" font-size="13" fill="#182939" text-anchor="middle">51</text>
+    <rect x="662" y="429" width="62" height="36" rx="2" fill="#e8eff5"/>
+    <text x="693" y="452" font-size="13" fill="#182939" text-anchor="middle">3</text>
+    <rect x="726" y="429" width="62" height="36" rx="2" fill="#dfe9f1"/>
+    <text x="757" y="452" font-size="13" fill="#182939" text-anchor="middle">7</text>
+    <text x="206" y="490" font-size="13" text-anchor="end">tiled</text>
+    <rect x="214" y="467" width="62" height="36" rx="2" fill="#dfe9f1"/>
+    <text x="245" y="490" font-size="13" fill="#182939" text-anchor="middle">7</text>
+    <rect x="278" y="467" width="62" height="36" rx="2" fill="#8dacc9"/>
+    <text x="309" y="490" font-size="13" fill="#182939" text-anchor="middle">103</text>
+    <rect x="342" y="467" width="62" height="36" rx="2" fill="#ccdbe8"/>
+    <text x="373" y="490" font-size="13" fill="#182939" text-anchor="middle">21</text>
+    <rect x="406" y="467" width="62" height="36" rx="2" fill="#eaf1f6"/>
+    <text x="437" y="490" font-size="13" fill="#182939" text-anchor="middle">2</text>
+    <rect x="470" y="467" width="62" height="36" rx="2" fill="#c6d6e5"/>
+    <text x="501" y="490" font-size="13" fill="#182939" text-anchor="middle">27</text>
+    <rect x="534" y="467" width="62" height="36" rx="2" fill="#d2dfeb"/>
+    <text x="565" y="490" font-size="13" fill="#182939" text-anchor="middle">16</text>
+    <rect x="598" y="467" width="62" height="36" rx="2" fill="#f4f8fb"/>
+    <text x="629" y="490" font-size="13" fill="#182939" text-anchor="middle">0</text>
+    <rect x="662" y="467" width="62" height="36" rx="2" fill="#7197bc"/>
+    <text x="693" y="490" font-size="13" fill="#fff" text-anchor="middle">153</text>
+    <rect x="726" y="467" width="62" height="36" rx="2" fill="#9cb7d1"/>
+    <text x="757" y="490" font-size="13" fill="#182939" text-anchor="middle">79</text>
+    <text x="206" y="528" font-size="13" text-anchor="end">wood</text>
+    <rect x="214" y="505" width="62" height="36" rx="2" fill="#cbdae7"/>
+    <text x="245" y="528" font-size="13" fill="#182939" text-anchor="middle">22</text>
+    <rect x="278" y="505" width="62" height="36" rx="2" fill="#a4bdd4"/>
+    <text x="309" y="528" font-size="13" fill="#182939" text-anchor="middle">68</text>
+    <rect x="342" y="505" width="62" height="36" rx="2" fill="#d9e4ee"/>
+    <text x="373" y="528" font-size="13" fill="#182939" text-anchor="middle">11</text>
+    <rect x="406" y="505" width="62" height="36" rx="2" fill="#e3ecf3"/>
+    <text x="437" y="528" font-size="13" fill="#182939" text-anchor="middle">5</text>
+    <rect x="470" y="505" width="62" height="36" rx="2" fill="#eef3f8"/>
+    <text x="501" y="528" font-size="13" fill="#182939" text-anchor="middle">1</text>
+    <rect x="534" y="505" width="62" height="36" rx="2" fill="#9cb7d1"/>
+    <text x="565" y="528" font-size="13" fill="#182939" text-anchor="middle">79</text>
+    <rect x="598" y="505" width="62" height="36" rx="2" fill="#e5edf4"/>
+    <text x="629" y="528" font-size="13" fill="#182939" text-anchor="middle">4</text>
+    <rect x="662" y="505" width="62" height="36" rx="2" fill="#adc3d9"/>
+    <text x="693" y="528" font-size="13" fill="#182939" text-anchor="middle">56</text>
+    <rect x="726" y="505" width="62" height="36" rx="2" fill="#517fad"/>
+    <text x="757" y="528" font-size="13" fill="#fff" text-anchor="middle">221</text>
+    <text x="24" y="565" font-size="12">Ячейки темнее при большем числе окон.</text>
+  </g>
+</svg>
