@@ -228,3 +228,24 @@ done
 перцентиль из другого для оценки работы классификатора. Полные метрики и
 сырые замеры находятся в MLflow и в локальной копии run.
 [Схема признаков](extended-features-v1.md) · [Результаты ML-04](ml-04-report.md)
+
+## Запуск ML-05
+
+Восстановите размеченный снимок и разбиение DATA-01 по инструкции
+[ML-01](#запуск-ml-01). CatBoost использует 227 признаков
+`imu-extended-v1` из выбранной конфигурации ML-04, те же пять групповых
+development-фолдов и CPU-профиль `in-process-v1`.
+
+```bash
+export UV_CACHE_DIR="$PWD/.uv-cache"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+mkdir -p artifacts/ml-05
+uv run --locked --group train python -m imu_surface.train run \
+  configs/training/ml-05.toml --journal artifacts/ml-05/journal.md
+```
+
+Команда сохраняет отдельный MLflow run и зеркало артефактов в
+`artifacts/training/<run-id>/`. Фолдовые bundle содержат модель CatBoost
+в формате CBM. Границы фолдов и признаки заданы конфигурацией.
+[Отчёт ML-05](ml-05-report.md) · [График прогресса](model-development.svg)
