@@ -12,6 +12,8 @@ OOF Accuracy 0,213431 и Macro F1 0,043973 (3 008 окон, 57 групп). В �
 фолда, holdout исключен из обучения и оценки. MLflow run
 `9b61f14aa4aa4929941b47831f729db2` хранит полные OOF, матрицы ошибок,
 профиль, lineage и пять bundle. `make check` — Ruff и 29 тестов.
+Повтор после слияния с `main` (run `9282a102769b41ed8efa6d0b4b9dfc7d`)
+воспроизвёл OOF побайтово и подтвердил все метрики качества.
 [Отчёт](docs/training/ml-01-report.md) · [ADR CV](docs/architecture/adr/0007-development-group-cv.md) ·
 [Первый результат для графика](docs/training/model-development.json)
 
