@@ -10,7 +10,7 @@
 | ARC-01 | Постановка задачи и формализация ML | DONE | SETUP-00 |
 | DATA-01 | Контракты, версия, аудит данных и фиксированное групповое разбиение | DONE | SETUP-00 |
 | ARC-02 | Высокоуровневая архитектура и C4 | DONE | ARC-01, DATA-01 |
-| ARC-03 | Модельная подсистема и альтернативы | TODO | ARC-02 |
+| ARC-03 | Модельная подсистема и альтернативы | DONE | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
 | ML-01 | Dummy Classifier | TODO | ML-00 |
 | ML-02 | Logistic Regression | TODO | ML-01 |
@@ -89,3 +89,15 @@ ARC-03 готова к старту после принятия PR ARC-02.
 `440bc08b094d404c8fdde92c03452b55` завершился успешно. `make check` — Ruff и 27 тестов.
 На полном снимке проверен только загрузчик. Следующая ML-задача — ML-01.
 [Отчет и результаты проверок](docs/training/ml-00-report.md)
+
+
+## Приемка ARC-03
+
+[SAD 2.6](docs/architecture/sad.md#26-архитектура-модельных-компонентов-model-design),
+[две схемы](docs/architecture/diagrams/model-subsystem.md) и
+[ADR 0006](docs/architecture/adr/0006-model-subsystem.md) фиксируют контракт ML-00,
+четыре архитектурные альтернативы, критерии сравнения, версионирование, допуск
+и отказ. Для окончательного выбора в ML-10 нужен пакет доказательств ML-01–ML-09.
+
+`make check` — Ruff и 27 тестов. Проверены lock, SHA-256 split, ссылки и Mermaid.
+Приемка и ограничения — в [отчете ARC-03](docs/architecture/arc-03-report.md).
