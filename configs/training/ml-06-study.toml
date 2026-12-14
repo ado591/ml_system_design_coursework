@@ -1,0 +1,12 @@
+baseline_config = "ml-05.toml"
+baseline_run = "865529bd88ad44f080d50dd8a93eaf22"
+trials = 10
+timeout_seconds = 600
+early_stopping_rounds = 35
+startup_trials = 4
+
+[search]
+depth = [4, 6]
+learning_rate = [0.06, 0.20]
+iterations = [150, 225, 300]
+l2_leaf_reg = [1.0, 10.0]

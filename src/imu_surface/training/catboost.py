@@ -22,10 +22,12 @@ class CatBoostAdapter:
         feature_groups: Sequence[str],
         absolute_orientation: bool,
         thread_count: int = 1,
+        early_stopping_rounds: int | None = None,
         **params,
     ):
         self.extract_features = ExtendedFeatures(feature_groups, absolute_orientation)
         self.thread_count = thread_count
+        self.early_stopping_rounds = early_stopping_rounds
         self.estimator = CatBoostClassifier(
             random_seed=seed,
             task_type="CPU",
@@ -35,13 +37,32 @@ class CatBoostAdapter:
             **params,
         )
 
-    def fit(self, windows: Sequence[Window], labels: Sequence[str]) -> None:
+    def fit(
+        self,
+        windows: Sequence[Window],
+        labels: Sequence[str],
+        *,
+        validation: tuple[Sequence[Window], Sequence[str]] | None = None,
+    ) -> None:
         start = perf_counter_ns()
         try:
             features = self.extract_features(windows)
         finally:
             self.fit_feature_seconds = (perf_counter_ns() - start) / 1e9
-        self.estimator.fit(features, labels)
+        if validation is None:
+            if self.early_stopping_rounds is not None:
+                raise ValueError("CatBoost early stopping requires a tuning validation set")
+            self.estimator.fit(features, labels)
+        else:
+            valid_windows, valid_labels = validation
+            self.estimator.fit(
+                features,
+                labels,
+                eval_set=(self.extract_features(valid_windows), valid_labels),
+                use_best_model=True,
+                early_stopping_rounds=self.early_stopping_rounds,
+            )
+        self.tree_count = self.estimator.tree_count_
 
     def predict_proba(self, windows: Sequence[Window]) -> Sequence[Scores]:
         if len(windows) == 0:
