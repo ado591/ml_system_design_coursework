@@ -64,3 +64,4 @@ Macro F1 снизился с 47,24% до 40,87%. Лучший классичес
 52,49% Accuracy и 45,62% Macro F1 (−1,62 п.п. к CatBoost), p95 0,682 мс,
 максимальный комплект 1 625 043 байта. Holdout исключён.
 [Отчёт](docs/training/ml-09-report.md) · [Метрики и матрицы](docs/training/ml-09-results.json)
+| ml-10-prepare | ML-10 | imu_surface.training.catboost:make_model | FINISHED | 4936f4f179ed43c0a810d862961eea0f | 3dcfe2a6f5ed83c10f1574d4e3a07196b7621b7d | career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42 | — | — | — | 56.9004551669932 | — | 1.50922 | Сравнение: aeb70ef8a2224d8fae79aa756a1fdaee |
