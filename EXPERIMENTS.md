@@ -44,6 +44,7 @@
 | ml-06-catboost-selected | ML-06 | imu_surface.training.catboost:make_model | FINISHED | a1f20500e15b421ca1079208720bcafc | e2ee6301bd54a6635d2a410f4697ca4bb772d3b4 | career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42 | 0.4933510638297872 | 0.40870838792154507 | summary.json → quality.per_class | 68.322981667 | p95 0.601416 | 0.36694 | Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22) |
 | ml-07-cnn | ML-07 | imu_surface.training.cnn:make_model | FINISHED | 704b74b025234d248cae6a7325e428c9 | b533438310bcbd4f032b7bd68b49b99843993c06 | career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42 | 0.2882313829787234 | 0.1940862433350237 | summary.json → quality.per_class | 29.4835295 | p95 0.1965 | 0.039875 | Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22) |
 | ml-07-cnn | ML-07 | imu_surface.training.cnn:make_model | FINISHED | cb553081b6914b7dbe7e7292a6b5b126 | b533438310bcbd4f032b7bd68b49b99843993c06 | career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42 | 0.2882313829787234 | 0.1940862433350237 | summary.json → quality.per_class | 27.483172876 | p95 0.170375 | 0.039875 | Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22) |
+| ml-09-soft-voting | ML-09 | soft-voting-v1 | FINISHED | d3f528c5d0ee44b8a156b2ca4e17290d | 8992e878ad68e799d5495342472b264a9a577008 | career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42 | 0.5249335106382979 | 0.4561951140707333 | summary.json → quality.per_class | 0.0 | p95 0.68175 | 1.54976 | Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22) |
 
 Для ML-06 строки `ml-06-trial-00`–`ml-06-trial-09` относятся к 752 окнам
 закреплённой внутренней validation. Строка `ml-06-catboost-selected` оценивает
@@ -57,3 +58,9 @@ Macro F1 снизился с 47,24% до 40,87%. Лучший классичес
 те же переменные потоков, что ML-05. OOF и кривые обоих запусков идентичны.
 Сравнительный pooled Macro F1 — 19,41% против 47,24% у CatBoost.
 [Отчёт](docs/training/ml-07-report.md) · [Кривые](docs/training/ml-07-learning-curves.svg)
+
+В ML-09 смешаны сохранённые OOF-вероятности CatBoost ML-05 и 1D CNN ML-07
+с фиксированными весами 0,5/0,5. На 3 008 development-окнах ансамбль получил
+52,49% Accuracy и 45,62% Macro F1 (−1,62 п.п. к CatBoost), p95 0,682 мс,
+максимальный комплект 1 625 043 байта. Holdout исключён.
+[Отчёт](docs/training/ml-09-report.md) · [Метрики и матрицы](docs/training/ml-09-results.json)
