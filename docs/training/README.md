@@ -276,3 +276,28 @@ uv run --locked --group train python -m imu_surface.train run \
 
 [Отчёт ML-06](ml-06-report.md) · [История trials](ml-06-optuna.json) ·
 [График Optuna](ml-06-optuna.svg) · [График моделей](model-development.svg)
+
+## Запуск ML-07
+
+Восстановите размеченный снимок и split, как для ML-05. Команда использует
+те же пять закреплённых development-фолдов. Для CNN runner вызывает
+`fit_grouped` с окнами, метками и группами внешнего train. Модель выделяет
+внутреннюю групповую validation для early stopping. В OOF попадают только
+прогнозы на внешней validation.
+
+```bash
+export UV_CACHE_DIR="$PWD/.uv-cache"
+make sync
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+uv run --locked --group train python -m imu_surface.train run configs/training/ml-07.toml
+```
+
+В MLflow и в локальном каталоге запуска для каждого фолда доступны
+`learning-curve.json`, `metrics.json` и `model/`. Payload содержит веса
+лучшей по внутренней validation эпохи, статистики каналов и словарь классов.
+Каноническая форма окна — `[128, 10]`. Перед Conv1d адаптер переставляет оси
+в `[N, 10, 128]`. Для инференса используйте `load_bundle` и `predict_samples`.
+
+[Отчёт ML-07](ml-07-report.md) · [Кривые обучения](ml-07-learning-curves.svg) ·
+[График моделей](model-development.svg)
