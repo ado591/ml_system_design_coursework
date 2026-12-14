@@ -850,6 +850,7 @@ dev = [
 ]
 train = [
     { name = "mlflow-skinny" },
+    { name = "numpy" },
     { name = "scikit-learn" },
 ]
 
@@ -863,6 +864,7 @@ dev = [
 ]
 train = [
     { name = "mlflow-skinny", specifier = ">=3.10,<4" },
+    { name = "numpy", specifier = ">=2,<3" },
     { name = "scikit-learn", specifier = ">=1.6,<2" },
 ]
 
