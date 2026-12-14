@@ -1,0 +1,25 @@
+{
+  "version": "ml-10-holdout-v1",
+  "candidate_config": "ml-05.toml",
+  "candidate_config_sha256": "409d8eedcf2cf474ff00ec5866efd6d6b5fba5d18fb76e8beb8a3b20d4352def",
+  "candidate_oof_run": "865529bd88ad44f080d50dd8a93eaf22",
+  "baseline_oof_run": "aeb70ef8a2224d8fae79aa756a1fdaee",
+  "metrics_version": "arc-01-multiclass-v1",
+  "policy": {
+    "version": "careercon-abstention-v1",
+    "reject_classes": ["hard_tiles"],
+    "min_score": 0.5
+  },
+  "shift": {
+    "channels": ["angular_velocity_X", "angular_velocity_Y", "angular_velocity_Z"],
+    "scale": 1.1
+  },
+  "offline_gates": {
+    "development_macro_f1_gain": 0.1,
+    "holdout_macro_f1": 0.33,
+    "min_coverage": 0.60,
+    "max_selective_risk": 0.41,
+    "max_macro_f1_loss_under_shift": 0.10
+  },
+  "controller_approval": null
+}

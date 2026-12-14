@@ -1,0 +1,47 @@
+{
+  "data": {
+    "candidates": 4096,
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "development_windows": 3029,
+    "evaluation": "development-group-cv-v1",
+    "oof_windows": 3008,
+    "raw_sha256": {
+      "X_test.csv": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+      "X_train.csv": "3832255baaaf8ab28223ddd1187f6fcfd1ba9912f6cf3e71571d50003de4be76",
+      "sample_submission.csv": "d7d777fd0d39c4e868ea01142a8a061ee7a09f95a2f8c966899435e84f13b847",
+      "y_train.csv": "4f8b557b368d8b4111b5497a1055698943627f65577ac0b2fe91cbc76b6961fe"
+    },
+    "schema_version": "imu-window-v1",
+    "seed": 42,
+    "source": "career-con-2019",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "split_version": "group-split-v2",
+    "target_window_fractions": {
+      "holdout": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "train_only_classes": [
+      "hard_tiles"
+    ]
+  },
+  "development_macro_f1_gain": 0.42844775401688845,
+  "files": {
+    "model/bundle.json": "2b2d9878d0afd9627b7520c64486991c6510d3eb2887a6c081adac6e74b93449",
+    "model/payload": "4b04638fd168e47586bd969895dd55bdd123d6727f063e12937efd42b4a1a395",
+    "policy.json": "2a0f17cb04712d3303a924cf1b13604e28c6ea51891c4e15f74cc0adf13b3c45",
+    "smoke.json": "98b5ff432e9f7bb332dd76480b591c93f0f9a099135ae273efefa900ea4bb188"
+  },
+  "fit_commit": "3dcfe2a6f5ed83c10f1574d4e3a07196b7621b7d",
+  "fit_feature_seconds": 0.503035625,
+  "fit_groups": 58,
+  "fit_run_id": "4936f4f179ed43c0a810d862961eea0f",
+  "fit_seconds": 56.9004551669932,
+  "fit_windows": 3029,
+  "model_bytes": 1582534,
+  "protocol_sha256": "28327d576f28ef46fee6bb9d0efa46b578043ce163ca23ecbd984ce43ab0329b",
+  "schema_version": "imu-window-v1",
+  "uv_lock_sha256": "c50862b0a7cf54e78047a809f98f7070bc50c8b5854c41d5aa5d2c14d9b78383",
+  "version": "careercon-catboost-ml10-v1"
+}

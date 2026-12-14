@@ -12,7 +12,7 @@ flowchart TD
     Signals["OPS-02 · дрейф, отказы,<br/>проверенная обратная связь"]
     DataOwner["Владелец данных<br/>проверка новых сессий"]
 
-    subgraph Dev["Development · ML-00–ML-09"]
+    subgraph Dev["Development · ML-00–ML-07 и ML-09"]
         CLI["CLI · TOML, Git, seed и версии"]
         Load["Загрузчик · SHA-256,<br/>целостность окон и групп"]
         Train["Новый адаптер на фолд<br/>fit преобразований и модели по train"]
@@ -58,4 +58,5 @@ flowchart TD
     DataOwner -.->|"после утверждения новая версия"| Data
 ```
 
-[Протокол измерений и допуска](../../training/README.md)
+[Протокол измерений и допуска](../../training/README.md) ·
+[Граф зависимостей задач](../../../PROJECT_PLAN.md#граф-зависимостей-задач)
