@@ -12,7 +12,7 @@
 | ARC-02 | Высокоуровневая архитектура и C4 | DONE | ARC-01, DATA-01 |
 | ARC-03 | Модельная подсистема и альтернативы | TODO | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
-| ML-01 | Dummy Classifier | IN_PROGRESS | ML-00 |
+| ML-01 | Dummy Classifier | DONE | ML-00 |
 | ML-02 | Logistic Regression | TODO | ML-01 |
 | ML-03 | Random Forest на базовых признаках | TODO | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | TODO | ML-03 |
@@ -89,3 +89,13 @@ ARC-03 готова к старту после принятия PR ARC-02.
 `440bc08b094d404c8fdde92c03452b55` завершился успешно. `make check` — Ruff и 27 тестов.
 На полном снимке проверен только загрузчик. Следующая ML-задача — ML-01.
 [Отчет и результаты проверок](docs/training/ml-00-report.md)
+
+## Приемка ML-01
+
+DummyClassifier `most_frequent` фактически обучен отдельно на каждом из пяти
+утвержденных development-фолдов. В MLflow run
+`9b61f14aa4aa4929941b47831f729db2` сохранены метрики, матрицы ошибок, 3 008
+OOF-прогнозов, профиль, lineage и пять bundle. Pooled Accuracy — 0,213431,
+Macro F1 — 0,043973. Holdout исключен из обучения и оценки. `make check` —
+Ruff и 29 тестов. [Отчёт и воспроизведение](docs/training/ml-01-report.md) ·
+[Точка для графика](docs/training/model-development.json). Следующая ML-задача — ML-02.
