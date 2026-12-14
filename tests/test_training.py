@@ -157,6 +157,7 @@ def test_cli_smoke_mlflow_oof_and_serving_parity(synthetic, tmp_path, monkeypatc
     assert run.data.metrics["oof/macro_f1"] == 1
     assert run.data.metrics["fold_summary/macro_f1_mean"] == 1
     assert run.data.metrics["fold_summary/macro_f1_std"] == 0
+    assert run.data.metrics["oof/peak_rss_bytes"] > 0
     assert run_path.name in journal.read_text()
     assert {
         "config.toml",
