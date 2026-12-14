@@ -12,7 +12,7 @@
 | ARC-02 | Высокоуровневая архитектура и C4 | DONE | ARC-01, DATA-01 |
 | ARC-03 | Модельная подсистема и альтернативы | TODO | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
-| ML-01 | Dummy Classifier | TODO | ML-00 |
+| ML-01 | Dummy Classifier | IN_PROGRESS | ML-00 |
 | ML-02 | Logistic Regression | TODO | ML-01 |
 | ML-03 | Random Forest на базовых признаках | TODO | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | TODO | ML-03 |

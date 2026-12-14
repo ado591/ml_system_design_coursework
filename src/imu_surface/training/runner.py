@@ -6,6 +6,7 @@ import sys
 from dataclasses import asdict
 from math import isclose
 from pathlib import Path
+from statistics import mean, pstdev
 from time import perf_counter_ns
 
 from imu_surface.training._smoke_model import SMOKE_FACTORY
@@ -150,6 +151,13 @@ def consolidate(report: dict, batch_size: int) -> None:
     fit = [fold["fit_seconds"] for fold in folds if "fit_seconds" in fold]
     sizes = [fold["model_bytes"] for fold in folds if "model_bytes" in fold]
     timings = [timing for fold in folds for timing in fold["inference_ns"]]
+    quality = [fold["quality"] for fold in folds if fold["status"] == "FINISHED"]
+    if quality:
+        statistics = {}
+        for metric in ("accuracy", "macro_f1"):
+            values = [fold[metric] for fold in quality]
+            statistics[metric] = {"mean": mean(values), "std": pstdev(values)}
+        report["fold_quality"] = {"fold_count": len(quality), **statistics}
     if fit:
         report["fit_seconds"] = sum(fit)
     if sizes:

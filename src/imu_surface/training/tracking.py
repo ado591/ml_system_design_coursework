@@ -71,6 +71,12 @@ def log_metrics(client: MlflowClient, run_id: str, report: dict) -> None:
     items.extend(
         Metric(f"oof/{key}", value, timestamp, 0) for key, value in numeric_metrics(report).items()
     )
+    fold_quality = report.get("fold_quality", {})
+    for metric in ("accuracy", "macro_f1"):
+        items.extend(
+            Metric(f"fold_summary/{metric}_{statistic}", value, timestamp, 0)
+            for statistic, value in fold_quality.get(metric, {}).items()
+        )
     if items:
         client.log_batch(run_id, metrics=items)
 
