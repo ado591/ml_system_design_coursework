@@ -13,7 +13,7 @@
 | ARC-03 | Модельная подсистема и альтернативы | DONE | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
 | ML-01 | Dummy Classifier | DONE | ML-00 |
-| ML-02 | Logistic Regression | TODO | ML-01 |
+| ML-02 | Logistic Regression | IN_PROGRESS | ML-01 |
 | ML-03 | Random Forest на базовых признаках | TODO | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | TODO | ML-03 |
 | ML-05 | CatBoost и LightGBM | TODO | ML-04 |
