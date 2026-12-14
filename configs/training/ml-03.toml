@@ -1,0 +1,31 @@
+version = 1
+
+[experiment]
+name = "ml-03-random-forest-basic-stats"
+task = "ML-03"
+seed = 42
+baseline = "ML-02 Logistic Regression (8126fac1ed9d4064ab58bb69b8c1518d)"
+
+[data]
+raw = "../../data/raw"
+split = "../../data/prepared/split.json"
+split_sha256 = "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80"
+cv = "careercon-group-cv-v1.json"
+cv_sha256 = "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71"
+
+[model]
+factory = "imu_surface.training.random_forest:make_model"
+
+[model.params]
+n_estimators = 100
+criterion = "gini"
+min_samples_split = 2
+min_samples_leaf = 1
+max_features = "sqrt"
+bootstrap = true
+n_jobs = 1
+
+[benchmark]
+batch_size = 1
+warmup = 10
+repeats = 100

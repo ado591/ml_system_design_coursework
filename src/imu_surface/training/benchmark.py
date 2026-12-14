@@ -2,6 +2,7 @@
 
 import os
 import platform
+import resource
 import subprocess
 from collections.abc import Callable, Sequence
 from math import ceil
@@ -18,6 +19,12 @@ THREAD_VARIABLES = (
     "NUMEXPR_NUM_THREADS",
     "VECLIB_MAXIMUM_THREADS",
 )
+
+
+def peak_rss_bytes() -> int:
+    """Return the process lifetime RSS high-water mark on Linux and macOS."""
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak if platform.system() == "Darwin" else peak * 1024
 
 
 def cpu_model() -> str:
@@ -49,6 +56,7 @@ def machine_profile() -> dict:
         "fit_scope": "adapter.fit including fitted preprocessing and estimator",
         "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
         "size_scope": "serialized adapter payload plus bundle.json",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
     }
 
 

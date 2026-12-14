@@ -1,8 +1,24 @@
 # Состояние проекта
 
-Обновлено 14 декабря 2026 года. **ML-02 завершена в `feat/ml-02`**. ML-01 принята в `main` (PR #6).
+Обновлено 14 декабря 2026 года. **ML-03 завершена в `feat/ml-03`**.
+ML-01 и ML-02 приняты в `main` (PR #6 и #7).
 ARC-02, ML-00 и ARC-03 приняты в `main` (PR #3, #4 и #5). SETUP-00,
 DATA-01 и ARC-01 имеют статус DONE.
+
+## ML-03. Random Forest
+
+На тех же 60 признаках `imu-basic-stats-v1` и пяти development-фолдах
+Random Forest получил OOF Accuracy 0,412234 и Macro F1 0,324996.
+Прирост к Logistic Regression — 7,81 и 3,87 п.п., к Dummy — 19,88 и 28,10 п.п.
+В едином CPU-профиле fit занял 3,132050 с, p95 составил 2,256875 мс,
+пиковый RSS процесса обучения — 923,05 МиБ, максимальный bundle — 7 701 582 байта.
+MLflow run `127fa6c595f145ebbf3074bd89f7e5a6` хранит метрики, 3 008 OOF,
+матрицы, MDI всех признаков по фолдам и пять bundle. Holdout исключён.
+У `hard_tiles` нулевой OOF support, у `carpet` — нулевой OOF recall.
+`make check` — Ruff и 33 теста. Проверено точное воспроизведение
+OOF-вероятностей из bundle.
+[Сравнительный отчёт](docs/training/ml-03-report.md) ·
+[График](docs/training/model-development.svg)
 
 ## ML-02. Logistic Regression
 
@@ -106,8 +122,9 @@ DATA-01 ограничилась аудитом данных.
 
 ## Следующие задачи
 
-Следующая ML-задача — ML-03 после принятия ML-02 в `main`. Для сравнения
-закреплены те же фолды, `imu-basic-stats-v1` и результат Logistic Regression.
+Следующая ML-задача — ML-04 после принятия ML-03 в `main`. Для контроля
+закреплены те же фолды и [конфигурация Random Forest](configs/training/ml-03.toml).
+Гипотезы расширения признаков зафиксированы в [отчёте](docs/training/ml-03-report.md#гипотезы-для-ml-04).
 Порядок экспериментов и доказательства для ML-10
 зафиксированы в [модельной подсистеме](docs/architecture/model-subsystem.md#доказательства-для-ml-10).
 

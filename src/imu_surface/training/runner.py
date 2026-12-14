@@ -10,7 +10,7 @@ from statistics import mean, pstdev
 from time import perf_counter_ns
 
 from imu_surface.training._smoke_model import SMOKE_FACTORY
-from imu_surface.training.benchmark import latency_statistics, measure_inference
+from imu_surface.training.benchmark import latency_statistics, measure_inference, peak_rss_bytes
 from imu_surface.training.config import Config, load_config
 from imu_surface.training.data import Development, Fold, load_development
 from imu_surface.training.metrics import classification_metrics
@@ -106,6 +106,10 @@ def evaluate_fold(
             )
     timings = evidence["inference_ns"]
     measure_inference(infer, config.benchmark, timings)
+
+    feature_importance = getattr(restored, "feature_importance", None)
+    if feature_importance is not None:
+        evidence["feature_importance"] = feature_importance()
 
 
 def train(
@@ -208,6 +212,7 @@ def run_experiment(config_path: Path, journal: Path, output_root: Path, command:
         failure = error
         report["failure"] = f"{type(error).__name__}: {error}"
 
+    report["peak_rss_bytes"] = peak_rss_bytes()
     consolidate(report, batch_size)
     try:
         if rows:
