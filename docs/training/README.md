@@ -62,7 +62,7 @@ backend в режиме совместимости. Если сервер или
   моделей CareerCon закреплены пять фолдов `development-group-cv-v1`. Каждый
   фолд содержит список групп validation, остальные development-группы образуют
   train. Каждая допустимая группа оценивается ровно один раз. Группа `hard_tiles`
-  всегда остаётся в train. [ADR 0006](../architecture/adr/0006-development-group-cv.md)
+  всегда остаётся в train. [ADR 0007](../architecture/adr/0007-development-group-cv.md)
 - Зарегистрируйте адаптер как фабрику `module:callable`. CLI вызывает её для каждого
   фолда с `seed=` и `[model.params]`. Контракт `Classifier` содержит `fit`,
   `predict_proba`, `save`, `load`, версию преобразований `transform_version` и

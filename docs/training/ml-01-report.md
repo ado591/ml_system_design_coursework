@@ -29,7 +29,7 @@ Macro F1 0,043973 по восьми классам с положительным
 
 `carpet` отсутствует в validation cv-2 и cv-5, `hard_tiles_large_space` —
 в cv-4. `hard_tiles` присутствует только в train каждого фолда. Holdout
-исключён из обучения и оценки. [Правила фолдов и метрик](../architecture/adr/0006-development-group-cv.md)
+исключён из обучения и оценки. [Правила фолдов и метрик](../architecture/adr/0007-development-group-cv.md)
 
 | Класс | Precision | Recall | F1 | Support | Матрица ошибок, столбец `concrete` |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -1,8 +1,8 @@
 # Состояние проекта
 
 Обновлено 14 декабря 2026 года. **ML-01 завершена в `feat/ml-01`**.
-ARC-02 и ML-00 приняты в `main` (PR #3 и #4). SETUP-00, DATA-01 и ARC-01
-имеют статус DONE.
+ARC-02, ML-00 и ARC-03 приняты в `main` (PR #3, #4 и #5). SETUP-00,
+DATA-01 и ARC-01 имеют статус DONE.
 
 ## ML-01. Первый измеренный baseline
 
@@ -12,8 +12,22 @@ OOF Accuracy 0,213431 и Macro F1 0,043973 (3 008 окон, 57 групп). В �
 фолда, holdout исключен из обучения и оценки. MLflow run
 `9b61f14aa4aa4929941b47831f729db2` хранит полные OOF, матрицы ошибок,
 профиль, lineage и пять bundle. `make check` — Ruff и 29 тестов.
-[Отчёт](docs/training/ml-01-report.md) · [ADR CV](docs/architecture/adr/0006-development-group-cv.md) ·
+[Отчёт](docs/training/ml-01-report.md) · [ADR CV](docs/architecture/adr/0007-development-group-cv.md) ·
 [Первый результат для графика](docs/training/model-development.json)
+
+## ARC-03. Артефакты и фактические проверки
+
+[SAD 2.6](docs/architecture/sad.md#26-архитектура-модельных-компонентов-model-design),
+[модельная подсистема](docs/architecture/model-subsystem.md),
+[Mermaid-схемы](docs/architecture/diagrams/model-subsystem.md) и
+[ADR 0006](docs/architecture/adr/0006-model-subsystem.md) описывают контракт
+преобразований и модели, четыре варианта композиции, сравнение ресурсов и
+качества, артефакты, Champion–Challenger и правила отказа.
+
+`make check` (Ruff и 27 тестов), проверка lock, SHA-256 split, локальных ссылок
+и SVG-рендер обеих схем прошли. На CareerCon модели в ARC-03 не обучались.
+Компоновка production-модели и итоговый допуск открыты до ML-10.
+[Отчет ARC-03](docs/architecture/arc-03-report.md)
 
 ## ML-00. Артефакты и фактические проверки
 
@@ -42,7 +56,7 @@ OOF Accuracy 0,213431 и Macro F1 0,043973 (3 008 окон, 57 групп). В �
 
 Прошли `make check` (21 тест), `uv lock --check`, разбор и рендер пяти
 C4-диаграмм, проверка ссылок и SHA-256 действующего split. Модели не обучались.
-Стыковка формата пакета с ML-00 открыта. [Отчет ARC-02](docs/architecture/arc-02-report.md)
+Контракт загрузчика ML-00 и проект поставки уточнены в ARC-03. [Отчет ARC-02](docs/architecture/arc-02-report.md)
 
 ## ARC-01. Артефакты и фактические проверки
 
@@ -77,9 +91,9 @@ DATA-01 ограничилась аудитом данных.
 
 ## Следующие задачи
 
-ARC-03 может опираться на принятые в ARC-02 модельный интерфейс, бюджеты и
-критические пути из SAD 2.4. Следующая ML-задача — ML-02 после принятия ML-01
-в `main`. Для сравнения закреплены конфигурация CV и результат ML-01.
+Следующая ML-задача — ML-02 после принятия ML-01 в `main`. Для сравнения
+закреплены конфигурация CV и результат ML-01. Порядок экспериментов и доказательства для ML-10
+зафиксированы в [модельной подсистеме](docs/architecture/model-subsystem.md#доказательства-для-ml-10).
 
 ## История SETUP-00
 

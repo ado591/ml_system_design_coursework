@@ -10,7 +10,8 @@
 | [Класс hard_tiles из одной сессии](0003-hard-tiles-coverage.md) | DATA-01 |
 | [Раздельные офлайн-контур и онлайн-исполнение](0004-offline-online-boundary.md) | ARC-02 |
 | [Воспроизводимость обучения и регистрация MLflow](0005-ml-00-training-tracking.md) | ML-00 |
-| [Групповая CV для сравнения моделей CareerCon](0006-development-group-cv.md) | ML-01 |
+| [Общий модельный адаптер и выбор композиции](0006-model-subsystem.md) | ARC-03 |
+| [Групповая CV для сравнения моделей CareerCon](0007-development-group-cv.md) | ML-01 |
 | Режим инференса и версионирование релиза | SVC-01 |
 | Композиция production-модели | ML-10 |
 
