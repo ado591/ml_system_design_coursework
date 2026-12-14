@@ -301,3 +301,12 @@ uv run --locked --group train python -m imu_surface.train run configs/training/m
 
 [Отчёт ML-07](ml-07-report.md) · [Кривые обучения](ml-07-learning-curves.svg) ·
 [График моделей](model-development.svg)
+
+## ML-09. Soft Voting на сохранённых OOF
+
+Команда `uv run --locked --group train python -m imu_surface.training.evaluate_ensemble`
+оценивает фиксированный ансамбль CatBoost и 1D CNN с весами 0,5/0,5.
+Исходные runs загружаются из `artifacts/training`, путь можно переопределить
+через `--source-root`. Составленная для каждого фолда пара загружается через
+`load_ensemble` и принимает тот же контракт окна, что отдельные модели.
+[Воспроизведение, проверка и результаты](ml-09-report.md)
