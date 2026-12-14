@@ -16,15 +16,17 @@ BUNDLE_VERSION = "classifier-bundle-v1"
 Scores = Mapping[str, float]
 
 
-class Classifier(Protocol):
+class Predictor(Protocol):
+    def predict_proba(self, windows: Sequence[Window]) -> Sequence[Scores]: ...
+
+
+class Classifier(Predictor, Protocol):
     """Owns the learned preprocessing and estimator. Prediction is synchronous."""
 
     device: str
     transform_version: str
 
     def fit(self, windows: Sequence[Window], labels: Sequence[str]) -> None: ...
-
-    def predict_proba(self, windows: Sequence[Window]) -> Sequence[Scores]: ...
 
     def save(self, payload: Path) -> None: ...
 
@@ -37,7 +39,7 @@ def new_classifier(config: ModelConfig, seed: int) -> Classifier:
     return factory(seed=seed, **config.params)
 
 
-def predict(model: Classifier, windows: Sequence[Window], classes: tuple[str, ...]):
+def predict(model: Predictor, windows: Sequence[Window], classes: tuple[str, ...]):
     output = []
     vocabulary = set(classes)
     for row in model.predict_proba(windows):
@@ -54,7 +56,7 @@ def predict(model: Classifier, windows: Sequence[Window], classes: tuple[str, ..
     return output
 
 
-def predict_samples(model: Classifier, windows: Sequence[Samples], classes: tuple[str, ...]):
+def predict_samples(model: Predictor, windows: Sequence[Samples], classes: tuple[str, ...]):
     """Serving entry point for indexed sensor samples."""
     return predict(model, [transform_window(samples) for samples in windows], classes)
 
