@@ -155,6 +155,8 @@ def test_cli_smoke_mlflow_oof_and_serving_parity(synthetic, tmp_path, monkeypatc
     assert run.info.status == "FINISHED"
     assert run.data.params["split_sha256"] == synthetic.split_sha256
     assert run.data.metrics["oof/macro_f1"] == 1
+    assert run.data.metrics["fold_summary/macro_f1_mean"] == 1
+    assert run.data.metrics["fold_summary/macro_f1_std"] == 0
     assert run_path.name in journal.read_text()
     assert {
         "config.toml",
@@ -208,5 +210,6 @@ def test_failed_run_keeps_completed_fold(synthetic, tmp_path, monkeypatch):
     assert "oof/accuracy" not in run.data.metrics
     summary = json.loads((run_path / "summary.json").read_bytes())
     assert [fold["status"] for fold in summary["folds"]] == ["FINISHED", "FAILED"]
+    assert summary["fold_quality"]["fold_count"] == 1
     assert "larger than validation" in summary["failure"]
     assert "FAILED" in journal.read_text()
