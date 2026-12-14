@@ -61,9 +61,12 @@ def evaluate_fold(
     evidence["fit_device"] = model.device
     train = [example.window for example in fold.train]
     labels = [example.surface for example in fold.train]
+    fit_grouped = getattr(model, "fit_grouped", None)
     start = perf_counter_ns()
     try:
-        if getattr(model, "early_stopping_rounds", None) is not None:
+        if fit_grouped is not None:
+            fit_grouped(train, labels, [example.group for example in fold.train])
+        elif getattr(model, "early_stopping_rounds", None) is not None:
             if config.data.cv is not None:
                 raise ValueError("early stopping is only supported on fixed tuning validation")
             model.fit(
@@ -81,6 +84,8 @@ def evaluate_fold(
         evidence["fit_completed"] = True
     finally:
         evidence["fit_seconds"] = (perf_counter_ns() - start) / 1e9
+        if hasattr(model, "training_history"):
+            write_json(output / "learning-curve.json", model.training_history)
         if hasattr(model, "fit_feature_seconds"):
             evidence["fit_feature_seconds"] = model.fit_feature_seconds
 

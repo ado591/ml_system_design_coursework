@@ -17,6 +17,7 @@ train = [
     "numpy>=2,<3",
     "optuna>=4,<5",
     "scikit-learn>=1.6,<2",
+    "torch==2.8.0",
 ]
 data = [
     "dvc>=3.60,<4",
@@ -41,3 +42,11 @@ select = ["E", "F", "I", "UP", "B"]
 minversion = "8.4"
 testpaths = ["tests"]
 addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
