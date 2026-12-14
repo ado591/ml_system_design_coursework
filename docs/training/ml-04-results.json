@@ -1,0 +1,3739 @@
+{
+  "data": {
+    "candidates": 4096,
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "raw_sha256": {
+      "X_test.csv": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+      "X_train.csv": "3832255baaaf8ab28223ddd1187f6fcfd1ba9912f6cf3e71571d50003de4be76",
+      "sample_submission.csv": "d7d777fd0d39c4e868ea01142a8a061ee7a09f95a2f8c966899435e84f13b847",
+      "y_train.csv": "4f8b557b368d8b4111b5497a1055698943627f65577ac0b2fe91cbc76b6961fe"
+    },
+    "schema_version": "imu-window-v1",
+    "seed": 42,
+    "source": "career-con-2019",
+    "split_version": "group-split-v2",
+    "target_window_fractions": {
+      "holdout": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "train_only_classes": [
+      "hard_tiles"
+    ],
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "evaluation": "development-group-cv-v1",
+    "development_windows": 3029,
+    "oof_windows": 3008
+  },
+  "numeric_audit": {
+    "development_windows": 3029,
+    "nan_values": 0,
+    "inf_values": 0,
+    "zero_quaternion_samples": 0,
+    "constant_windows_by_channel": {
+      "orientation_X": 0,
+      "orientation_Y": 0,
+      "orientation_Z": 0,
+      "orientation_W": 0,
+      "angular_velocity_X": 0,
+      "angular_velocity_Y": 0,
+      "angular_velocity_Z": 0,
+      "linear_acceleration_X": 0,
+      "linear_acceleration_Y": 0,
+      "linear_acceleration_Z": 0
+    }
+  },
+  "hardware": {
+    "clock": "perf_counter_ns",
+    "cpu": "arm64",
+    "feature_scope": "extract features from canonical windows without classifier prediction",
+    "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+    "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+    "logical_cpu_count": 8,
+    "machine": "arm64",
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "protocol": "in-process-v1",
+    "rss_scope": "process lifetime through evaluation, before run artifact publication",
+    "size_scope": "serialized adapter payload plus bundle.json",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "python": "3.11.15",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "mlflow-skinny": "3.18.0"
+  },
+  "seed": 42,
+  "benchmark": {
+    "batch_size": 1,
+    "warmup": 10,
+    "repeats": 100
+  },
+  "variants": [
+    {
+      "variant": "control",
+      "run_id": "64cfb95707c64011848c880dd668d744",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 60,
+      "mean_absolute_orientation_mdi": 0.5615373211603853,
+      "feature_groups": [],
+      "absolute_orientation": true,
+      "oof_sha256": "57edb9a457cac563f162046820995c11faf53d50ca50dc203f1070ef27087381",
+      "quality": {
+        "accuracy": 0.4122340425531915,
+        "classes_with_support": 8,
+        "macro_f1": 0.32499555103905814,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 94,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5367647058823529,
+            "precision": 0.5083565459610028,
+            "predicted": 718,
+            "recall": 0.5685358255451713,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.005063291139240506,
+            "precision": 0.00684931506849315,
+            "predicted": 146,
+            "recall": 0.004016064257028112,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 13,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.43159922928709055,
+            "precision": 0.4375,
+            "predicted": 256,
+            "recall": 0.42585551330798477,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5249221183800623,
+            "precision": 0.4661134163208852,
+            "predicted": 723,
+            "recall": 0.6007130124777184,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.2833333333333333,
+            "precision": 0.425,
+            "predicted": 120,
+            "recall": 0.2125,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3704600484261501,
+            "precision": 0.3660287081339713,
+            "predicted": 418,
+            "recall": 0.375,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.44782168186423504,
+            "precision": 0.425,
+            "predicted": 520,
+            "recall": 0.4732334047109208,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.41259675920493694,
+          "std": 0.055707476451895124
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.31342975981009297,
+          "std": 0.041711219136177584
+        }
+      },
+      "fit_seconds": 3.2201601250000005,
+      "fit_feature_seconds": 0.537204624,
+      "latency": {
+        "mean_ms_per_window": 2.201642556,
+        "p50_ms": 2.188,
+        "p95_ms": 2.260334,
+        "p99_ms": 2.3415
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.052958956,
+        "p50_ms": 0.052833,
+        "p95_ms": 0.053875,
+        "p99_ms": 0.055541
+      },
+      "model_bytes": 7701582,
+      "peak_rss_bytes": 916684800,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.49843260188087773,
+            "classes_with_support": 8,
+            "macro_f1": 0.35768988194847595,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 0.65284825,
+          "fit_feature_seconds": 0.107313708,
+          "model_bytes": 7001137,
+          "latency": {
+            "mean_ms_per_window": 2.18618705,
+            "p50_ms": 2.177667,
+            "p95_ms": 2.223,
+            "p99_ms": 2.242875
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.052930330000000005,
+            "p50_ms": 0.052917,
+            "p95_ms": 0.053458,
+            "p99_ms": 0.054666
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.376,
+            "classes_with_support": 7,
+            "macro_f1": 0.36746743810594473,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 0.631578708,
+          "fit_feature_seconds": 0.104922625,
+          "model_bytes": 6687993,
+          "latency": {
+            "mean_ms_per_window": 2.1944611899999997,
+            "p50_ms": 2.187833,
+            "p95_ms": 2.243416,
+            "p99_ms": 2.289625
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.05240789,
+            "p50_ms": 0.052417,
+            "p95_ms": 0.052833,
+            "p99_ms": 0.053042
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4467713787085515,
+            "classes_with_support": 8,
+            "macro_f1": 0.26319099831589876,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 0.651474667,
+          "fit_feature_seconds": 0.11057425,
+          "model_bytes": 7701582,
+          "latency": {
+            "mean_ms_per_window": 2.1882929,
+            "p50_ms": 2.183291,
+            "p95_ms": 2.222958,
+            "p99_ms": 2.262583
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.05263412,
+            "p50_ms": 0.052625,
+            "p95_ms": 0.053208,
+            "p99_ms": 0.054959
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.4037735849056604,
+            "classes_with_support": 7,
+            "macro_f1": 0.280993958360806,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 0.6592505,
+          "fit_feature_seconds": 0.109128208,
+          "model_bytes": 7669214,
+          "latency": {
+            "mean_ms_per_window": 2.18976667,
+            "p50_ms": 2.183459,
+            "p95_ms": 2.22025,
+            "p99_ms": 2.25675
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.05367119,
+            "p50_ms": 0.053667,
+            "p95_ms": 0.054042,
+            "p99_ms": 0.054292
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.338006230529595,
+            "classes_with_support": 7,
+            "macro_f1": 0.29780652231933935,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 0.625008,
+          "fit_feature_seconds": 0.105265833,
+          "model_bytes": 7013377,
+          "latency": {
+            "mean_ms_per_window": 2.2495049700000003,
+            "p50_ms": 2.234292,
+            "p95_ms": 2.324042,
+            "p99_ms": 2.64125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.05315125,
+            "p50_ms": 0.053,
+            "p95_ms": 0.053708,
+            "p99_ms": 0.057375
+          }
+        }
+      ]
+    },
+    {
+      "variant": "statistics",
+      "run_id": "eb9dad20ccfd495a97b7a1b9c28023b3",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 102,
+      "mean_absolute_orientation_mdi": 0.4918443641375651,
+      "feature_groups": [
+        "statistics"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "53848338f27ffedeb1e00bdb0b296d5effddfbd52cc94ae6297acb95374fec88",
+      "quality": {
+        "accuracy": 0.40458776595744683,
+        "classes_with_support": 8,
+        "macro_f1": 0.32093884516624627,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 111,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5320959010054138,
+            "precision": 0.5284178187403994,
+            "predicted": 651,
+            "recall": 0.5358255451713395,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 167,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.4174573055028463,
+            "precision": 0.4166666666666667,
+            "predicted": 264,
+            "recall": 0.41825095057034223,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5329103885804917,
+            "precision": 0.48,
+            "predicted": 700,
+            "recall": 0.5989304812834224,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.28651685393258425,
+            "precision": 0.4396551724137931,
+            "predicted": 116,
+            "recall": 0.2125,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.34782608695652173,
+            "precision": 0.3261802575107296,
+            "predicted": 466,
+            "recall": 0.37254901960784315,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4507042253521127,
+            "precision": 0.4250474383301708,
+            "predicted": 527,
+            "recall": 0.4796573875802998,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.40541596879469644,
+          "std": 0.051208166518195805
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.30841628832192525,
+          "std": 0.0366610576855402
+        }
+      },
+      "fit_seconds": 4.683440877,
+      "fit_feature_seconds": 1.030571292,
+      "latency": {
+        "mean_ms_per_window": 2.3229046540000002,
+        "p50_ms": 2.318375,
+        "p95_ms": 2.379333,
+        "p99_ms": 2.524166
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.137152068,
+        "p50_ms": 0.136625,
+        "p95_ms": 0.1405,
+        "p99_ms": 0.143916
+      },
+      "model_bytes": 7745965,
+      "peak_rss_bytes": 940130304,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.4827586206896552,
+            "classes_with_support": 8,
+            "macro_f1": 0.3551823200002284,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 0.946493042,
+          "fit_feature_seconds": 0.19923625,
+          "model_bytes": 7143476,
+          "latency": {
+            "mean_ms_per_window": 2.29495041,
+            "p50_ms": 2.28775,
+            "p95_ms": 2.321084,
+            "p99_ms": 2.350875
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.13687751,
+            "p50_ms": 0.136,
+            "p95_ms": 0.140959,
+            "p99_ms": 0.148542
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.3552,
+            "classes_with_support": 7,
+            "macro_f1": 0.34559716470154844,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 0.918677459,
+          "fit_feature_seconds": 0.205142709,
+          "model_bytes": 6826261,
+          "latency": {
+            "mean_ms_per_window": 2.34428329,
+            "p50_ms": 2.332833,
+            "p95_ms": 2.397042,
+            "p99_ms": 2.610166
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.13749247,
+            "p50_ms": 0.137292,
+            "p95_ms": 0.139209,
+            "p99_ms": 0.142792
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.42757417102966844,
+            "classes_with_support": 8,
+            "macro_f1": 0.2578316630858233,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 0.942524209,
+          "fit_feature_seconds": 0.209857833,
+          "model_bytes": 7678781,
+          "latency": {
+            "mean_ms_per_window": 2.32570001,
+            "p50_ms": 2.316208,
+            "p95_ms": 2.376709,
+            "p99_ms": 2.524166
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.13713626,
+            "p50_ms": 0.136625,
+            "p95_ms": 0.140084,
+            "p99_ms": 0.143916
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.4188679245283019,
+            "classes_with_support": 7,
+            "macro_f1": 0.28753031647441585,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 0.975927167,
+          "fit_feature_seconds": 0.218083,
+          "model_bytes": 7745965,
+          "latency": {
+            "mean_ms_per_window": 2.31929583,
+            "p50_ms": 2.317459,
+            "p95_ms": 2.362333,
+            "p99_ms": 2.449166
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.13662623000000002,
+            "p50_ms": 0.13625,
+            "p95_ms": 0.139125,
+            "p99_ms": 0.142708
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.3426791277258567,
+            "classes_with_support": 7,
+            "macro_f1": 0.2959399773476103,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 0.899819,
+          "fit_feature_seconds": 0.1982515,
+          "model_bytes": 7044169,
+          "latency": {
+            "mean_ms_per_window": 2.33029373,
+            "p50_ms": 2.322333,
+            "p95_ms": 2.388375,
+            "p99_ms": 2.436083
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.13762786999999999,
+            "p50_ms": 0.13725,
+            "p95_ms": 0.141375,
+            "p99_ms": 0.143916
+          }
+        }
+      ]
+    },
+    {
+      "variant": "physical-dynamics",
+      "run_id": "a89793fa8f1e47628d2808af63dccfac",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 134,
+      "mean_absolute_orientation_mdi": 0.4512550433405429,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "00c5ededf7cfa89f9dd65bad4cf0437807e8151e656a000607136b280b1872e1",
+      "quality": {
+        "accuracy": 0.4271941489361702,
+        "classes_with_support": 8,
+        "macro_f1": 0.34058000065425714,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 111,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5156369183829138,
+            "precision": 0.5052316890881914,
+            "predicted": 669,
+            "recall": 0.5264797507788161,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 101,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 9,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.4594594594594595,
+            "precision": 0.4666666666666667,
+            "predicted": 255,
+            "recall": 0.4524714828897338,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5753846153846154,
+            "precision": 0.5060893098782138,
+            "predicted": 739,
+            "recall": 0.6666666666666666,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.34560906515580736,
+            "precision": 0.5398230088495575,
+            "predicted": 113,
+            "recall": 0.25416666666666665,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3634336677814939,
+            "precision": 0.3333333333333333,
+            "predicted": 489,
+            "recall": 0.39950980392156865,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.46511627906976744,
+            "precision": 0.44061302681992337,
+            "predicted": 522,
+            "recall": 0.4925053533190578,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.42781731318418353,
+          "std": 0.04175114165190233
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.32662549593901263,
+          "std": 0.0431363571765002
+        }
+      },
+      "fit_seconds": 5.352877583000001,
+      "fit_feature_seconds": 1.269891042,
+      "latency": {
+        "mean_ms_per_window": 2.343297552,
+        "p50_ms": 2.327541,
+        "p95_ms": 2.392709,
+        "p99_ms": 2.692625
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.18197063,
+        "p50_ms": 0.181584,
+        "p95_ms": 0.187834,
+        "p99_ms": 0.1925
+      },
+      "model_bytes": 7831400,
+      "peak_rss_bytes": 1000751104,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.49216300940438873,
+            "classes_with_support": 8,
+            "macro_f1": 0.36358589398298913,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.074299458,
+          "fit_feature_seconds": 0.250396916,
+          "model_bytes": 7018927,
+          "latency": {
+            "mean_ms_per_window": 2.34238416,
+            "p50_ms": 2.333916,
+            "p95_ms": 2.394334,
+            "p99_ms": 2.423833
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.18400613000000002,
+            "p50_ms": 0.183125,
+            "p95_ms": 0.189833,
+            "p99_ms": 0.193792
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.3824,
+            "classes_with_support": 7,
+            "macro_f1": 0.37520588519889236,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.046589042,
+          "fit_feature_seconds": 0.25573925,
+          "model_bytes": 6842345,
+          "latency": {
+            "mean_ms_per_window": 2.34499455,
+            "p50_ms": 2.330084,
+            "p95_ms": 2.408375,
+            "p99_ms": 2.674708
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.18221332,
+            "p50_ms": 0.181292,
+            "p95_ms": 0.187291,
+            "p99_ms": 0.191667
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4432809773123909,
+            "classes_with_support": 8,
+            "macro_f1": 0.2691883318974595,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.07949275,
+          "fit_feature_seconds": 0.257885625,
+          "model_bytes": 7679361,
+          "latency": {
+            "mean_ms_per_window": 2.32971868,
+            "p50_ms": 2.327,
+            "p95_ms": 2.366875,
+            "p99_ms": 2.384375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.18073957000000002,
+            "p50_ms": 0.180625,
+            "p95_ms": 0.186208,
+            "p99_ms": 0.187792
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.439622641509434,
+            "classes_with_support": 7,
+            "macro_f1": 0.28188438100270796,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.102391625,
+          "fit_feature_seconds": 0.262351792,
+          "model_bytes": 7831400,
+          "latency": {
+            "mean_ms_per_window": 2.32673541,
+            "p50_ms": 2.322,
+            "p95_ms": 2.354834,
+            "p99_ms": 2.404125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.18130494,
+            "p50_ms": 0.180542,
+            "p95_ms": 0.188417,
+            "p99_ms": 0.189833
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.38161993769470404,
+            "classes_with_support": 7,
+            "macro_f1": 0.34326298761301416,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.050104708,
+          "fit_feature_seconds": 0.243517459,
+          "model_bytes": 7162008,
+          "latency": {
+            "mean_ms_per_window": 2.3726549599999998,
+            "p50_ms": 2.325875,
+            "p95_ms": 2.573083,
+            "p99_ms": 3.365667
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.18158919,
+            "p50_ms": 0.181167,
+            "p95_ms": 0.186792,
+            "p99_ms": 0.188583
+          }
+        }
+      ]
+    },
+    {
+      "variant": "frequency-temporal",
+      "run_id": "b615ee9701a3466a80f2622910f54942",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 218,
+      "mean_absolute_orientation_mdi": 0.39017308607007567,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "frequency",
+        "temporal"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "401c1799ab964e9bc51b267b1aded5fb52f45e1397cc7e71ee6ef3b356bd7202",
+      "quality": {
+        "accuracy": 0.4488031914893617,
+        "classes_with_support": 8,
+        "macro_f1": 0.35857667967752543,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 97,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5220030349013657,
+            "precision": 0.5088757396449705,
+            "predicted": 676,
+            "recall": 0.5358255451713395,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 95,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5099457504520796,
+            "precision": 0.4862068965517241,
+            "predicted": 290,
+            "recall": 0.5361216730038023,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6203630623520127,
+            "precision": 0.556657223796034,
+            "predicted": 706,
+            "recall": 0.7005347593582888,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3615819209039548,
+            "precision": 0.5614035087719298,
+            "predicted": 114,
+            "recall": 0.26666666666666666,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3865921787709497,
+            "precision": 0.35523613963039014,
+            "predicted": 487,
+            "recall": 0.42401960784313725,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4681274900398406,
+            "precision": 0.4376163873370577,
+            "predicted": 537,
+            "recall": 0.5032119914346895,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.44932580144145756,
+          "std": 0.037443370493138325
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.34400654045732704,
+          "std": 0.060005981547970356
+        }
+      },
+      "fit_seconds": 6.631194,
+      "fit_feature_seconds": 1.588585583,
+      "latency": {
+        "mean_ms_per_window": 2.46753108,
+        "p50_ms": 2.439167,
+        "p95_ms": 2.576333,
+        "p99_ms": 2.865667
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.28081866,
+        "p50_ms": 0.280667,
+        "p95_ms": 0.287833,
+        "p99_ms": 0.294375
+      },
+      "model_bytes": 8297926,
+      "peak_rss_bytes": 921387008,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.5047021943573667,
+            "classes_with_support": 8,
+            "macro_f1": 0.3741648706896552,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.348585125,
+          "fit_feature_seconds": 0.312293167,
+          "model_bytes": 7648390,
+          "latency": {
+            "mean_ms_per_window": 2.43243541,
+            "p50_ms": 2.425542,
+            "p95_ms": 2.458167,
+            "p99_ms": 2.503375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.28153329,
+            "p50_ms": 0.280958,
+            "p95_ms": 0.287625,
+            "p99_ms": 0.2925
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4432,
+            "classes_with_support": 7,
+            "macro_f1": 0.4427701728455219,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.299961542,
+          "fit_feature_seconds": 0.319509042,
+          "model_bytes": 7296676,
+          "latency": {
+            "mean_ms_per_window": 2.53087462,
+            "p50_ms": 2.452041,
+            "p95_ms": 2.865667,
+            "p99_ms": 3.018
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.27973621000000004,
+            "p50_ms": 0.279125,
+            "p95_ms": 0.287167,
+            "p99_ms": 0.291417
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4432809773123909,
+            "classes_with_support": 8,
+            "macro_f1": 0.2740482771954979,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.332283542,
+          "fit_feature_seconds": 0.321381541,
+          "model_bytes": 8011238,
+          "latency": {
+            "mean_ms_per_window": 2.43975168,
+            "p50_ms": 2.433625,
+            "p95_ms": 2.47225,
+            "p99_ms": 2.526375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.27929125,
+            "p50_ms": 0.279083,
+            "p95_ms": 0.2845,
+            "p99_ms": 0.289209
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.4660377358490566,
+            "classes_with_support": 7,
+            "macro_f1": 0.2957192178628746,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.370498833,
+          "fit_feature_seconds": 0.329501166,
+          "model_bytes": 8297926,
+          "latency": {
+            "mean_ms_per_window": 2.4972882999999997,
+            "p50_ms": 2.491375,
+            "p95_ms": 2.531,
+            "p99_ms": 2.573334
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.2843225,
+            "p50_ms": 0.283959,
+            "p95_ms": 0.290459,
+            "p99_ms": 0.296625
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.3894080996884735,
+            "classes_with_support": 7,
+            "macro_f1": 0.3333301636930857,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.279864958,
+          "fit_feature_seconds": 0.305900667,
+          "model_bytes": 7588541,
+          "latency": {
+            "mean_ms_per_window": 2.43730539,
+            "p50_ms": 2.43275,
+            "p95_ms": 2.478875,
+            "p99_ms": 2.499958
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.27921005,
+            "p50_ms": 0.27875,
+            "p95_ms": 0.285958,
+            "p99_ms": 0.288875
+          }
+        }
+      ]
+    },
+    {
+      "variant": "full",
+      "run_id": "7152f99c737a4e6e9564b9ef65d6324d",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 257,
+      "mean_absolute_orientation_mdi": 0.37388759453164483,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "de4c9c181de83b11b934d834fc89b564dbd8d7035aee2f1f3cdf1c57f0d50fbc",
+      "quality": {
+        "accuracy": 0.4607712765957447,
+        "classes_with_support": 8,
+        "macro_f1": 0.37462877850607595,
+        "per_class": {
+          "carpet": {
+            "f1": 0.030303030303030304,
+            "precision": 0.046511627906976744,
+            "predicted": 86,
+            "recall": 0.02247191011235955,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5374045801526718,
+            "precision": 0.5269461077844312,
+            "predicted": 668,
+            "recall": 0.5482866043613707,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0058309037900874635,
+            "precision": 0.010638297872340425,
+            "predicted": 94,
+            "recall": 0.004016064257028112,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5498154981549815,
+            "precision": 0.5340501792114696,
+            "predicted": 279,
+            "recall": 0.5665399239543726,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6178988326848249,
+            "precision": 0.5483425414364641,
+            "predicted": 724,
+            "recall": 0.7076648841354723,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3956043956043956,
+            "precision": 0.5806451612903226,
+            "predicted": 124,
+            "recall": 0.3,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.39111111111111113,
+            "precision": 0.35772357723577236,
+            "predicted": 492,
+            "recall": 0.43137254901960786,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.469061876247505,
+            "precision": 0.4392523364485981,
+            "predicted": 535,
+            "recall": 0.5032119914346895,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.46123674587192615,
+          "std": 0.026431117936847996
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3613562688108693,
+          "std": 0.06471843996989671
+        }
+      },
+      "fit_seconds": 8.192414208999999,
+      "fit_feature_seconds": 2.271823708,
+      "latency": {
+        "mean_ms_per_window": 2.558916812,
+        "p50_ms": 2.533,
+        "p95_ms": 2.668833,
+        "p99_ms": 2.892916
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.3839915,
+        "p50_ms": 0.379416,
+        "p95_ms": 0.404375,
+        "p99_ms": 0.478833
+      },
+      "model_bytes": 8220400,
+      "peak_rss_bytes": 1064435712,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.493730407523511,
+            "classes_with_support": 8,
+            "macro_f1": 0.3890957063007654,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.532978375,
+          "fit_feature_seconds": 0.40199625,
+          "model_bytes": 7460423,
+          "latency": {
+            "mean_ms_per_window": 2.53051623,
+            "p50_ms": 2.518459,
+            "p95_ms": 2.584,
+            "p99_ms": 2.6435
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.37669796,
+            "p50_ms": 0.375292,
+            "p95_ms": 0.384875,
+            "p99_ms": 0.388583
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4672,
+            "classes_with_support": 7,
+            "macro_f1": 0.4645058727179073,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.535133834,
+          "fit_feature_seconds": 0.413307958,
+          "model_bytes": 7278165,
+          "latency": {
+            "mean_ms_per_window": 2.5459924500000004,
+            "p50_ms": 2.520959,
+            "p95_ms": 2.617,
+            "p99_ms": 2.825334
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.38150952000000005,
+            "p50_ms": 0.380666,
+            "p95_ms": 0.388458,
+            "p99_ms": 0.393125
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.45200698080279234,
+            "classes_with_support": 8,
+            "macro_f1": 0.2778980692033505,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.548523125,
+          "fit_feature_seconds": 0.412124667,
+          "model_bytes": 7919024,
+          "latency": {
+            "mean_ms_per_window": 2.56569789,
+            "p50_ms": 2.543,
+            "p95_ms": 2.644375,
+            "p99_ms": 2.750666
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.40037208,
+            "p50_ms": 0.3935,
+            "p95_ms": 0.449625,
+            "p99_ms": 0.557791
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.47735849056603774,
+            "classes_with_support": 7,
+            "macro_f1": 0.310780545199176,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.82994325,
+          "fit_feature_seconds": 0.642139,
+          "model_bytes": 8220400,
+          "latency": {
+            "mean_ms_per_window": 2.53564209,
+            "p50_ms": 2.529334,
+            "p95_ms": 2.573625,
+            "p99_ms": 2.632166
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.37837709,
+            "p50_ms": 0.378041,
+            "p95_ms": 0.38575,
+            "p99_ms": 0.389625
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.4158878504672897,
+            "classes_with_support": 7,
+            "macro_f1": 0.3645011506331473,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.745835625,
+          "fit_feature_seconds": 0.402255833,
+          "model_bytes": 7560247,
+          "latency": {
+            "mean_ms_per_window": 2.6167354,
+            "p50_ms": 2.593709,
+            "p95_ms": 2.8075,
+            "p99_ms": 2.972084
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.38300085,
+            "p50_ms": 0.379541,
+            "p95_ms": 0.399041,
+            "p99_ms": 0.433084
+          }
+        }
+      ]
+    },
+    {
+      "variant": "no-absolute-orientation",
+      "run_id": "fe48a5c0cbc043b9b807fe965b69cf9f",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 233,
+      "mean_absolute_orientation_mdi": 0.0,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": false,
+      "oof_sha256": "f5d171e1d08339920b61e19bee7a7d5d11778c01177eb6c399973c448d0de854",
+      "quality": {
+        "accuracy": 0.504654255319149,
+        "classes_with_support": 8,
+        "macro_f1": 0.43261570780557757,
+        "per_class": {
+          "carpet": {
+            "f1": 0.009259259259259259,
+            "precision": 0.02631578947368421,
+            "predicted": 38,
+            "recall": 0.0056179775280898875,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5563816604708798,
+            "precision": 0.4619341563786008,
+            "predicted": 972,
+            "recall": 0.6993769470404985,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.14594594594594595,
+            "precision": 0.2231404958677686,
+            "predicted": 121,
+            "recall": 0.10843373493975904,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5379609544468547,
+            "precision": 0.6262626262626263,
+            "predicted": 198,
+            "recall": 0.4714828897338403,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.64171974522293,
+            "precision": 0.5798561151079137,
+            "predicted": 695,
+            "recall": 0.7183600713012478,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.7716535433070866,
+            "precision": 0.7313432835820896,
+            "predicted": 268,
+            "recall": 0.8166666666666667,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.36855670103092786,
+            "precision": 0.38858695652173914,
+            "predicted": 368,
+            "recall": 0.35049019607843135,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4294478527607362,
+            "precision": 0.5028735632183908,
+            "predicted": 348,
+            "recall": 0.3747323340471092,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5068633735738026,
+          "std": 0.04319963228168304
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.43256193910298674,
+          "std": 0.06172232723828377
+        }
+      },
+      "fit_seconds": 7.781954584,
+      "fit_feature_seconds": 2.097013792,
+      "latency": {
+        "mean_ms_per_window": 2.575747154,
+        "p50_ms": 2.56,
+        "p95_ms": 2.653959,
+        "p99_ms": 2.934458
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.38233609399999996,
+        "p50_ms": 0.380084,
+        "p95_ms": 0.393667,
+        "p99_ms": 0.416833
+      },
+      "model_bytes": 13112435,
+      "peak_rss_bytes": 1094500352,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.46865203761755486,
+            "classes_with_support": 8,
+            "macro_f1": 0.36162881928501045,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.545636208,
+          "fit_feature_seconds": 0.401595333,
+          "model_bytes": 11890330,
+          "latency": {
+            "mean_ms_per_window": 2.59353295,
+            "p50_ms": 2.527334,
+            "p95_ms": 2.934458,
+            "p99_ms": 3.559833
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.38990707,
+            "p50_ms": 0.383166,
+            "p95_ms": 0.415459,
+            "p99_ms": 0.52975
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4912,
+            "classes_with_support": 7,
+            "macro_f1": 0.4857182142989167,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.534027459,
+          "fit_feature_seconds": 0.414101667,
+          "model_bytes": 12231146,
+          "latency": {
+            "mean_ms_per_window": 2.54229285,
+            "p50_ms": 2.536917,
+            "p95_ms": 2.581375,
+            "p99_ms": 2.610792
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.37789959,
+            "p50_ms": 0.375416,
+            "p95_ms": 0.384708,
+            "p99_ms": 0.402125
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.47643979057591623,
+            "classes_with_support": 8,
+            "macro_f1": 0.3585470854486268,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.556122875,
+          "fit_feature_seconds": 0.405088875,
+          "model_bytes": 12189802,
+          "latency": {
+            "mean_ms_per_window": 2.55570955,
+            "p50_ms": 2.541209,
+            "p95_ms": 2.637167,
+            "p99_ms": 2.743791
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.37869499,
+            "p50_ms": 0.37775,
+            "p95_ms": 0.388209,
+            "p99_ms": 0.39375
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.5886792452830188,
+            "classes_with_support": 7,
+            "macro_f1": 0.45107097735508656,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.630906542,
+          "fit_feature_seconds": 0.466656458,
+          "model_bytes": 13112435,
+          "latency": {
+            "mean_ms_per_window": 2.5968745600000003,
+            "p50_ms": 2.59175,
+            "p95_ms": 2.635208,
+            "p99_ms": 2.695792
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.38240378,
+            "p50_ms": 0.381541,
+            "p95_ms": 0.392875,
+            "p99_ms": 0.395667
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.5093457943925234,
+            "classes_with_support": 7,
+            "macro_f1": 0.5058445991272933,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.5152615,
+          "fit_feature_seconds": 0.409571459,
+          "model_bytes": 12191162,
+          "latency": {
+            "mean_ms_per_window": 2.59032586,
+            "p50_ms": 2.584125,
+            "p95_ms": 2.654833,
+            "p99_ms": 2.678416
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.38277503999999996,
+            "p50_ms": 0.38125,
+            "p95_ms": 0.391667,
+            "p99_ms": 0.396083
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-statistics",
+      "run_id": "b462a16a0b44422983f4bbec5b8c00d7",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 215,
+      "mean_absolute_orientation_mdi": 0.3906916002159399,
+      "feature_groups": [
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "dc22dfdaea3309256cd32cdb75fcfc6b7eb1f6dfb591fa1618464fe84ec0709f",
+      "quality": {
+        "accuracy": 0.453125,
+        "classes_with_support": 8,
+        "macro_f1": 0.36566453292570067,
+        "per_class": {
+          "carpet": {
+            "f1": 0.007518796992481203,
+            "precision": 0.011363636363636364,
+            "predicted": 88,
+            "recall": 0.0056179775280898875,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5307392996108949,
+            "precision": 0.5303265940902022,
+            "predicted": 643,
+            "recall": 0.5311526479750779,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.005681818181818182,
+            "precision": 0.009708737864077669,
+            "predicted": 103,
+            "recall": 0.004016064257028112,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5316901408450704,
+            "precision": 0.49508196721311476,
+            "predicted": 305,
+            "recall": 0.5741444866920152,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6029074215761285,
+            "precision": 0.5281501340482574,
+            "predicted": 746,
+            "recall": 0.7023172905525846,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.38227146814404434,
+            "precision": 0.5702479338842975,
+            "predicted": 121,
+            "recall": 0.2875,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.4095022624434389,
+            "precision": 0.3802521008403361,
+            "predicted": 476,
+            "recall": 0.44362745098039214,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.455005055611729,
+            "precision": 0.43103448275862066,
+            "predicted": 522,
+            "recall": 0.4817987152034261,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4531977716190101,
+          "std": 0.031151962336651663
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3553907608242612,
+          "std": 0.06319734761928342
+        }
+      },
+      "fit_seconds": 6.482137958,
+      "fit_feature_seconds": 1.5605842079999999,
+      "latency": {
+        "mean_ms_per_window": 2.446866676,
+        "p50_ms": 2.432667,
+        "p95_ms": 2.507125,
+        "p99_ms": 2.543625
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.29484650199999995,
+        "p50_ms": 0.294,
+        "p95_ms": 0.303875,
+        "p99_ms": 0.309625
+      },
+      "model_bytes": 8199235,
+      "peak_rss_bytes": 943063040,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.5062695924764891,
+            "classes_with_support": 8,
+            "macro_f1": 0.40665854495257714,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.310560709,
+          "fit_feature_seconds": 0.311651708,
+          "model_bytes": 7605178,
+          "latency": {
+            "mean_ms_per_window": 2.44265206,
+            "p50_ms": 2.42925,
+            "p95_ms": 2.503667,
+            "p99_ms": 2.553416
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.29454625,
+            "p50_ms": 0.293708,
+            "p95_ms": 0.301583,
+            "p99_ms": 0.305333
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4448,
+            "classes_with_support": 7,
+            "macro_f1": 0.440160599899358,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.27886625,
+          "fit_feature_seconds": 0.313746958,
+          "model_bytes": 7272776,
+          "latency": {
+            "mean_ms_per_window": 2.43218925,
+            "p50_ms": 2.427334,
+            "p95_ms": 2.471291,
+            "p99_ms": 2.507459
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.29310166,
+            "p50_ms": 0.292875,
+            "p95_ms": 0.298959,
+            "p99_ms": 0.310083
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4467713787085515,
+            "classes_with_support": 8,
+            "macro_f1": 0.2779826342453852,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.301717833,
+          "fit_feature_seconds": 0.32328375,
+          "model_bytes": 8027875,
+          "latency": {
+            "mean_ms_per_window": 2.43297131,
+            "p50_ms": 2.427834,
+            "p95_ms": 2.476166,
+            "p99_ms": 2.521
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.29252082,
+            "p50_ms": 0.292375,
+            "p95_ms": 0.297542,
+            "p99_ms": 0.304167
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.45849056603773586,
+            "classes_with_support": 7,
+            "macro_f1": 0.29111542451176925,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.333814333,
+          "fit_feature_seconds": 0.3145615,
+          "model_bytes": 8199235,
+          "latency": {
+            "mean_ms_per_window": 2.4312394900000003,
+            "p50_ms": 2.426,
+            "p95_ms": 2.467916,
+            "p99_ms": 2.500542
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.29299293,
+            "p50_ms": 0.292375,
+            "p95_ms": 0.300166,
+            "p99_ms": 0.304708
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.40965732087227413,
+            "classes_with_support": 7,
+            "macro_f1": 0.3610366005122162,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.257178833,
+          "fit_feature_seconds": 0.297340292,
+          "model_bytes": 7573082,
+          "latency": {
+            "mean_ms_per_window": 2.49528127,
+            "p50_ms": 2.490667,
+            "p95_ms": 2.521083,
+            "p99_ms": 2.567542
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.30107085,
+            "p50_ms": 0.300917,
+            "p95_ms": 0.307458,
+            "p99_ms": 0.312375
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-physical",
+      "run_id": "703dc0d25c554940a579a6fdda355663",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 249,
+      "mean_absolute_orientation_mdi": 0.3743956949858963,
+      "feature_groups": [
+        "statistics",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "b5d35288a14dbad7d02a684d2ecfef69e289a2d71fcd652e9082170dfd821c5d",
+      "quality": {
+        "accuracy": 0.453125,
+        "classes_with_support": 8,
+        "macro_f1": 0.3662729975614883,
+        "per_class": {
+          "carpet": {
+            "f1": 0.015151515151515152,
+            "precision": 0.023255813953488372,
+            "predicted": 86,
+            "recall": 0.011235955056179775,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5293668954996186,
+            "precision": 0.5186846038863976,
+            "predicted": 669,
+            "recall": 0.5404984423676013,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 94,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5512104283054003,
+            "precision": 0.5401459854014599,
+            "predicted": 274,
+            "recall": 0.5627376425855514,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6017147310989868,
+            "precision": 0.5346260387811634,
+            "predicted": 722,
+            "recall": 0.6880570409982175,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3726027397260274,
+            "precision": 0.544,
+            "predicted": 125,
+            "recall": 0.2833333333333333,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3876651982378855,
+            "precision": 0.352,
+            "predicted": 500,
+            "recall": 0.43137254901960786,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4724724724724725,
+            "precision": 0.44360902255639095,
+            "predicted": 532,
+            "recall": 0.5053533190578159,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4539519305830794,
+          "std": 0.028395550300413477
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.35397618191300845,
+          "std": 0.05892389681644071
+        }
+      },
+      "fit_seconds": 7.146301374,
+      "fit_feature_seconds": 1.872562957,
+      "latency": {
+        "mean_ms_per_window": 2.579702572,
+        "p50_ms": 2.543083,
+        "p95_ms": 2.7185,
+        "p99_ms": 3.049792
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.35476965600000004,
+        "p50_ms": 0.354417,
+        "p95_ms": 0.363375,
+        "p99_ms": 0.370833
+      },
+      "model_bytes": 8147013,
+      "peak_rss_bytes": 1211170816,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.4827586206896552,
+            "classes_with_support": 8,
+            "macro_f1": 0.3763567659582039,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.431732291,
+          "fit_feature_seconds": 0.367771875,
+          "model_bytes": 7520588,
+          "latency": {
+            "mean_ms_per_window": 2.5560129500000004,
+            "p50_ms": 2.532333,
+            "p95_ms": 2.647791,
+            "p99_ms": 2.864375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35898165000000004,
+            "p50_ms": 0.357125,
+            "p95_ms": 0.366125,
+            "p99_ms": 0.378042
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4544,
+            "classes_with_support": 7,
+            "macro_f1": 0.4538818714452521,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.407166167,
+          "fit_feature_seconds": 0.373623208,
+          "model_bytes": 7401724,
+          "latency": {
+            "mean_ms_per_window": 2.5683682400000003,
+            "p50_ms": 2.564375,
+            "p95_ms": 2.600583,
+            "p99_ms": 2.62775
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35949834999999997,
+            "p50_ms": 0.35725,
+            "p95_ms": 0.36625,
+            "p99_ms": 0.370833
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.462478184991274,
+            "classes_with_support": 8,
+            "macro_f1": 0.2862980392163214,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.447872333,
+          "fit_feature_seconds": 0.377702875,
+          "model_bytes": 8079557,
+          "latency": {
+            "mean_ms_per_window": 2.5271733100000002,
+            "p50_ms": 2.523959,
+            "p95_ms": 2.565167,
+            "p99_ms": 2.585417
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35452412,
+            "p50_ms": 0.354292,
+            "p95_ms": 0.360458,
+            "p99_ms": 0.364583
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.469811320754717,
+            "classes_with_support": 7,
+            "macro_f1": 0.3065880959707778,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.458153708,
+          "fit_feature_seconds": 0.389095583,
+          "model_bytes": 8147013,
+          "latency": {
+            "mean_ms_per_window": 2.72374419,
+            "p50_ms": 2.637083,
+            "p95_ms": 3.049792,
+            "p99_ms": 3.518959
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.3508775,
+            "p50_ms": 0.350208,
+            "p95_ms": 0.356209,
+            "p99_ms": 0.362584
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.40031152647975077,
+            "classes_with_support": 7,
+            "macro_f1": 0.34675613697448693,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.401376875,
+          "fit_feature_seconds": 0.364369416,
+          "model_bytes": 7545340,
+          "latency": {
+            "mean_ms_per_window": 2.52321417,
+            "p50_ms": 2.514,
+            "p95_ms": 2.586917,
+            "p99_ms": 2.630958
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34996666,
+            "p50_ms": 0.349583,
+            "p95_ms": 0.355083,
+            "p99_ms": 0.358667
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-dynamics",
+      "run_id": "084e103da4574813801927966fc0ef68",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 233,
+      "mean_absolute_orientation_mdi": 0.38177184819621235,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "d835fe7e3ca8b21aaa70ad188cd52ce3e0f758de93383b1bdf13c961bff8d537",
+      "quality": {
+        "accuracy": 0.45179521276595747,
+        "classes_with_support": 8,
+        "macro_f1": 0.36410538764074574,
+        "per_class": {
+          "carpet": {
+            "f1": 0.02142857142857143,
+            "precision": 0.029411764705882353,
+            "predicted": 102,
+            "recall": 0.016853932584269662,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5453125,
+            "precision": 0.5470219435736677,
+            "predicted": 638,
+            "recall": 0.543613707165109,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.005763688760806916,
+            "precision": 0.01020408163265306,
+            "predicted": 98,
+            "recall": 0.004016064257028112,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5267034990791897,
+            "precision": 0.5107142857142857,
+            "predicted": 280,
+            "recall": 0.5437262357414449,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5813415574402467,
+            "precision": 0.5122282608695652,
+            "predicted": 736,
+            "recall": 0.6720142602495544,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3490304709141274,
+            "precision": 0.5206611570247934,
+            "predicted": 121,
+            "recall": 0.2625,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3995510662177329,
+            "precision": 0.36853002070393376,
+            "predicted": 483,
+            "recall": 0.4362745098039216,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4837117472852912,
+            "precision": 0.44871794871794873,
+            "predicted": 546,
+            "recall": 0.5246252676659529,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45293429192085505,
+          "std": 0.041741932634305326
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3481101424512613,
+          "std": 0.05534191947292633
+        }
+      },
+      "fit_seconds": 7.297829875000001,
+      "fit_feature_seconds": 1.9443202910000001,
+      "latency": {
+        "mean_ms_per_window": 2.545797208,
+        "p50_ms": 2.532875,
+        "p95_ms": 2.633583,
+        "p99_ms": 2.794792
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.359853828,
+        "p50_ms": 0.359,
+        "p95_ms": 0.368166,
+        "p99_ms": 0.378417
+      },
+      "model_bytes": 8242485,
+      "peak_rss_bytes": 1066467328,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.5062695924764891,
+            "classes_with_support": 8,
+            "macro_f1": 0.3789880510407556,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.472344666,
+          "fit_feature_seconds": 0.378561958,
+          "model_bytes": 7614700,
+          "latency": {
+            "mean_ms_per_window": 2.57229741,
+            "p50_ms": 2.519875,
+            "p95_ms": 2.794792,
+            "p99_ms": 3.166542
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35928290999999996,
+            "p50_ms": 0.358625,
+            "p95_ms": 0.364792,
+            "p99_ms": 0.378709
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4368,
+            "classes_with_support": 7,
+            "macro_f1": 0.4335319945154464,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.4363565,
+          "fit_feature_seconds": 0.400933125,
+          "model_bytes": 7296188,
+          "latency": {
+            "mean_ms_per_window": 2.50993623,
+            "p50_ms": 2.506167,
+            "p95_ms": 2.540292,
+            "p99_ms": 2.569458
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35809296,
+            "p50_ms": 0.356583,
+            "p95_ms": 0.361917,
+            "p99_ms": 0.371375
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.44851657940663175,
+            "classes_with_support": 8,
+            "macro_f1": 0.26911414469644285,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.463886459,
+          "fit_feature_seconds": 0.381841333,
+          "model_bytes": 8129877,
+          "latency": {
+            "mean_ms_per_window": 2.50398538,
+            "p50_ms": 2.498916,
+            "p95_ms": 2.5495,
+            "p99_ms": 2.564709
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35534495,
+            "p50_ms": 0.355209,
+            "p95_ms": 0.360375,
+            "p99_ms": 0.363084
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.4867924528301887,
+            "classes_with_support": 7,
+            "macro_f1": 0.32148489341604464,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.508862625,
+          "fit_feature_seconds": 0.4053225,
+          "model_bytes": 8242485,
+          "latency": {
+            "mean_ms_per_window": 2.5785370299999997,
+            "p50_ms": 2.573709,
+            "p95_ms": 2.619333,
+            "p99_ms": 2.686625
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36389914,
+            "p50_ms": 0.363583,
+            "p95_ms": 0.372041,
+            "p99_ms": 0.373125
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.3862928348909657,
+            "classes_with_support": 7,
+            "macro_f1": 0.3374316285876172,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.416379625,
+          "fit_feature_seconds": 0.377661375,
+          "model_bytes": 7663660,
+          "latency": {
+            "mean_ms_per_window": 2.5642299900000003,
+            "p50_ms": 2.559959,
+            "p95_ms": 2.608083,
+            "p99_ms": 2.633583
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36264918,
+            "p50_ms": 0.362,
+            "p95_ms": 0.3695,
+            "p99_ms": 0.378417
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-energy",
+      "run_id": "9142a9d71505498abc472b06e9dc8a93",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 239,
+      "mean_absolute_orientation_mdi": 0.37878228874002245,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "frequency",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "cfcea40eddde2975fbbef13727ef981b6234fb6b03e3ca4c3f7552f297765f09",
+      "quality": {
+        "accuracy": 0.45711436170212766,
+        "classes_with_support": 8,
+        "macro_f1": 0.3674528377813731,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 90,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5385190725504861,
+            "precision": 0.5179856115107914,
+            "predicted": 695,
+            "recall": 0.5607476635514018,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.005763688760806916,
+            "precision": 0.01020408163265306,
+            "predicted": 98,
+            "recall": 0.004016064257028112,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 3,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5404411764705882,
+            "precision": 0.5231316725978647,
+            "predicted": 281,
+            "recall": 0.55893536121673,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6106399383191982,
+            "precision": 0.5380434782608695,
+            "predicted": 736,
+            "recall": 0.7058823529411765,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.38333333333333336,
+            "precision": 0.575,
+            "predicted": 120,
+            "recall": 0.2875,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3995433789954338,
+            "precision": 0.37393162393162394,
+            "predicted": 468,
+            "recall": 0.42892156862745096,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4613821138211382,
+            "precision": 0.43907156673114117,
+            "predicted": 517,
+            "recall": 0.4860813704496788,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4573909558585706,
+          "std": 0.03708182110767637
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3520423671924234,
+          "std": 0.06302333365911371
+        }
+      },
+      "fit_seconds": 7.425581917,
+      "fit_feature_seconds": 1.947574458,
+      "latency": {
+        "mean_ms_per_window": 2.5816085,
+        "p50_ms": 2.575834,
+        "p95_ms": 2.638083,
+        "p99_ms": 2.692708
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.365564246,
+        "p50_ms": 0.364042,
+        "p95_ms": 0.376583,
+        "p99_ms": 0.385917
+      },
+      "model_bytes": 8200871,
+      "peak_rss_bytes": 1091698688,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.5141065830721003,
+            "classes_with_support": 8,
+            "macro_f1": 0.38228234786240334,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.496775375,
+          "fit_feature_seconds": 0.378409333,
+          "model_bytes": 7555950,
+          "latency": {
+            "mean_ms_per_window": 2.58659168,
+            "p50_ms": 2.592167,
+            "p95_ms": 2.660834,
+            "p99_ms": 2.779125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36607125,
+            "p50_ms": 0.365,
+            "p95_ms": 0.374458,
+            "p99_ms": 0.377334
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4544,
+            "classes_with_support": 7,
+            "macro_f1": 0.45263315321215225,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.447528167,
+          "fit_feature_seconds": 0.388210083,
+          "model_bytes": 7295102,
+          "latency": {
+            "mean_ms_per_window": 2.58474996,
+            "p50_ms": 2.578583,
+            "p95_ms": 2.632084,
+            "p99_ms": 2.688625
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36636289,
+            "p50_ms": 0.364417,
+            "p95_ms": 0.371584,
+            "p99_ms": 0.385917
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.45898778359511344,
+            "classes_with_support": 8,
+            "macro_f1": 0.27870389801051654,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.496814958,
+          "fit_feature_seconds": 0.3948245,
+          "model_bytes": 8035767,
+          "latency": {
+            "mean_ms_per_window": 2.57719039,
+            "p50_ms": 2.571541,
+            "p95_ms": 2.624166,
+            "p99_ms": 2.645
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36306079999999996,
+            "p50_ms": 0.361875,
+            "p95_ms": 0.371166,
+            "p99_ms": 0.373125
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.46226415094339623,
+            "classes_with_support": 7,
+            "macro_f1": 0.2933335160717137,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.543241417,
+          "fit_feature_seconds": 0.404564125,
+          "model_bytes": 8200871,
+          "latency": {
+            "mean_ms_per_window": 2.58220962,
+            "p50_ms": 2.577292,
+            "p95_ms": 2.612917,
+            "p99_ms": 2.667708
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36679998999999996,
+            "p50_ms": 0.363542,
+            "p95_ms": 0.38375,
+            "p99_ms": 0.388708
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.397196261682243,
+            "classes_with_support": 7,
+            "macro_f1": 0.353258920805331,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.441222,
+          "fit_feature_seconds": 0.381566417,
+          "model_bytes": 7554327,
+          "latency": {
+            "mean_ms_per_window": 2.5773008500000003,
+            "p50_ms": 2.5705,
+            "p95_ms": 2.608708,
+            "p99_ms": 2.666667
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.36552629999999997,
+            "p50_ms": 0.365208,
+            "p95_ms": 0.372416,
+            "p99_ms": 0.373166
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-frequency",
+      "run_id": "53dfc7dda0194bf4a955dff04ed03514",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 203,
+      "mean_absolute_orientation_mdi": 0.400213098234646,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "temporal",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "a4a427c2cf0984e836bccd1925432ee4fe695cfff3cc206fefc97215ab55855a",
+      "quality": {
+        "accuracy": 0.4428191489361702,
+        "classes_with_support": 8,
+        "macro_f1": 0.35947395478025856,
+        "per_class": {
+          "carpet": {
+            "f1": 0.006825938566552901,
+            "precision": 0.008695652173913044,
+            "predicted": 115,
+            "recall": 0.0056179775280898875,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5236641221374045,
+            "precision": 0.5134730538922155,
+            "predicted": 668,
+            "recall": 0.5342679127725857,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 87,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 7,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5553539019963702,
+            "precision": 0.53125,
+            "predicted": 288,
+            "recall": 0.5817490494296578,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5784996133023975,
+            "precision": 0.5109289617486339,
+            "predicted": 732,
+            "recall": 0.6666666666666666,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3697478991596639,
+            "precision": 0.5641025641025641,
+            "predicted": 117,
+            "recall": 0.275,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.38687782805429866,
+            "precision": 0.3592436974789916,
+            "predicted": 476,
+            "recall": 0.41911764705882354,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4548223350253807,
+            "precision": 0.43243243243243246,
+            "predicted": 518,
+            "recall": 0.4796573875802998,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.44288364569616506,
+          "std": 0.04291835261683284
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3487836803089648,
+          "std": 0.06595927195516657
+        }
+      },
+      "fit_seconds": 7.0301054999999995,
+      "fit_feature_seconds": 1.8601508340000001,
+      "latency": {
+        "mean_ms_per_window": 2.4880727940000003,
+        "p50_ms": 2.468291,
+        "p95_ms": 2.546125,
+        "p99_ms": 2.816375
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.31958279,
+        "p50_ms": 0.318958,
+        "p95_ms": 0.327416,
+        "p99_ms": 0.3325
+      },
+      "model_bytes": 8001764,
+      "peak_rss_bytes": 1068662784,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.512539184952978,
+            "classes_with_support": 8,
+            "macro_f1": 0.40927022263898866,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.414513917,
+          "fit_feature_seconds": 0.363234375,
+          "model_bytes": 7349227,
+          "latency": {
+            "mean_ms_per_window": 2.46722581,
+            "p50_ms": 2.462083,
+            "p95_ms": 2.496834,
+            "p99_ms": 2.53775
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.32163826,
+            "p50_ms": 0.321167,
+            "p95_ms": 0.328375,
+            "p99_ms": 0.33475
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.44,
+            "classes_with_support": 7,
+            "macro_f1": 0.44095145829657784,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.370398541,
+          "fit_feature_seconds": 0.374287625,
+          "model_bytes": 7061397,
+          "latency": {
+            "mean_ms_per_window": 2.45893914,
+            "p50_ms": 2.454959,
+            "p95_ms": 2.486792,
+            "p99_ms": 2.523333
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.31880163,
+            "p50_ms": 0.317375,
+            "p95_ms": 0.324542,
+            "p99_ms": 0.335417
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.44153577661431065,
+            "classes_with_support": 8,
+            "macro_f1": 0.2754269182649929,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.437841542,
+          "fit_feature_seconds": 0.372301167,
+          "model_bytes": 7818708,
+          "latency": {
+            "mean_ms_per_window": 2.51375668,
+            "p50_ms": 2.467583,
+            "p95_ms": 2.815667,
+            "p99_ms": 3.141375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.31876990000000005,
+            "p50_ms": 0.3185,
+            "p95_ms": 0.325333,
+            "p99_ms": 0.330792
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.44339622641509435,
+            "classes_with_support": 7,
+            "macro_f1": 0.2859579646791027,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.442320417,
+          "fit_feature_seconds": 0.382575667,
+          "model_bytes": 8001764,
+          "latency": {
+            "mean_ms_per_window": 2.47987613,
+            "p50_ms": 2.466375,
+            "p95_ms": 2.559083,
+            "p99_ms": 2.635792
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.31660624,
+            "p50_ms": 0.316667,
+            "p95_ms": 0.32375,
+            "p99_ms": 0.327334
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.37694704049844235,
+            "classes_with_support": 7,
+            "macro_f1": 0.33231183766516187,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.365031083,
+          "fit_feature_seconds": 0.367752,
+          "model_bytes": 7421026,
+          "latency": {
+            "mean_ms_per_window": 2.52056621,
+            "p50_ms": 2.51475,
+            "p95_ms": 2.550166,
+            "p99_ms": 2.606708
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.32209792,
+            "p50_ms": 0.321583,
+            "p95_ms": 0.328375,
+            "p99_ms": 0.3325
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-temporal",
+      "run_id": "ae5b9dc48b614c08bd5876cdba8d8a1a",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 227,
+      "mean_absolute_orientation_mdi": 0.3884897465610185,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "correlation",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "d4979c2bc362391ae06ff6fc27a4e24571ce9cfe95dba5ae29f80a7db7011007",
+      "quality": {
+        "accuracy": 0.45246010638297873,
+        "classes_with_support": 8,
+        "macro_f1": 0.3627331884104379,
+        "per_class": {
+          "carpet": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 92,
+            "recall": 0.0,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5455938697318008,
+            "precision": 0.5369532428355958,
+            "predicted": 663,
+            "recall": 0.5545171339563862,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 89,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 6,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.52994555353902,
+            "precision": 0.5069444444444444,
+            "predicted": 288,
+            "recall": 0.5551330798479087,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5960061443932412,
+            "precision": 0.5236167341430499,
+            "predicted": 741,
+            "recall": 0.6916221033868093,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.37988826815642457,
+            "precision": 0.576271186440678,
+            "predicted": 118,
+            "recall": 0.2833333333333333,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.38127090301003347,
+            "precision": 0.3496932515337423,
+            "predicted": 489,
+            "recall": 0.41911764705882354,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4691607684529828,
+            "precision": 0.4444444444444444,
+            "predicted": 522,
+            "recall": 0.49678800856531047,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45261149989516974,
+          "std": 0.033894656593652824
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3477716201665384,
+          "std": 0.05873194509681813
+        }
+      },
+      "fit_seconds": 7.2379102500000005,
+      "fit_feature_seconds": 1.906065791,
+      "latency": {
+        "mean_ms_per_window": 2.5790975,
+        "p50_ms": 2.515541,
+        "p95_ms": 2.828292,
+        "p99_ms": 3.584834
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.34699417200000005,
+        "p50_ms": 0.344625,
+        "p95_ms": 0.362708,
+        "p99_ms": 0.369125
+      },
+      "model_bytes": 8079285,
+      "peak_rss_bytes": 1054556160,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.5062695924764891,
+            "classes_with_support": 8,
+            "macro_f1": 0.37517865390869776,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.460815958,
+          "fit_feature_seconds": 0.376462208,
+          "model_bytes": 7331820,
+          "latency": {
+            "mean_ms_per_window": 2.81788631,
+            "p50_ms": 2.697291,
+            "p95_ms": 3.584834,
+            "p99_ms": 4.416542
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.35918744,
+            "p50_ms": 0.357667,
+            "p95_ms": 0.368333,
+            "p99_ms": 0.371834
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4448,
+            "classes_with_support": 7,
+            "macro_f1": 0.4397212764129173,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.4224235,
+          "fit_feature_seconds": 0.375139833,
+          "model_bytes": 7118001,
+          "latency": {
+            "mean_ms_per_window": 2.50268494,
+            "p50_ms": 2.499,
+            "p95_ms": 2.554167,
+            "p99_ms": 2.572083
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34367249,
+            "p50_ms": 0.341417,
+            "p95_ms": 0.3495,
+            "p99_ms": 0.363167
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4607329842931937,
+            "classes_with_support": 8,
+            "macro_f1": 0.2834221553765371,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.457075209,
+          "fit_feature_seconds": 0.384981792,
+          "model_bytes": 7971573,
+          "latency": {
+            "mean_ms_per_window": 2.50020583,
+            "p50_ms": 2.495458,
+            "p95_ms": 2.533333,
+            "p99_ms": 2.569375
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34057214,
+            "p50_ms": 0.340125,
+            "p95_ms": 0.348667,
+            "p99_ms": 0.351834
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.4509433962264151,
+            "classes_with_support": 7,
+            "macro_f1": 0.28571680598811866,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.497437125,
+          "fit_feature_seconds": 0.397142667,
+          "model_bytes": 8079285,
+          "latency": {
+            "mean_ms_per_window": 2.5118179,
+            "p50_ms": 2.5065,
+            "p95_ms": 2.548209,
+            "p99_ms": 2.588125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34585082,
+            "p50_ms": 0.34475,
+            "p95_ms": 0.352875,
+            "p99_ms": 0.359208
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.40031152647975077,
+            "classes_with_support": 7,
+            "macro_f1": 0.3548192091464211,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.400158458,
+          "fit_feature_seconds": 0.372339291,
+          "model_bytes": 7412332,
+          "latency": {
+            "mean_ms_per_window": 2.56289252,
+            "p50_ms": 2.555625,
+            "p95_ms": 2.615625,
+            "p99_ms": 2.642333
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34568796999999996,
+            "p50_ms": 0.345,
+            "p95_ms": 0.352833,
+            "p99_ms": 0.357667
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-correlation",
+      "run_id": "6b5db65bae934cec90f6c8c80e428065",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 242,
+      "mean_absolute_orientation_mdi": 0.37521314316976845,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "orientation_change"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "0014398cc842a946608847be800165764fbb339a1fe54c4f8bcc5385df44a133",
+      "quality": {
+        "accuracy": 0.45378989361702127,
+        "classes_with_support": 8,
+        "macro_f1": 0.36586794593213756,
+        "per_class": {
+          "carpet": {
+            "f1": 0.021739130434782608,
+            "precision": 0.030612244897959183,
+            "predicted": 98,
+            "recall": 0.016853932584269662,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5499231950844854,
+            "precision": 0.5424242424242425,
+            "predicted": 660,
+            "recall": 0.557632398753894,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 101,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 4,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5309090909090909,
+            "precision": 0.5087108013937283,
+            "predicted": 287,
+            "recall": 0.5551330798479087,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.5990783410138248,
+            "precision": 0.5263157894736842,
+            "predicted": 741,
+            "recall": 0.6951871657754011,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.3732590529247911,
+            "precision": 0.5630252100840336,
+            "predicted": 119,
+            "recall": 0.2791666666666667,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.39631336405529954,
+            "precision": 0.3739130434782609,
+            "predicted": 460,
+            "recall": 0.4215686274509804,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4557213930348259,
+            "precision": 0.4256505576208178,
+            "predicted": 538,
+            "recall": 0.49036402569593146,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45456440550104504,
+          "std": 0.029979345629532722
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3537939514604259,
+          "std": 0.06115311439136779
+        }
+      },
+      "fit_seconds": 7.0965451680000005,
+      "fit_feature_seconds": 1.8505484170000002,
+      "latency": {
+        "mean_ms_per_window": 2.5268239240000003,
+        "p50_ms": 2.519084,
+        "p95_ms": 2.587583,
+        "p99_ms": 2.655541
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.34447549,
+        "p50_ms": 0.343833,
+        "p95_ms": 0.355417,
+        "p99_ms": 0.362084
+      },
+      "model_bytes": 8173666,
+      "peak_rss_bytes": 1054457856,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.4890282131661442,
+            "classes_with_support": 8,
+            "macro_f1": 0.3826728416800155,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.435129334,
+          "fit_feature_seconds": 0.3560835,
+          "model_bytes": 7565737,
+          "latency": {
+            "mean_ms_per_window": 2.5708946200000002,
+            "p50_ms": 2.561375,
+            "p95_ms": 2.625667,
+            "p99_ms": 2.655541
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34947205,
+            "p50_ms": 0.347708,
+            "p95_ms": 0.359875,
+            "p99_ms": 0.367042
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4544,
+            "classes_with_support": 7,
+            "macro_f1": 0.45334875299593325,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.400397542,
+          "fit_feature_seconds": 0.3723515,
+          "model_bytes": 7395737,
+          "latency": {
+            "mean_ms_per_window": 2.51579127,
+            "p50_ms": 2.512084,
+            "p95_ms": 2.544708,
+            "p99_ms": 2.575166
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34168792,
+            "p50_ms": 0.341042,
+            "p95_ms": 0.34725,
+            "p99_ms": 0.351541
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.45549738219895286,
+            "classes_with_support": 8,
+            "macro_f1": 0.276236170099996,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.439815167,
+          "fit_feature_seconds": 0.377262583,
+          "model_bytes": 8110018,
+          "latency": {
+            "mean_ms_per_window": 2.4917083399999997,
+            "p50_ms": 2.486625,
+            "p95_ms": 2.535333,
+            "p99_ms": 2.60125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34189375,
+            "p50_ms": 0.341167,
+            "p95_ms": 0.348709,
+            "p99_ms": 0.35575
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.47358490566037736,
+            "classes_with_support": 7,
+            "macro_f1": 0.31041192187997263,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.453491208,
+          "fit_feature_seconds": 0.378411459,
+          "model_bytes": 8173666,
+          "latency": {
+            "mean_ms_per_window": 2.50133288,
+            "p50_ms": 2.495542,
+            "p95_ms": 2.538667,
+            "p99_ms": 2.595417
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.3420437,
+            "p50_ms": 0.341375,
+            "p95_ms": 0.348709,
+            "p99_ms": 0.358
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.40031152647975077,
+            "classes_with_support": 7,
+            "macro_f1": 0.3463000706462123,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.367711917,
+          "fit_feature_seconds": 0.366439375,
+          "model_bytes": 7545609,
+          "latency": {
+            "mean_ms_per_window": 2.5543925099999996,
+            "p50_ms": 2.546375,
+            "p95_ms": 2.6365,
+            "p99_ms": 2.659416
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34728003,
+            "p50_ms": 0.346542,
+            "p95_ms": 0.357709,
+            "p99_ms": 0.362584
+          }
+        }
+      ]
+    },
+    {
+      "variant": "without-orientation-change",
+      "run_id": "5932e893c9f445fb9e755db82d4f667b",
+      "git_commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "status": "FINISHED",
+      "feature_count": 251,
+      "mean_absolute_orientation_mdi": 0.37299293231067804,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation"
+      ],
+      "absolute_orientation": true,
+      "oof_sha256": "e752e74306a40988a43f3fbcc0f6878c0e185711de305cca8746809cc03a2230",
+      "quality": {
+        "accuracy": 0.46941489361702127,
+        "classes_with_support": 8,
+        "macro_f1": 0.3821341618188914,
+        "per_class": {
+          "carpet": {
+            "f1": 0.00749063670411985,
+            "precision": 0.011235955056179775,
+            "predicted": 89,
+            "recall": 0.0056179775280898875,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5468392993145469,
+            "precision": 0.5350223546944859,
+            "predicted": 671,
+            "recall": 0.559190031152648,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "predicted": 92,
+            "recall": 0.0,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": 0.0,
+            "predicted": 5,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5451197053406999,
+            "precision": 0.5285714285714286,
+            "predicted": 280,
+            "recall": 0.5627376425855514,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6176470588235294,
+            "precision": 0.5458276333789329,
+            "predicted": 731,
+            "recall": 0.7112299465240641,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.4461942257217848,
+            "precision": 0.6028368794326241,
+            "predicted": 141,
+            "recall": 0.3541666666666667,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.4097452934662237,
+            "precision": 0.37373737373737376,
+            "predicted": 495,
+            "recall": 0.4534313725490196,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4840370751802266,
+            "precision": 0.4662698412698413,
+            "predicted": 504,
+            "recall": 0.5032119914346895,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.46920835258646115,
+          "std": 0.025016158405521172
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.37024528613282953,
+          "std": 0.06609030380601573
+        }
+      },
+      "fit_seconds": 7.239772418,
+      "fit_feature_seconds": 1.8726972919999998,
+      "latency": {
+        "mean_ms_per_window": 2.513921232,
+        "p50_ms": 2.498209,
+        "p95_ms": 2.576709,
+        "p99_ms": 2.727375
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.33336527,
+        "p50_ms": 0.332584,
+        "p95_ms": 0.340375,
+        "p99_ms": 0.3495
+      },
+      "model_bytes": 8243019,
+      "peak_rss_bytes": 1041350656,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.512539184952978,
+            "classes_with_support": 8,
+            "macro_f1": 0.39820580920539866,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.465022417,
+          "fit_feature_seconds": 0.372255792,
+          "model_bytes": 7675627,
+          "latency": {
+            "mean_ms_per_window": 2.4966621200000003,
+            "p50_ms": 2.488833,
+            "p95_ms": 2.526917,
+            "p99_ms": 2.558458
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.33218334000000005,
+            "p50_ms": 0.33125,
+            "p95_ms": 0.33925,
+            "p99_ms": 0.352083
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.4672,
+            "classes_with_support": 7,
+            "macro_f1": 0.4642465791552199,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.434762458,
+          "fit_feature_seconds": 0.369853042,
+          "model_bytes": 7437065,
+          "latency": {
+            "mean_ms_per_window": 2.4911396299999997,
+            "p50_ms": 2.48725,
+            "p95_ms": 2.522084,
+            "p99_ms": 2.541667
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.33389045,
+            "p50_ms": 0.331916,
+            "p95_ms": 0.339375,
+            "p99_ms": 0.353792
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.4694589877835951,
+            "classes_with_support": 8,
+            "macro_f1": 0.29318944741702224,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.445230792,
+          "fit_feature_seconds": 0.38074225,
+          "model_bytes": 8156795,
+          "latency": {
+            "mean_ms_per_window": 2.5270236400000003,
+            "p50_ms": 2.495,
+            "p95_ms": 2.68675,
+            "p99_ms": 2.884083
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.33492795000000003,
+            "p50_ms": 0.334333,
+            "p95_ms": 0.343292,
+            "p99_ms": 0.344667
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.46226415094339623,
+            "classes_with_support": 7,
+            "macro_f1": 0.29643213942607366,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.471768959,
+          "fit_feature_seconds": 0.386614125,
+          "model_bytes": 8243019,
+          "latency": {
+            "mean_ms_per_window": 2.50541911,
+            "p50_ms": 2.49825,
+            "p95_ms": 2.534416,
+            "p99_ms": 2.583333
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.3326996,
+            "p50_ms": 0.332417,
+            "p95_ms": 0.338416,
+            "p99_ms": 0.343917
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.43457943925233644,
+            "classes_with_support": 7,
+            "macro_f1": 0.3991524554604332,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.422987792,
+          "fit_feature_seconds": 0.363232083,
+          "model_bytes": 7595106,
+          "latency": {
+            "mean_ms_per_window": 2.54936166,
+            "p50_ms": 2.544209,
+            "p95_ms": 2.60075,
+            "p99_ms": 2.612125
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.33312501,
+            "p50_ms": 0.332458,
+            "p95_ms": 0.341584,
+            "p99_ms": 0.349292
+          }
+        }
+      ]
+    },
+    {
+      "variant": "no-orientation",
+      "run_id": "52db4ef4d0314bda974d85d44061cadd",
+      "git_commit": "727b42ddc095651a4600a4ce78da22c4ab291441",
+      "status": "FINISHED",
+      "feature_count": 227,
+      "mean_absolute_orientation_mdi": 0.0,
+      "feature_groups": [
+        "statistics",
+        "physical",
+        "dynamics",
+        "energy",
+        "frequency",
+        "temporal",
+        "correlation"
+      ],
+      "absolute_orientation": false,
+      "oof_sha256": "c515e5732c9d18653ff885d04d164fb9e4724833e3a160b6de1cc9ab2e835209",
+      "quality": {
+        "accuracy": 0.5123005319148937,
+        "classes_with_support": 8,
+        "macro_f1": 0.4376133792990817,
+        "per_class": {
+          "carpet": {
+            "f1": 0.009615384615384616,
+            "precision": 0.03333333333333333,
+            "predicted": 30,
+            "recall": 0.0056179775280898875,
+            "support": 178
+          },
+          "concrete": {
+            "f1": 0.5653266331658291,
+            "precision": 0.47368421052631576,
+            "predicted": 950,
+            "recall": 0.7009345794392523,
+            "support": 642
+          },
+          "fine_concrete": {
+            "f1": 0.16111111111111112,
+            "precision": 0.26126126126126126,
+            "predicted": 111,
+            "recall": 0.11646586345381527,
+            "support": 249
+          },
+          "hard_tiles": {
+            "f1": null,
+            "precision": null,
+            "predicted": 0,
+            "recall": null,
+            "support": 0
+          },
+          "hard_tiles_large_space": {
+            "f1": 0.5353319057815846,
+            "precision": 0.6127450980392157,
+            "predicted": 204,
+            "recall": 0.4752851711026616,
+            "support": 263
+          },
+          "soft_pvc": {
+            "f1": 0.6443579766536965,
+            "precision": 0.5718232044198895,
+            "predicted": 724,
+            "recall": 0.7379679144385026,
+            "support": 561
+          },
+          "soft_tiles": {
+            "f1": 0.7680311890838206,
+            "precision": 0.7216117216117216,
+            "predicted": 273,
+            "recall": 0.8208333333333333,
+            "support": 240
+          },
+          "tiled": {
+            "f1": 0.3793969849246231,
+            "precision": 0.38917525773195877,
+            "predicted": 388,
+            "recall": 0.3700980392156863,
+            "support": 408
+          },
+          "wood": {
+            "f1": 0.4377358490566038,
+            "precision": 0.5304878048780488,
+            "predicted": 328,
+            "recall": 0.37259100642398285,
+            "support": 467
+          }
+        },
+        "version": "arc-01-multiclass-v1",
+        "windows": 3008
+      },
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5144286153236219,
+          "std": 0.04689070793241294
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.4345146989825954,
+          "std": 0.0669737845874637
+        }
+      },
+      "fit_seconds": 7.713823209,
+      "fit_feature_seconds": 1.956133208,
+      "latency": {
+        "mean_ms_per_window": 2.515198226,
+        "p50_ms": 2.502208,
+        "p95_ms": 2.581541,
+        "p99_ms": 2.61775
+      },
+      "feature_latency": {
+        "mean_ms_per_window": 0.344628196,
+        "p50_ms": 0.343334,
+        "p95_ms": 0.356958,
+        "p99_ms": 0.374375
+      },
+      "model_bytes": 13170370,
+      "peak_rss_bytes": 1282506752,
+      "folds": [
+        {
+          "fold": "cv-1",
+          "quality": {
+            "accuracy": 0.4717868338557994,
+            "classes_with_support": 8,
+            "macro_f1": 0.35086856001809014,
+            "version": "arc-01-multiclass-v1",
+            "windows": 638
+          },
+          "fit_seconds": 1.52601525,
+          "fit_feature_seconds": 0.376708958,
+          "model_bytes": 11944702,
+          "latency": {
+            "mean_ms_per_window": 2.51219083,
+            "p50_ms": 2.504916,
+            "p95_ms": 2.537166,
+            "p99_ms": 2.585041
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34816421999999997,
+            "p50_ms": 0.347125,
+            "p95_ms": 0.354792,
+            "p99_ms": 0.358292
+          }
+        },
+        {
+          "fold": "cv-2",
+          "quality": {
+            "accuracy": 0.5056,
+            "classes_with_support": 7,
+            "macro_f1": 0.4884191709433379,
+            "version": "arc-01-multiclass-v1",
+            "windows": 625
+          },
+          "fit_seconds": 1.52165825,
+          "fit_feature_seconds": 0.386579791,
+          "model_bytes": 12247438,
+          "latency": {
+            "mean_ms_per_window": 2.50305248,
+            "p50_ms": 2.498333,
+            "p95_ms": 2.536042,
+            "p99_ms": 2.565208
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34841165999999996,
+            "p50_ms": 0.34475,
+            "p95_ms": 0.362542,
+            "p99_ms": 0.386417
+          }
+        },
+        {
+          "fold": "cv-3",
+          "quality": {
+            "accuracy": 0.47294938917975565,
+            "classes_with_support": 8,
+            "macro_f1": 0.36152171045362597,
+            "version": "arc-01-multiclass-v1",
+            "windows": 573
+          },
+          "fit_seconds": 1.577250792,
+          "fit_feature_seconds": 0.408738584,
+          "model_bytes": 12259134,
+          "latency": {
+            "mean_ms_per_window": 2.49191375,
+            "p50_ms": 2.488375,
+            "p95_ms": 2.516084,
+            "p99_ms": 2.576667
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34074755,
+            "p50_ms": 0.339833,
+            "p95_ms": 0.349042,
+            "p99_ms": 0.351875
+          }
+        },
+        {
+          "fold": "cv-4",
+          "quality": {
+            "accuracy": 0.6,
+            "classes_with_support": 7,
+            "macro_f1": 0.45489905278987164,
+            "version": "arc-01-multiclass-v1",
+            "windows": 530
+          },
+          "fit_seconds": 1.57074025,
+          "fit_feature_seconds": 0.4096195,
+          "model_bytes": 13170370,
+          "latency": {
+            "mean_ms_per_window": 2.5728953900000002,
+            "p50_ms": 2.565709,
+            "p95_ms": 2.602541,
+            "p99_ms": 2.666292
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.34802796999999996,
+            "p50_ms": 0.345333,
+            "p95_ms": 0.36125,
+            "p99_ms": 0.379291
+          }
+        },
+        {
+          "fold": "cv-5",
+          "quality": {
+            "accuracy": 0.5218068535825545,
+            "classes_with_support": 7,
+            "macro_f1": 0.5168650007080515,
+            "version": "arc-01-multiclass-v1",
+            "windows": 642
+          },
+          "fit_seconds": 1.518158667,
+          "fit_feature_seconds": 0.374486375,
+          "model_bytes": 12179710,
+          "latency": {
+            "mean_ms_per_window": 2.49593868,
+            "p50_ms": 2.48775,
+            "p95_ms": 2.546291,
+            "p99_ms": 2.579666
+          },
+          "feature_latency": {
+            "mean_ms_per_window": 0.33778958000000003,
+            "p50_ms": 0.337417,
+            "p95_ms": 0.343083,
+            "p99_ms": 0.344541
+          }
+        }
+      ]
+    }
+  ],
+  "candidate": "no-orientation"
+}

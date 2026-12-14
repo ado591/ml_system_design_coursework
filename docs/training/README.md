@@ -202,3 +202,29 @@ done
 У Random Forest `folds/<имя>/metrics.json` содержит MDI всех 60 признаков
 в поле `feature_importance`.
 [Конфигурация ML-03](../../configs/training/ml-03.toml)
+
+## Запуск ML-04
+
+После восстановления снимка и разбиения DATA-01 по инструкции
+[ML-01](#запуск-ml-01) запустите варианты в зафиксированном порядке.
+Рабочие конфигурации сохраняют параметры леса, seed, split, CV и профиль
+ML-03. Каждый вызов создаёт отдельный MLflow run и сохраняет запись в журнал.
+Цикл продолжает остальные варианты после отказа отдельного прогона.
+
+```bash
+export UV_CACHE_DIR="$PWD/.uv-cache"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+mkdir -p artifacts/ml-04
+for variant in control statistics physical-dynamics frequency-temporal full no-absolute-orientation without-{statistics,physical,dynamics,energy,frequency,temporal,correlation,orientation-change} no-orientation; do
+  uv run --locked --group train python -m imu_surface.train run \
+    "configs/training/ml-04-$variant.toml" --journal artifacts/ml-04/journal.md
+done
+```
+
+`fit_feature_seconds` измеряет извлечение признаков train внутри `fit_seconds`.
+`feature_latency` замеряется отдельно на тех же канонических окнах и с тем же
+числом прогревов и повторов, что и полный инференс. Не вычитайте один
+перцентиль из другого для оценки работы классификатора. Полные метрики и
+сырые замеры находятся в MLflow и в локальной копии run.
+[Схема признаков](extended-features-v1.md) · [Результаты ML-04](ml-04-report.md)

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="624" viewBox="0 0 1030 624" role="img" aria-labelledby="title description">
+  <title id="title">Абляция признаков Random Forest</title>
+  <desc id="description">Лучший вариант: Без признаков ориентации. Вертикальная линия показывает Macro F1 контроля.</desc>
+  <rect x="1" y="1" width="1028" height="622" rx="14" fill="#fff" stroke="#d1dce5"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="35" font-size="22" fill="#182939" text-anchor="start" font-weight="700">Абляция признаков Random Forest</text>
+    <text x="24" y="59" font-size="13" fill="#536478" text-anchor="start">Development OOF · 3 008 окон · 5 групповых фолдов</text>
+    <text x="336" y="93" font-size="14" fill="#182939" text-anchor="start" font-weight="700">Macro F1, %</text>
+    <text x="755" y="93" font-size="14" fill="#182939" text-anchor="start" font-weight="700">Извлечение p95, мс</text>
+    <path d="M336.0 109V576" stroke="#e1e7ec"/>
+    <text x="336.0" y="601" font-size="11" fill="#536478" text-anchor="middle">0</text>
+    <path d="M400.0 109V576" stroke="#e1e7ec"/>
+    <text x="400.0" y="601" font-size="11" fill="#536478" text-anchor="middle">10</text>
+    <path d="M464.0 109V576" stroke="#e1e7ec"/>
+    <text x="464.0" y="601" font-size="11" fill="#536478" text-anchor="middle">20</text>
+    <path d="M528.0 109V576" stroke="#e1e7ec"/>
+    <text x="528.0" y="601" font-size="11" fill="#536478" text-anchor="middle">30</text>
+    <path d="M592.0 109V576" stroke="#e1e7ec"/>
+    <text x="592.0" y="601" font-size="11" fill="#536478" text-anchor="middle">40</text>
+    <path d="M656.0 109V576" stroke="#e1e7ec"/>
+    <text x="656.0" y="601" font-size="11" fill="#536478" text-anchor="middle">50</text>
+    <path d="M543.9971526649972 109V576" stroke="#89a5bb"/>
+    <path d="M755 109V576" stroke="#e1e7ec"/>
+    <text x="755" y="601" font-size="11" fill="#536478" text-anchor="middle">0,00</text>
+    <path d="M805 109V576" stroke="#e1e7ec"/>
+    <text x="805" y="601" font-size="11" fill="#536478" text-anchor="middle">0,12</text>
+    <path d="M855 109V576" stroke="#e1e7ec"/>
+    <text x="855" y="601" font-size="11" fill="#536478" text-anchor="middle">0,25</text>
+    <path d="M905 109V576" stroke="#e1e7ec"/>
+    <text x="905" y="601" font-size="11" fill="#536478" text-anchor="middle">0,38</text>
+    <path d="M955 109V576" stroke="#e1e7ec"/>
+    <text x="955" y="601" font-size="11" fill="#536478" text-anchor="middle">0,50</text>
+    <text x="24" y="129" font-size="13" fill="#182939" text-anchor="start">Контроль ML-03</text>
+    <rect x="336" y="116" width="208.00" height="16" rx="3" fill="#195c9f"/>
+    <text x="550.9971526649972" y="129" font-size="12" fill="#182939" text-anchor="start">32,50</text>
+    <rect x="755" y="116" width="21.55" height="16" rx="3" fill="#647d94"/>
+    <text x="783.55" y="129" font-size="12" fill="#182939" text-anchor="start">0,054</text>
+    <text x="24" y="159" font-size="13" fill="#182939" text-anchor="start">+ Расширенные статистики</text>
+    <rect x="336" y="146" width="205.40" height="16" rx="3" fill="#195c9f"/>
+    <text x="548.4008609063976" y="159" font-size="12" fill="#182939" text-anchor="start">32,09</text>
+    <rect x="755" y="146" width="56.20" height="16" rx="3" fill="#647d94"/>
+    <text x="818.2" y="159" font-size="12" fill="#182939" text-anchor="start">0,141</text>
+    <text x="24" y="189" font-size="13" fill="#182939" text-anchor="start">+ Физика и динамика</text>
+    <rect x="336" y="176" width="217.97" height="16" rx="3" fill="#195c9f"/>
+    <text x="560.9712004187246" y="189" font-size="12" fill="#182939" text-anchor="start">34,06</text>
+    <rect x="755" y="176" width="75.13" height="16" rx="3" fill="#647d94"/>
+    <text x="837.1336" y="189" font-size="12" fill="#182939" text-anchor="start">0,188</text>
+    <text x="24" y="219" font-size="13" fill="#182939" text-anchor="start">+ Частотные и временные</text>
+    <rect x="336" y="206" width="229.49" height="16" rx="3" fill="#195c9f"/>
+    <text x="572.4890749936162" y="219" font-size="12" fill="#182939" text-anchor="start">35,86</text>
+    <rect x="755" y="206" width="115.13" height="16" rx="3" fill="#647d94"/>
+    <text x="877.1332" y="219" font-size="12" fill="#182939" text-anchor="start">0,288</text>
+    <text x="24" y="249" font-size="13" fill="#182939" text-anchor="start">Полный набор</text>
+    <rect x="336" y="236" width="239.76" height="16" rx="3" fill="#195c9f"/>
+    <text x="582.7624182438886" y="249" font-size="12" fill="#182939" text-anchor="start">37,46</text>
+    <rect x="755" y="236" width="161.75" height="16" rx="3" fill="#647d94"/>
+    <text x="923.75" y="249" font-size="12" fill="#182939" text-anchor="start">0,404</text>
+    <text x="24" y="279" font-size="13" fill="#182939" text-anchor="start">Без абсолютной ориентации</text>
+    <rect x="336" y="266" width="276.87" height="16" rx="3" fill="#195c9f"/>
+    <text x="619.8740529955696" y="279" font-size="12" fill="#182939" text-anchor="start">43,26</text>
+    <rect x="755" y="266" width="157.47" height="16" rx="3" fill="#647d94"/>
+    <text x="919.4668" y="279" font-size="12" fill="#182939" text-anchor="start">0,394</text>
+    <text x="24" y="309" font-size="13" fill="#182939" text-anchor="start">Полный − статистики</text>
+    <rect x="336" y="296" width="234.03" height="16" rx="3" fill="#195c9f"/>
+    <text x="577.0253010724484" y="309" font-size="12" fill="#182939" text-anchor="start">36,57</text>
+    <rect x="755" y="296" width="121.55" height="16" rx="3" fill="#647d94"/>
+    <text x="883.55" y="309" font-size="12" fill="#182939" text-anchor="start">0,304</text>
+    <text x="24" y="339" font-size="13" fill="#182939" text-anchor="start">Полный − физика</text>
+    <rect x="336" y="326" width="234.41" height="16" rx="3" fill="#195c9f"/>
+    <text x="577.4147184393526" y="339" font-size="12" fill="#182939" text-anchor="start">36,63</text>
+    <rect x="755" y="326" width="145.35" height="16" rx="3" fill="#647d94"/>
+    <text x="907.35" y="339" font-size="12" fill="#182939" text-anchor="start">0,363</text>
+    <text x="24" y="369" font-size="13" fill="#182939" text-anchor="start">Полный − динамика</text>
+    <rect x="336" y="356" width="233.03" height="16" rx="3" fill="#195c9f"/>
+    <text x="576.0274480900773" y="369" font-size="12" fill="#182939" text-anchor="start">36,41</text>
+    <rect x="755" y="356" width="147.27" height="16" rx="3" fill="#647d94"/>
+    <text x="909.2664" y="369" font-size="12" fill="#182939" text-anchor="start">0,368</text>
+    <text x="24" y="399" font-size="13" fill="#182939" text-anchor="start">Полный − энергия</text>
+    <rect x="336" y="386" width="235.17" height="16" rx="3" fill="#195c9f"/>
+    <text x="578.1698161800788" y="399" font-size="12" fill="#182939" text-anchor="start">36,75</text>
+    <rect x="755" y="386" width="150.63" height="16" rx="3" fill="#647d94"/>
+    <text x="912.6332" y="399" font-size="12" fill="#182939" text-anchor="start">0,377</text>
+    <text x="24" y="429" font-size="13" fill="#182939" text-anchor="start">Полный − частотные</text>
+    <rect x="336" y="416" width="230.06" height="16" rx="3" fill="#195c9f"/>
+    <text x="573.0633310593655" y="429" font-size="12" fill="#182939" text-anchor="start">35,95</text>
+    <rect x="755" y="416" width="130.97" height="16" rx="3" fill="#647d94"/>
+    <text x="892.9664" y="429" font-size="12" fill="#182939" text-anchor="start">0,327</text>
+    <text x="24" y="459" font-size="13" fill="#182939" text-anchor="start">Полный − временные</text>
+    <rect x="336" y="446" width="232.15" height="16" rx="3" fill="#195c9f"/>
+    <text x="575.1492405826802" y="459" font-size="12" fill="#182939" text-anchor="start">36,27</text>
+    <rect x="755" y="446" width="145.08" height="16" rx="3" fill="#647d94"/>
+    <text x="907.0832" y="459" font-size="12" fill="#182939" text-anchor="start">0,363</text>
+    <text x="24" y="489" font-size="13" fill="#182939" text-anchor="start">Полный − корреляции</text>
+    <rect x="336" y="476" width="234.16" height="16" rx="3" fill="#195c9f"/>
+    <text x="577.1554853965681" y="489" font-size="12" fill="#182939" text-anchor="start">36,59</text>
+    <rect x="755" y="476" width="142.17" height="16" rx="3" fill="#647d94"/>
+    <text x="904.1668" y="489" font-size="12" fill="#182939" text-anchor="start">0,355</text>
+    <text x="24" y="519" font-size="13" fill="#182939" text-anchor="start">Полный − изменения ориентации</text>
+    <rect x="336" y="506" width="244.57" height="16" rx="3" fill="#195c9f"/>
+    <text x="587.5658635640905" y="519" font-size="12" fill="#182939" text-anchor="start">38,21</text>
+    <rect x="755" y="506" width="136.15" height="16" rx="3" fill="#647d94"/>
+    <text x="898.15" y="519" font-size="12" fill="#182939" text-anchor="start">0,340</text>
+    <text x="24" y="549" font-size="13" fill="#182939" text-anchor="start" font-weight="700">Без признаков ориентации</text>
+    <rect x="336" y="536" width="280.07" height="16" rx="3" fill="#1d755c"/>
+    <text x="623.0725627514123" y="549" font-size="12" fill="#182939" text-anchor="start">43,76</text>
+    <rect x="755" y="536" width="142.78" height="16" rx="3" fill="#1d755c"/>
+    <text x="904.7832" y="549" font-size="12" fill="#182939" text-anchor="start">0,357</text>
+  </g>
+</svg>

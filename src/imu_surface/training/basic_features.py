@@ -13,10 +13,14 @@ STATISTICS = ("mean", "std", "min", "max", "median", "range")
 FEATURE_NAMES = tuple(f"{channel}__{statistic}" for channel in CHANNELS for statistic in STATISTICS)
 
 
-def extract_basic_features(windows: Sequence[Window]) -> NDArray[np.float64]:
-    """Return one row per canonical window, in FEATURE_NAMES order."""
+def extract_basic_features(
+    windows: Sequence[Window], *, absolute_orientation: bool = True
+) -> NDArray[np.float64]:
+    """Return one row per window in FEATURE_NAMES order, optionally inertial only."""
+    first_channel = 0 if absolute_orientation else 4
+    width = (len(CHANNELS) - first_channel) * len(STATISTICS)
     if len(windows) == 0:
-        return np.empty((0, len(FEATURE_NAMES)), dtype=np.float64)
+        return np.empty((0, width), dtype=np.float64)
 
     values = np.asarray(windows, dtype=np.float64)
     if values.shape != (len(windows), WINDOW_SIZE, len(CHANNELS)):
@@ -24,6 +28,7 @@ def extract_basic_features(windows: Sequence[Window]) -> NDArray[np.float64]:
             f"{FEATURE_VERSION} requires canonical {WINDOW_SIZE} × {len(CHANNELS)} windows"
         )
 
+    values = values[:, :, first_channel:]
     minimum = values.min(axis=1)
     maximum = values.max(axis=1)
     features = np.stack(
@@ -37,4 +42,4 @@ def extract_basic_features(windows: Sequence[Window]) -> NDArray[np.float64]:
         ),
         axis=2,
     )
-    return features.reshape(len(windows), len(FEATURE_NAMES))
+    return features.reshape(len(windows), width)

@@ -15,7 +15,7 @@
 | ML-01 | Dummy Classifier | DONE | ML-00 |
 | ML-02 | Logistic Regression | DONE | ML-01 |
 | ML-03 | Random Forest на базовых признаках | DONE | ML-02 |
-| ML-04 | Random Forest с расширенными признаками | TODO | ML-03 |
+| ML-04 | Random Forest с расширенными признаками | DONE | ML-03 |
 | ML-05 | CatBoost и LightGBM | TODO | ML-04 |
 | ML-06 | Подбор гиперпараметров и отбор признаков | TODO | ML-05 |
 | ML-07 | Базовая 1D CNN | TODO | ML-06 |
@@ -133,3 +133,15 @@ OOF, модели, все метрики, матрицы ошибок, fit, late
 `hard_tiles` нулевой OOF support. `make check` — Ruff и 33 теста.
 ML-04 в очереди. [Отчёт и воспроизведение](docs/training/ml-03-report.md) ·
 [Контрольная конфигурация](configs/training/ml-03.toml)
+
+## Приемка ML-04
+
+На пяти фолдах ML-03 выполнено 15 отдельных MLflow runs с той же конфигурацией
+леса. Контроль воспроизвёл OOF ML-03 побайтово. Измерены восемь независимых
+групп признаков, удаление абсолютной ориентации и дополнительное исключение
+относительных углов. Для ML-05 зафиксированы 227 признаков в
+[конфигурации](configs/training/ml-04-no-orientation.toml). Pooled Accuracy
+51,23%, Macro F1 43,76%, p95 инференса 2,582 мс. Holdout не использован.
+`make check` — Ruff и 42 теста. Проверено 45 120 OOF-векторов из 75 bundle.
+[Абляции и стоимость](docs/training/ml-04-report.md) ·
+[Журнал запусков](EXPERIMENTS.md). ML-05 в очереди.
