@@ -1,0 +1,233 @@
+{
+  "run_id": "865529bd88ad44f080d50dd8a93eaf22",
+  "status": "FINISHED",
+  "data": {
+    "candidates": 4096,
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "development_windows": 3029,
+    "evaluation": "development-group-cv-v1",
+    "oof_windows": 3008,
+    "raw_sha256": {
+      "X_test.csv": "4a941782ff1ab1dc5097f5ba92ef1009be2a8a63eeb99452c45a131b30c4715c",
+      "X_train.csv": "3832255baaaf8ab28223ddd1187f6fcfd1ba9912f6cf3e71571d50003de4be76",
+      "sample_submission.csv": "d7d777fd0d39c4e868ea01142a8a061ee7a09f95a2f8c966899435e84f13b847",
+      "y_train.csv": "4f8b557b368d8b4111b5497a1055698943627f65577ac0b2fe91cbc76b6961fe"
+    },
+    "schema_version": "imu-window-v1",
+    "seed": 42,
+    "source": "career-con-2019",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "split_version": "group-split-v2",
+    "target_window_fractions": {
+      "holdout": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "train_only_classes": [
+      "hard_tiles"
+    ]
+  },
+  "quality": {
+    "accuracy": 0.5369015957446809,
+    "classes_with_support": 8,
+    "confusion_matrix": {
+      "carpet": {
+        "carpet": 4,
+        "concrete": 67,
+        "fine_concrete": 1,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 0,
+        "soft_pvc": 44,
+        "soft_tiles": 45,
+        "tiled": 0,
+        "wood": 17
+      },
+      "concrete": {
+        "carpet": 19,
+        "concrete": 421,
+        "fine_concrete": 44,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 11,
+        "soft_pvc": 25,
+        "soft_tiles": 7,
+        "tiled": 87,
+        "wood": 28
+      },
+      "fine_concrete": {
+        "carpet": 5,
+        "concrete": 85,
+        "fine_concrete": 54,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 7,
+        "soft_pvc": 37,
+        "soft_tiles": 6,
+        "tiled": 31,
+        "wood": 24
+      },
+      "hard_tiles": {
+        "carpet": 0,
+        "concrete": 0,
+        "fine_concrete": 0,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 0,
+        "soft_pvc": 0,
+        "soft_tiles": 0,
+        "tiled": 0,
+        "wood": 0
+      },
+      "hard_tiles_large_space": {
+        "carpet": 4,
+        "concrete": 37,
+        "fine_concrete": 4,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 124,
+        "soft_pvc": 11,
+        "soft_tiles": 3,
+        "tiled": 56,
+        "wood": 24
+      },
+      "soft_pvc": {
+        "carpet": 5,
+        "concrete": 34,
+        "fine_concrete": 28,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 2,
+        "soft_pvc": 423,
+        "soft_tiles": 11,
+        "tiled": 0,
+        "wood": 58
+      },
+      "soft_tiles": {
+        "carpet": 8,
+        "concrete": 3,
+        "fine_concrete": 0,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 0,
+        "soft_pvc": 16,
+        "soft_tiles": 199,
+        "tiled": 0,
+        "wood": 14
+      },
+      "tiled": {
+        "carpet": 3,
+        "concrete": 133,
+        "fine_concrete": 24,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 31,
+        "soft_pvc": 12,
+        "soft_tiles": 5,
+        "tiled": 183,
+        "wood": 17
+      },
+      "wood": {
+        "carpet": 12,
+        "concrete": 72,
+        "fine_concrete": 2,
+        "hard_tiles": 0,
+        "hard_tiles_large_space": 33,
+        "soft_pvc": 76,
+        "soft_tiles": 9,
+        "tiled": 56,
+        "wood": 207
+      }
+    },
+    "macro_f1": 0.4724203567566145,
+    "per_class": {
+      "carpet": {
+        "f1": 0.03361344537815126,
+        "precision": 0.06666666666666667,
+        "predicted": 60,
+        "recall": 0.02247191011235955,
+        "support": 178
+      },
+      "concrete": {
+        "f1": 0.5635876840696118,
+        "precision": 0.49413145539906106,
+        "predicted": 852,
+        "recall": 0.6557632398753894,
+        "support": 642
+      },
+      "fine_concrete": {
+        "f1": 0.2660098522167488,
+        "precision": 0.34394904458598724,
+        "predicted": 157,
+        "recall": 0.21686746987951808,
+        "support": 249
+      },
+      "hard_tiles": {
+        "f1": null,
+        "precision": null,
+        "predicted": 0,
+        "recall": null,
+        "support": 0
+      },
+      "hard_tiles_large_space": {
+        "f1": 0.5265392781316348,
+        "precision": 0.5961538461538461,
+        "predicted": 208,
+        "recall": 0.4714828897338403,
+        "support": 263
+      },
+      "soft_pvc": {
+        "f1": 0.7020746887966804,
+        "precision": 0.656832298136646,
+        "predicted": 644,
+        "recall": 0.7540106951871658,
+        "support": 561
+      },
+      "soft_tiles": {
+        "f1": 0.758095238095238,
+        "precision": 0.6982456140350877,
+        "predicted": 285,
+        "recall": 0.8291666666666667,
+        "support": 240
+      },
+      "tiled": {
+        "f1": 0.4457978075517661,
+        "precision": 0.4430992736077482,
+        "predicted": 413,
+        "recall": 0.4485294117647059,
+        "support": 408
+      },
+      "wood": {
+        "f1": 0.48364485981308414,
+        "precision": 0.532133676092545,
+        "predicted": 389,
+        "recall": 0.44325481798715205,
+        "support": 467
+      }
+    },
+    "version": "arc-01-multiclass-v1",
+    "windows": 3008
+  },
+  "fold_quality": {
+    "accuracy": {
+      "mean": 0.5380860813891882,
+      "std": 0.03589988145821023
+    },
+    "fold_count": 5,
+    "macro_f1": {
+      "mean": 0.46925808576741745,
+      "std": 0.06548468634121145
+    }
+  },
+  "fit_seconds": 271.333441666,
+  "fit_feature_seconds": 1.820474375,
+  "latency": {
+    "mean_ms_per_window": 0.568167384,
+    "p50_ms": 0.5645,
+    "p95_ms": 0.584583,
+    "p99_ms": 0.637458
+  },
+  "feature_latency": {
+    "mean_ms_per_window": 0.331758418,
+    "p50_ms": 0.330916,
+    "p95_ms": 0.341917,
+    "p99_ms": 0.351125
+  },
+  "model_bytes": 1582598,
+  "peak_rss_bytes": 1438580736,
+  "git_commit": "7fc9d590b2d62f49d24940d2424ba705f737bd2c",
+  "baseline_run_id": "52db4ef4d0314bda974d85d44061cadd"
+}

@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="772" height="410" viewBox="0 0 772 410" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="474" viewBox="0 0 772 474" role="img" aria-labelledby="title description">
   <title id="title">Качество моделей на development OOF</title>
-  <desc id="description">Сравнение Accuracy и Macro F1 для Dummy, Logistic Regression и двух вариантов Random Forest.</desc>
-  <rect x="1" y="1" width="770" height="408" rx="14" fill="#fff" stroke="#d1dce5"/>
+  <desc id="description">Сравнение Accuracy и Macro F1 для Dummy, Logistic Regression и двух вариантов Random Forest и CatBoost.</desc>
+  <rect x="1" y="1" width="770" height="472" rx="14" fill="#fff" stroke="#d1dce5"/>
   <g font-family="system-ui, sans-serif">
     <text x="24" y="35" font-size="22" fill="#182939" text-anchor="start" font-weight="700">Качество моделей на development OOF</text>
     <text x="24" y="59" font-size="13" fill="#536478" text-anchor="start">3 008 окон · 57 групп · 5 закреплённых фолдов</text>
-    <path d="M310 86V341" stroke="#e1e7ec"/>
-    <text x="310" y="358" font-size="11" fill="#536478" text-anchor="middle">0%</text>
-    <path d="M380 86V341" stroke="#e1e7ec"/>
-    <text x="380" y="358" font-size="11" fill="#536478" text-anchor="middle">10%</text>
-    <path d="M450 86V341" stroke="#e1e7ec"/>
-    <text x="450" y="358" font-size="11" fill="#536478" text-anchor="middle">20%</text>
-    <path d="M520 86V341" stroke="#e1e7ec"/>
-    <text x="520" y="358" font-size="11" fill="#536478" text-anchor="middle">30%</text>
-    <path d="M590 86V341" stroke="#e1e7ec"/>
-    <text x="590" y="358" font-size="11" fill="#536478" text-anchor="middle">40%</text>
-    <path d="M660 86V341" stroke="#e1e7ec"/>
-    <text x="660" y="358" font-size="11" fill="#536478" text-anchor="middle">50%</text>
-    <path d="M730 86V341" stroke="#e1e7ec"/>
-    <text x="730" y="358" font-size="11" fill="#536478" text-anchor="middle">60%</text>
+    <path d="M310 86V405" stroke="#e1e7ec"/>
+    <text x="310" y="422" font-size="11" fill="#536478" text-anchor="middle">0%</text>
+    <path d="M380 86V405" stroke="#e1e7ec"/>
+    <text x="380" y="422" font-size="11" fill="#536478" text-anchor="middle">10%</text>
+    <path d="M450 86V405" stroke="#e1e7ec"/>
+    <text x="450" y="422" font-size="11" fill="#536478" text-anchor="middle">20%</text>
+    <path d="M520 86V405" stroke="#e1e7ec"/>
+    <text x="520" y="422" font-size="11" fill="#536478" text-anchor="middle">30%</text>
+    <path d="M590 86V405" stroke="#e1e7ec"/>
+    <text x="590" y="422" font-size="11" fill="#536478" text-anchor="middle">40%</text>
+    <path d="M660 86V405" stroke="#e1e7ec"/>
+    <text x="660" y="422" font-size="11" fill="#536478" text-anchor="middle">50%</text>
+    <path d="M730 86V405" stroke="#e1e7ec"/>
+    <text x="730" y="422" font-size="11" fill="#536478" text-anchor="middle">60%</text>
     <text x="24" y="111" font-size="14" fill="#182939" text-anchor="start" font-weight="700">ML-01</text>
     <text x="24" y="130" font-size="13" fill="#536478" text-anchor="start">DummyClassifier</text>
     <rect x="310" y="94" width="149.40" height="16" rx="3" fill="#195c9f"/>
@@ -43,9 +43,15 @@
     <text x="675.6103723404256" y="299" font-size="12" fill="#182939" text-anchor="start">51,23%</text>
     <rect x="310" y="308" width="306.33" height="16" rx="3" fill="#1d755c"/>
     <text x="623.3293655093571" y="321" font-size="12" fill="#182939" text-anchor="start">43,76%</text>
-    <rect x="24" y="380" width="14.00" height="12" rx="2" fill="#195c9f"/>
-    <text x="44" y="391" font-size="12" fill="#536478" text-anchor="start">Accuracy</text>
-    <rect x="126" y="380" width="14.00" height="12" rx="2" fill="#1d755c"/>
-    <text x="146" y="391" font-size="12" fill="#536478" text-anchor="start">Macro F1</text>
+    <text x="24" y="367" font-size="14" fill="#182939" text-anchor="start" font-weight="700">ML-05</text>
+    <text x="24" y="386" font-size="13" fill="#536478" text-anchor="start">CatBoost · признаки ML-04</text>
+    <rect x="310" y="350" width="375.83" height="16" rx="3" fill="#195c9f"/>
+    <text x="692.83" y="363" font-size="12" fill="#182939" text-anchor="start">53,69%</text>
+    <rect x="310" y="372" width="330.69" height="16" rx="3" fill="#1d755c"/>
+    <text x="647.69" y="385" font-size="12" fill="#182939" text-anchor="start">47,24%</text>
+    <rect x="24" y="444" width="14.00" height="12" rx="2" fill="#195c9f"/>
+    <text x="44" y="455" font-size="12" fill="#536478" text-anchor="start">Accuracy</text>
+    <rect x="126" y="444" width="14.00" height="12" rx="2" fill="#1d755c"/>
+    <text x="146" y="455" font-size="12" fill="#536478" text-anchor="start">Macro F1</text>
   </g>
 </svg>

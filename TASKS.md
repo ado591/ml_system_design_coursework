@@ -16,7 +16,7 @@
 | ML-02 | Logistic Regression | DONE | ML-01 |
 | ML-03 | Random Forest на базовых признаках | DONE | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | DONE | ML-03 |
-| ML-05 | CatBoost на признаках ML-04 | IN_PROGRESS | ML-04 |
+| ML-05 | CatBoost на признаках ML-04 | DONE | ML-04 |
 | ML-06 | Подбор гиперпараметров и отбор признаков | TODO | ML-05 |
 | ML-07 | Базовая 1D CNN | TODO | ML-06 |
 | ML-08 | Улучшенная 1D CNN | TODO | ML-07 |
@@ -144,4 +144,15 @@ ML-04 в очереди. [Отчёт и воспроизведение](docs/tra
 51,23%, Macro F1 43,76%, p95 инференса 2,582 мс. Holdout не использован.
 `make check` — Ruff и 42 теста. Проверено 45 120 OOF-векторов из 75 bundle.
 [Абляции и стоимость](docs/training/ml-04-report.md) ·
-[Журнал запусков](EXPERIMENTS.md). ML-05 в очереди.
+[Журнал запусков](EXPERIMENTS.md).
+
+## Приемка ML-05
+
+CatBoost обучен на 227 признаках ML-04 и тех же пяти групповых
+development-фолдах. В MLflow run `865529bd88ad44f080d50dd8a93eaf22` сохранены
+3 008 OOF-прогнозов, метрики, матрицы ошибок, профили и пять bundle.
+Pooled Accuracy 53,69% (+2,46 п.п.), Macro F1 47,24% (+3,48 п.п.).
+Fit 271,33 с, p95 инференса 0,585 мс, максимальный bundle 1,51 МиБ.
+Holdout исключён. `make check` — Ruff и 43 теста. Проверены назначения и
+вероятности всех OOF-окон. Следующая задача — ML-06.
+[Отчёт](docs/training/ml-05-report.md) · [График](docs/training/model-development.svg)
