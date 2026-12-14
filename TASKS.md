@@ -16,7 +16,7 @@
 | ML-02 | Logistic Regression | DONE | ML-01 |
 | ML-03 | Random Forest на базовых признаках | DONE | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | DONE | ML-03 |
-| ML-05 | CatBoost и LightGBM | TODO | ML-04 |
+| ML-05 | CatBoost на признаках ML-04 | IN_PROGRESS | ML-04 |
 | ML-06 | Подбор гиперпараметров и отбор признаков | TODO | ML-05 |
 | ML-07 | Базовая 1D CNN | TODO | ML-06 |
 | ML-08 | Улучшенная 1D CNN | TODO | ML-07 |
