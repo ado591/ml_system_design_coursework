@@ -55,6 +55,7 @@ def machine_profile() -> dict:
         "protocol": PROTOCOL,
         "fit_scope": "adapter.fit including fitted preprocessing and estimator",
         "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
         "size_scope": "serialized adapter payload plus bundle.json",
         "rss_scope": "process lifetime through evaluation, before run artifact publication",
     }

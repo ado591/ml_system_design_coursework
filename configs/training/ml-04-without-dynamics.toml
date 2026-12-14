@@ -1,0 +1,32 @@
+version = 1
+
+[experiment]
+name = "ml-04-without-dynamics"
+task = "ML-04"
+seed = 42
+baseline = "ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)"
+
+[data]
+raw = "../../data/raw"
+split = "../../data/prepared/split.json"
+split_sha256 = "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80"
+cv = "careercon-group-cv-v1.json"
+cv_sha256 = "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71"
+
+[model]
+factory = "imu_surface.training.random_forest:make_model"
+
+[model.params]
+feature_groups = ["statistics", "physical", "energy", "frequency", "temporal", "correlation", "orientation_change"]
+n_estimators = 100
+criterion = "gini"
+min_samples_split = 2
+min_samples_leaf = 1
+max_features = "sqrt"
+bootstrap = true
+n_jobs = 1
+
+[benchmark]
+batch_size = 1
+warmup = 10
+repeats = 100

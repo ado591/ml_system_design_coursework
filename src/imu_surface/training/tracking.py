@@ -87,10 +87,11 @@ def numeric_metrics(result: dict) -> dict:
         {key: quality[key] for key in ("accuracy", "macro_f1") if key in quality}
         | {
             key: result[key]
-            for key in ("fit_seconds", "model_bytes", "peak_rss_bytes")
+            for key in ("fit_seconds", "fit_feature_seconds", "model_bytes", "peak_rss_bytes")
             if key in result
         }
         | result.get("latency", {})
+        | {f"feature_{key}": value for key, value in result.get("feature_latency", {}).items()}
     )
 
 

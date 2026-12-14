@@ -67,6 +67,8 @@ def evaluate_fold(
         evidence["fit_completed"] = True
     finally:
         evidence["fit_seconds"] = (perf_counter_ns() - start) / 1e9
+        if hasattr(model, "fit_feature_seconds"):
+            evidence["fit_feature_seconds"] = model.fit_feature_seconds
 
     validation = [example.window for example in fold.validation]
     scores = predict(model, validation, classes)
@@ -107,6 +109,13 @@ def evaluate_fold(
     timings = evidence["inference_ns"]
     measure_inference(infer, config.benchmark, timings)
 
+    extract_features = getattr(restored, "extract_features", None)
+    if extract_features is not None:
+        feature_timings = evidence["feature_ns"] = []
+        measure_inference(
+            lambda: extract_features(validation[:size]), config.benchmark, feature_timings
+        )
+
     feature_importance = getattr(restored, "feature_importance", None)
     if feature_importance is not None:
         evidence["feature_importance"] = feature_importance()
@@ -141,6 +150,10 @@ def train(
                 evidence["latency"] = latency_statistics(
                     evidence["inference_ns"], config.benchmark.batch_size
                 )
+            if evidence.get("feature_ns"):
+                evidence["feature_latency"] = latency_statistics(
+                    evidence["feature_ns"], config.benchmark.batch_size
+                )
             write_json(folder / "metrics.json", evidence)
 
     if len(rows) != development.lineage["oof_windows"] or len(rows) != len(
@@ -164,6 +177,12 @@ def consolidate(report: dict, batch_size: int) -> None:
         report["fold_quality"] = {"fold_count": len(quality), **statistics}
     if fit:
         report["fit_seconds"] = sum(fit)
+    feature_fit = [fold["fit_feature_seconds"] for fold in folds if "fit_feature_seconds" in fold]
+    if feature_fit:
+        report["fit_feature_seconds"] = sum(feature_fit)
+    feature_timings = [timing for fold in folds for timing in fold.get("feature_ns", [])]
+    if feature_timings:
+        report["feature_latency"] = latency_statistics(feature_timings, batch_size)
     if sizes:
         report["model_bytes"] = max(sizes)
     if timings:
