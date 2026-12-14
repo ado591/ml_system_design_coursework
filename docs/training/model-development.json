@@ -168,5 +168,33 @@
     },
     "transform_version": "imu-extended-v1",
     "classical_candidate": "ML-05"
+  },
+  {
+    "task": "ML-07",
+    "model": "1D CNN",
+    "run_id": "cb553081b6914b7dbe7e7292a6b5b126",
+    "git_commit": "b533438310bcbd4f032b7bd68b49b99843993c06",
+    "seed": 42,
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "metrics_version": "arc-01-multiclass-v1",
+    "oof": {
+      "windows": 3008,
+      "accuracy": 0.2882313829787234,
+      "macro_f1": 0.1940862433350237
+    },
+    "fold_quality": {
+      "accuracy": {
+        "mean": 0.28811216475114276,
+        "std": 0.07718887867109372
+      },
+      "fold_count": 5,
+      "macro_f1": {
+        "mean": 0.19812565774478752,
+        "std": 0.06062619338566929
+      }
+    },
+    "transform_version": "imu-channel-zscore-v1"
   }
 ]

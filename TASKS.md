@@ -18,9 +18,9 @@
 | ML-04 | Random Forest с расширенными признаками | DONE | ML-03 |
 | ML-05 | CatBoost на признаках ML-04 | DONE | ML-04 |
 | ML-06 | Подбор гиперпараметров и отбор признаков | DONE | ML-05 |
-| ML-07 | Базовая 1D CNN | TODO | ML-06 |
-| ML-08 | Улучшенная 1D CNN | TODO | ML-07 |
-| ML-09 | Ансамбль лучших моделей | TODO | ML-08 |
+| ML-07 | Базовая 1D CNN | DONE | ML-06 |
+| ML-08 | Исследование улучшений 1D CNN | SKIPPED | — |
+| ML-09 | Soft Voting табличной модели и 1D CNN с равными весами | TODO | ML-06, ML-07 |
 | ML-10 | Выбор, оценка holdout и регистрация production-модели | TODO | ML-09, ARC-03 |
 | SVC-01 | API, контейнеризация и архитектура инференса | TODO | ARC-02, ML-10 |
 | PERF-01 | Нагрузка, ресурсы, масштабирование и стоимость | TODO | SVC-01 |
@@ -170,4 +170,20 @@ Holdout исключён. MLflow run OOF `a1f20500e15b421ca1079208720bcafc`.
 всех trials и восстановление 3 008 прогнозов из пяти bundle.
 ML-07 в очереди.
 [Отчёт](docs/training/ml-06-report.md) · [История Optuna](docs/training/ml-06-optuna.json) ·
+[График моделей](docs/training/model-development.svg)
+
+## Приемка ML-07
+
+Одна конфигурация 1D CNN обучена на CPU на пяти закреплённых фолдах.
+Нормализация подогнана по внутреннему train, early stopping использовал
+внутреннюю группированную validation. Holdout исключён.
+На 3 008 development OOF-окнах Accuracy составила 28,82% и Macro F1 — 19,41%.
+На том же CPU-профиле fit пяти фолдов занял 27,48 с, p95 инференса — 0,170 мс,
+максимальный bundle — 40,83 КиБ.
+В MLflow run `cb553081b6914b7dbe7e7292a6b5b126` сохранены OOF, метрики, кривые и
+пять проверенных чекпойнтов. CNN уступила CatBoost ML-05 по качеству.
+`make check` — Ruff и 47 тестов. Прошли `uv lock --check`, сверка OOF
+с ML-05 и восстановление всех прогнозов из чекпойнтов.
+Следующая задача — ML-09. ML-08 пропущена для сокращения плана.
+[Отчёт](docs/training/ml-07-report.md) · [Кривые обучения](docs/training/ml-07-learning-curves.svg) ·
 [График моделей](docs/training/model-development.svg)

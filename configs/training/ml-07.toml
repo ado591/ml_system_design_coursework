@@ -1,0 +1,30 @@
+version = 1
+
+[experiment]
+name = "ml-07-cnn"
+task = "ML-07"
+seed = 42
+baseline = "ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)"
+
+[data]
+raw = "../../data/raw"
+split = "../../data/prepared/split.json"
+split_sha256 = "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80"
+cv = "careercon-group-cv-v1.json"
+cv_sha256 = "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71"
+
+[model]
+factory = "imu_surface.training.cnn:make_model"
+
+[model.params]
+max_epochs = 30
+patience = 5
+batch_size = 64
+learning_rate = 0.001
+dropout = 0.2
+thread_count = 1
+
+[benchmark]
+batch_size = 1
+warmup = 10
+repeats = 100
