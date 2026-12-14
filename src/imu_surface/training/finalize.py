@@ -8,9 +8,10 @@ from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from time import perf_counter
-from typing import NamedTuple
 
 from imu_surface.data_contract import CHANNELS, SCHEMA_VERSION, SURFACES
+from imu_surface.decision import Decision as Decision
+from imu_surface.decision import decide
 from imu_surface.prepare_data import file_sha256
 from imu_surface.training.benchmark import (
     latency_statistics,
@@ -43,22 +44,6 @@ from imu_surface.training.tracking import (
     tracking_client,
     write_json,
 )
-
-
-class Decision(NamedTuple):
-    label: str | None
-    reason: str | None
-
-
-def decide(scores: Scores, policy: dict, *, compatible: bool) -> Decision:
-    if not compatible:
-        return Decision(None, "out_of_domain")
-    label = max(scores, key=scores.__getitem__)
-    if label in policy["reject_classes"]:
-        return Decision(None, "unvalidated_class")
-    if scores[label] < policy["min_score"]:
-        return Decision(None, "low_confidence")
-    return Decision(label, None)
 
 
 def score(

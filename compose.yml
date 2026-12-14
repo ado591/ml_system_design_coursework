@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    image: imu-surface:svc-01
+    ports:
+      - "127.0.0.1:${IMU_PORT:-8000}:8000"
+    environment:
+      IMU_EVALUATION_MODE: "${IMU_EVALUATION_MODE:-0}"
+      IMU_MODEL_VERSION: "${IMU_MODEL_VERSION:-}"
+      IMU_MODEL_SHA256: "${IMU_MODEL_SHA256:-}"
+      IMU_MODEL_RUN_ID: "${IMU_MODEL_RUN_ID:-}"
+      IMU_REGISTRY_VERSION: "${IMU_REGISTRY_VERSION:-}"
+    volumes:
+      - type: bind
+        source: ${IMU_ARTIFACT_HOST_DIR:-./artifacts/ml-10}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    stop_grace_period: 15s

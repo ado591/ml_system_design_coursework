@@ -15,11 +15,25 @@ make check
 ```
 
 По отдельности доступны `make lint` (Ruff и проверка форматирования) и `make test` (Pytest).
-Без Make используются `uv sync --locked`, `uv run --locked ruff check .`,
-`uv run --locked ruff format --check .` и `uv run --locked pytest`.
+Без Make используются `uv sync --locked --group train --group serve`, `uv run --locked ruff check .`,
+`uv run --locked ruff format --check .` и `uv run --locked --group train --group serve pytest`.
 Файл `uv.lock` фиксирует версии зависимостей. При добавлении зависимостей обновляйте его
 через uv и проверяйте изменения в том же PR. Зависимости обучения, инференса и разработки
 добавляются к своим этапам. Текущая установка включает пакет и инструменты проверок.
+
+## API и Docker
+
+Для локальной проверки используются Docker с Compose и замороженный комплект ML-10.
+Сервис по умолчанию ожидает допущенную версию. Для проверки транспорта и паритета
+кандидат запускается в режиме `evaluation` на локальном интерфейсе.
+
+```bash
+docker compose --env-file configs/svc-01-evaluation.env up --build -d --wait
+uv run --locked --group serve python scripts/replay_imu.py data/raw/X_train.csv --series-id 1
+docker compose --env-file configs/svc-01-evaluation.env down
+```
+
+[Комплект модели, контракт HTTP, команды smoke и результаты](docs/architecture/serving.md)
 
 ## Подготовка данных
 
