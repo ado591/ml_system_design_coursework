@@ -1,0 +1,4566 @@
+{
+  "runs": [
+    {
+      "name": "ml-00-synthetic-smoke",
+      "task": "ML-00",
+      "status": "FINISHED",
+      "run_id": "440bc08b094d404c8fdde92c03452b55",
+      "commit": "d17338ec3d3dee3681d404f6d443a799c3e4f4da",
+      "evaluation": "synthetic-smoke",
+      "factory": "imu_surface.training._smoke_model:make_model",
+      "note": "Сравнение: Synthetic pipeline validation only",
+      "lineage": "synthetic sha256:64d006db6d5a3ec647bc28d3e85c3e9f4cd4c3691745db2bc5e18adba5ca1e85, 3334ebd5bb5f32a27be40b923e782713c8ae89de8c3562bf04509691ce290265, seed 42",
+      "evidence": "ml-00-report.md and EXPERIMENTS.md",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "windows": 4,
+      "fit_seconds": 0.000233917,
+      "latency": {
+        "p95_ms": 0.115375
+      },
+      "model_bytes": 489,
+      "benchmark": {
+        "batch_size": 1,
+        "warmup": 3,
+        "repeats": 10
+      }
+    },
+    {
+      "name": "ml-01-dummy-most-frequent",
+      "task": "ML-01",
+      "status": "FINISHED",
+      "run_id": "9b61f14aa4aa4929941b47831f729db2",
+      "commit": "efd39d164f16716adbe63348a81f4775414f0b2a",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.dummy:make_model",
+      "note": "Сравнение: Primary CareerCon development baseline",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.004753083,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.2144575600656848,
+          "std": 0.014617951066709383
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.04793794016313421,
+          "std": 0.0045348631763290495
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.159503242,
+        "p50_ms": 0.158959,
+        "p95_ms": 0.164375,
+        "p99_ms": 0.167291
+      },
+      "model_bytes": 1788,
+      "windows": 3008,
+      "accuracy": 0.21343085106382978,
+      "macro_f1": 0.04397260273972603,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.35178082191780824,
+          "precision": 0.21343085106382978,
+          "predicted": 3008,
+          "recall": 1.0,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-01-dummy-most-frequent",
+      "task": "ML-01",
+      "status": "FINISHED",
+      "run_id": "9282a102769b41ed8efa6d0b4b9dfc7d",
+      "commit": "2ee65086ddf16561e67373113c6e1bf1782becb8",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.dummy:make_model",
+      "note": "Сравнение: Primary CareerCon development baseline",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.004445543,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.2144575600656848,
+          "std": 0.014617951066709383
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.04793794016313421,
+          "std": 0.0045348631763290495
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.158051906,
+        "p50_ms": 0.157417,
+        "p95_ms": 0.163292,
+        "p99_ms": 0.166292
+      },
+      "model_bytes": 1788,
+      "windows": 3008,
+      "accuracy": 0.21343085106382978,
+      "macro_f1": 0.04397260273972603,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.35178082191780824,
+          "precision": 0.21343085106382978,
+          "predicted": 3008,
+          "recall": 1.0,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-02-logistic-basic-stats",
+      "task": "ML-02",
+      "status": "FINISHED",
+      "run_id": "8126fac1ed9d4064ab58bb69b8c1518d",
+      "commit": "f8dd3d12ec1cf9abcfce58b00bf11c51402b7bda",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.logistic:make_model",
+      "note": "Сравнение: ML-01 DummyClassifier most_frequent (9b61f14aa4aa4929941b47831f729db2)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.9639605809999999,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.33187917994972255,
+          "std": 0.044453689176878586
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.27995910995711804,
+          "std": 0.0712474177354419
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.266655306,
+        "p50_ms": 0.265375,
+        "p95_ms": 0.273208,
+        "p99_ms": 0.279042
+      },
+      "model_bytes": 8187,
+      "windows": 3008,
+      "accuracy": 0.3341090425531915,
+      "macro_f1": 0.28628789221056694,
+      "per_class": {
+        "carpet": {
+          "f1": 0.006688963210702341,
+          "precision": 0.008264462809917356,
+          "predicted": 121,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.354814253222138,
+          "precision": 0.345642540620384,
+          "predicted": 677,
+          "recall": 0.3644859813084112,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.17955112219451372,
+          "precision": 0.23684210526315788,
+          "predicted": 152,
+          "recall": 0.14457831325301204,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 20,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.47058823529411764,
+          "precision": 0.4429530201342282,
+          "predicted": 298,
+          "recall": 0.5019011406844106,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.48093385214007783,
+          "precision": 0.42679558011049723,
+          "predicted": 724,
+          "recall": 0.5508021390374331,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.25934065934065936,
+          "precision": 0.2744186046511628,
+          "predicted": 215,
+          "recall": 0.24583333333333332,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.17670682730923695,
+          "precision": 0.19469026548672566,
+          "predicted": 339,
+          "recall": 0.16176470588235295,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.36167922497308935,
+          "precision": 0.36363636363636365,
+          "predicted": 462,
+          "recall": 0.35974304068522484,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-01-dummy-most-frequent",
+      "task": "ML-01",
+      "status": "FINISHED",
+      "run_id": "aeb70ef8a2224d8fae79aa756a1fdaee",
+      "commit": "278655bfe937b8d4d3f42525107b8e58d1e89566",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.dummy:make_model",
+      "note": "Сравнение: Primary CareerCon development baseline",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.019804084,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.2144575600656848,
+          "std": 0.014617951066709383
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.04793794016313421,
+          "std": 0.0045348631763290495
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.161631686,
+        "p50_ms": 0.161166,
+        "p95_ms": 0.166917,
+        "p99_ms": 0.170041
+      },
+      "model_bytes": 1788,
+      "peak_rss_bytes": 654049280,
+      "windows": 3008,
+      "accuracy": 0.21343085106382978,
+      "macro_f1": 0.04397260273972603,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.35178082191780824,
+          "precision": 0.21343085106382978,
+          "predicted": 3008,
+          "recall": 1.0,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-02-logistic-basic-stats",
+      "task": "ML-02",
+      "status": "FINISHED",
+      "run_id": "70ca4e29961645e8b816f1e08d088241",
+      "commit": "278655bfe937b8d4d3f42525107b8e58d1e89566",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.logistic:make_model",
+      "note": "Сравнение: ML-01 DummyClassifier most_frequent (9b61f14aa4aa4929941b47831f729db2)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.971127293,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.33187917994972255,
+          "std": 0.044453689176878586
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.27995910995711804,
+          "std": 0.0712474177354419
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.270840762,
+        "p50_ms": 0.269791,
+        "p95_ms": 0.277625,
+        "p99_ms": 0.286209
+      },
+      "model_bytes": 8187,
+      "peak_rss_bytes": 877445120,
+      "windows": 3008,
+      "accuracy": 0.3341090425531915,
+      "macro_f1": 0.28628789221056694,
+      "per_class": {
+        "carpet": {
+          "f1": 0.006688963210702341,
+          "precision": 0.008264462809917356,
+          "predicted": 121,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.354814253222138,
+          "precision": 0.345642540620384,
+          "predicted": 677,
+          "recall": 0.3644859813084112,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.17955112219451372,
+          "precision": 0.23684210526315788,
+          "predicted": 152,
+          "recall": 0.14457831325301204,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 20,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.47058823529411764,
+          "precision": 0.4429530201342282,
+          "predicted": 298,
+          "recall": 0.5019011406844106,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.48093385214007783,
+          "precision": 0.42679558011049723,
+          "predicted": 724,
+          "recall": 0.5508021390374331,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.25934065934065936,
+          "precision": 0.2744186046511628,
+          "predicted": 215,
+          "recall": 0.24583333333333332,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.17670682730923695,
+          "precision": 0.19469026548672566,
+          "predicted": 339,
+          "recall": 0.16176470588235295,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.36167922497308935,
+          "precision": 0.36363636363636365,
+          "predicted": 462,
+          "recall": 0.35974304068522484,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-03-random-forest-basic-stats",
+      "task": "ML-03",
+      "status": "FINISHED",
+      "run_id": "127fa6c595f145ebbf3074bd89f7e5a6",
+      "commit": "278655bfe937b8d4d3f42525107b8e58d1e89566",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-02 Logistic Regression (8126fac1ed9d4064ab58bb69b8c1518d)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 3.132050458,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.41259675920493694,
+          "std": 0.055707476451895124
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.31342975981009297,
+          "std": 0.041711219136177584
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.198376528,
+        "p50_ms": 2.191541,
+        "p95_ms": 2.256875,
+        "p99_ms": 2.319167
+      },
+      "model_bytes": 7701582,
+      "peak_rss_bytes": 967884800,
+      "windows": 3008,
+      "accuracy": 0.4122340425531915,
+      "macro_f1": 0.32499555103905814,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 94,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5367647058823529,
+          "precision": 0.5083565459610028,
+          "predicted": 718,
+          "recall": 0.5685358255451713,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.005063291139240506,
+          "precision": 0.00684931506849315,
+          "predicted": 146,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 13,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.43159922928709055,
+          "precision": 0.4375,
+          "predicted": 256,
+          "recall": 0.42585551330798477,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5249221183800623,
+          "precision": 0.4661134163208852,
+          "predicted": 723,
+          "recall": 0.6007130124777184,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.2833333333333333,
+          "precision": 0.425,
+          "predicted": 120,
+          "recall": 0.2125,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3704600484261501,
+          "precision": 0.3660287081339713,
+          "predicted": 418,
+          "recall": 0.375,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.44782168186423504,
+          "precision": 0.425,
+          "predicted": 520,
+          "recall": 0.4732334047109208,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-control",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "64cfb95707c64011848c880dd668d744",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 3.2201601250000005,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.41259675920493694,
+          "std": 0.055707476451895124
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.31342975981009297,
+          "std": 0.041711219136177584
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.201642556,
+        "p50_ms": 2.188,
+        "p95_ms": 2.260334,
+        "p99_ms": 2.3415
+      },
+      "model_bytes": 7701582,
+      "peak_rss_bytes": 916684800,
+      "windows": 3008,
+      "accuracy": 0.4122340425531915,
+      "macro_f1": 0.32499555103905814,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 94,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5367647058823529,
+          "precision": 0.5083565459610028,
+          "predicted": 718,
+          "recall": 0.5685358255451713,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.005063291139240506,
+          "precision": 0.00684931506849315,
+          "predicted": 146,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 13,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.43159922928709055,
+          "precision": 0.4375,
+          "predicted": 256,
+          "recall": 0.42585551330798477,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5249221183800623,
+          "precision": 0.4661134163208852,
+          "predicted": 723,
+          "recall": 0.6007130124777184,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.2833333333333333,
+          "precision": 0.425,
+          "predicted": 120,
+          "recall": 0.2125,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3704600484261501,
+          "precision": 0.3660287081339713,
+          "predicted": 418,
+          "recall": 0.375,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.44782168186423504,
+          "precision": 0.425,
+          "predicted": 520,
+          "recall": 0.4732334047109208,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-statistics",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "eb9dad20ccfd495a97b7a1b9c28023b3",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 4.683440877,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.40541596879469644,
+          "std": 0.051208166518195805
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.30841628832192525,
+          "std": 0.0366610576855402
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.3229046540000002,
+        "p50_ms": 2.318375,
+        "p95_ms": 2.379333,
+        "p99_ms": 2.524166
+      },
+      "model_bytes": 7745965,
+      "peak_rss_bytes": 940130304,
+      "windows": 3008,
+      "accuracy": 0.40458776595744683,
+      "macro_f1": 0.32093884516624627,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 111,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5320959010054138,
+          "precision": 0.5284178187403994,
+          "predicted": 651,
+          "recall": 0.5358255451713395,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 167,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.4174573055028463,
+          "precision": 0.4166666666666667,
+          "predicted": 264,
+          "recall": 0.41825095057034223,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5329103885804917,
+          "precision": 0.48,
+          "predicted": 700,
+          "recall": 0.5989304812834224,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.28651685393258425,
+          "precision": 0.4396551724137931,
+          "predicted": 116,
+          "recall": 0.2125,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.34782608695652173,
+          "precision": 0.3261802575107296,
+          "predicted": 466,
+          "recall": 0.37254901960784315,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4507042253521127,
+          "precision": 0.4250474383301708,
+          "predicted": 527,
+          "recall": 0.4796573875802998,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-physical-dynamics",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "a89793fa8f1e47628d2808af63dccfac",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 5.352877583000001,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.42781731318418353,
+          "std": 0.04175114165190233
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.32662549593901263,
+          "std": 0.0431363571765002
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.343297552,
+        "p50_ms": 2.327541,
+        "p95_ms": 2.392709,
+        "p99_ms": 2.692625
+      },
+      "model_bytes": 7831400,
+      "peak_rss_bytes": 1000751104,
+      "windows": 3008,
+      "accuracy": 0.4271941489361702,
+      "macro_f1": 0.34058000065425714,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 111,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5156369183829138,
+          "precision": 0.5052316890881914,
+          "predicted": 669,
+          "recall": 0.5264797507788161,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 101,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 9,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.4594594594594595,
+          "precision": 0.4666666666666667,
+          "predicted": 255,
+          "recall": 0.4524714828897338,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5753846153846154,
+          "precision": 0.5060893098782138,
+          "predicted": 739,
+          "recall": 0.6666666666666666,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.34560906515580736,
+          "precision": 0.5398230088495575,
+          "predicted": 113,
+          "recall": 0.25416666666666665,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3634336677814939,
+          "precision": 0.3333333333333333,
+          "predicted": 489,
+          "recall": 0.39950980392156865,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.46511627906976744,
+          "precision": 0.44061302681992337,
+          "predicted": 522,
+          "recall": 0.4925053533190578,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-frequency-temporal",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "b615ee9701a3466a80f2622910f54942",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 6.631194,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.44932580144145756,
+          "std": 0.037443370493138325
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.34400654045732704,
+          "std": 0.060005981547970356
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.46753108,
+        "p50_ms": 2.439167,
+        "p95_ms": 2.576333,
+        "p99_ms": 2.865667
+      },
+      "model_bytes": 8297926,
+      "peak_rss_bytes": 921387008,
+      "windows": 3008,
+      "accuracy": 0.4488031914893617,
+      "macro_f1": 0.35857667967752543,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 97,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5220030349013657,
+          "precision": 0.5088757396449705,
+          "predicted": 676,
+          "recall": 0.5358255451713395,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 95,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5099457504520796,
+          "precision": 0.4862068965517241,
+          "predicted": 290,
+          "recall": 0.5361216730038023,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6203630623520127,
+          "precision": 0.556657223796034,
+          "predicted": 706,
+          "recall": 0.7005347593582888,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3615819209039548,
+          "precision": 0.5614035087719298,
+          "predicted": 114,
+          "recall": 0.26666666666666666,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3865921787709497,
+          "precision": 0.35523613963039014,
+          "predicted": 487,
+          "recall": 0.42401960784313725,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4681274900398406,
+          "precision": 0.4376163873370577,
+          "predicted": 537,
+          "recall": 0.5032119914346895,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-full",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "7152f99c737a4e6e9564b9ef65d6324d",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 8.192414208999999,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.46123674587192615,
+          "std": 0.026431117936847996
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3613562688108693,
+          "std": 0.06471843996989671
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.558916812,
+        "p50_ms": 2.533,
+        "p95_ms": 2.668833,
+        "p99_ms": 2.892916
+      },
+      "model_bytes": 8220400,
+      "peak_rss_bytes": 1064435712,
+      "windows": 3008,
+      "accuracy": 0.4607712765957447,
+      "macro_f1": 0.37462877850607595,
+      "per_class": {
+        "carpet": {
+          "f1": 0.030303030303030304,
+          "precision": 0.046511627906976744,
+          "predicted": 86,
+          "recall": 0.02247191011235955,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5374045801526718,
+          "precision": 0.5269461077844312,
+          "predicted": 668,
+          "recall": 0.5482866043613707,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0058309037900874635,
+          "precision": 0.010638297872340425,
+          "predicted": 94,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5498154981549815,
+          "precision": 0.5340501792114696,
+          "predicted": 279,
+          "recall": 0.5665399239543726,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6178988326848249,
+          "precision": 0.5483425414364641,
+          "predicted": 724,
+          "recall": 0.7076648841354723,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3956043956043956,
+          "precision": 0.5806451612903226,
+          "predicted": 124,
+          "recall": 0.3,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.39111111111111113,
+          "precision": 0.35772357723577236,
+          "predicted": 492,
+          "recall": 0.43137254901960786,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.469061876247505,
+          "precision": 0.4392523364485981,
+          "predicted": 535,
+          "recall": 0.5032119914346895,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-no-absolute-orientation",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "fe48a5c0cbc043b9b807fe965b69cf9f",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.781954584,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5068633735738026,
+          "std": 0.04319963228168304
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.43256193910298674,
+          "std": 0.06172232723828377
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.575747154,
+        "p50_ms": 2.56,
+        "p95_ms": 2.653959,
+        "p99_ms": 2.934458
+      },
+      "model_bytes": 13112435,
+      "peak_rss_bytes": 1094500352,
+      "windows": 3008,
+      "accuracy": 0.504654255319149,
+      "macro_f1": 0.43261570780557757,
+      "per_class": {
+        "carpet": {
+          "f1": 0.009259259259259259,
+          "precision": 0.02631578947368421,
+          "predicted": 38,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5563816604708798,
+          "precision": 0.4619341563786008,
+          "predicted": 972,
+          "recall": 0.6993769470404985,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.14594594594594595,
+          "precision": 0.2231404958677686,
+          "predicted": 121,
+          "recall": 0.10843373493975904,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5379609544468547,
+          "precision": 0.6262626262626263,
+          "predicted": 198,
+          "recall": 0.4714828897338403,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.64171974522293,
+          "precision": 0.5798561151079137,
+          "predicted": 695,
+          "recall": 0.7183600713012478,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.7716535433070866,
+          "precision": 0.7313432835820896,
+          "predicted": 268,
+          "recall": 0.8166666666666667,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.36855670103092786,
+          "precision": 0.38858695652173914,
+          "predicted": 368,
+          "recall": 0.35049019607843135,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4294478527607362,
+          "precision": 0.5028735632183908,
+          "predicted": 348,
+          "recall": 0.3747323340471092,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-statistics",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "b462a16a0b44422983f4bbec5b8c00d7",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 6.482137958,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4531977716190101,
+          "std": 0.031151962336651663
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3553907608242612,
+          "std": 0.06319734761928342
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.446866676,
+        "p50_ms": 2.432667,
+        "p95_ms": 2.507125,
+        "p99_ms": 2.543625
+      },
+      "model_bytes": 8199235,
+      "peak_rss_bytes": 943063040,
+      "windows": 3008,
+      "accuracy": 0.453125,
+      "macro_f1": 0.36566453292570067,
+      "per_class": {
+        "carpet": {
+          "f1": 0.007518796992481203,
+          "precision": 0.011363636363636364,
+          "predicted": 88,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5307392996108949,
+          "precision": 0.5303265940902022,
+          "predicted": 643,
+          "recall": 0.5311526479750779,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.005681818181818182,
+          "precision": 0.009708737864077669,
+          "predicted": 103,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5316901408450704,
+          "precision": 0.49508196721311476,
+          "predicted": 305,
+          "recall": 0.5741444866920152,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6029074215761285,
+          "precision": 0.5281501340482574,
+          "predicted": 746,
+          "recall": 0.7023172905525846,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.38227146814404434,
+          "precision": 0.5702479338842975,
+          "predicted": 121,
+          "recall": 0.2875,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.4095022624434389,
+          "precision": 0.3802521008403361,
+          "predicted": 476,
+          "recall": 0.44362745098039214,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.455005055611729,
+          "precision": 0.43103448275862066,
+          "predicted": 522,
+          "recall": 0.4817987152034261,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-physical",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "703dc0d25c554940a579a6fdda355663",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.146301374,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4539519305830794,
+          "std": 0.028395550300413477
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.35397618191300845,
+          "std": 0.05892389681644071
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.579702572,
+        "p50_ms": 2.543083,
+        "p95_ms": 2.7185,
+        "p99_ms": 3.049792
+      },
+      "model_bytes": 8147013,
+      "peak_rss_bytes": 1211170816,
+      "windows": 3008,
+      "accuracy": 0.453125,
+      "macro_f1": 0.3662729975614883,
+      "per_class": {
+        "carpet": {
+          "f1": 0.015151515151515152,
+          "precision": 0.023255813953488372,
+          "predicted": 86,
+          "recall": 0.011235955056179775,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5293668954996186,
+          "precision": 0.5186846038863976,
+          "predicted": 669,
+          "recall": 0.5404984423676013,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 94,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5512104283054003,
+          "precision": 0.5401459854014599,
+          "predicted": 274,
+          "recall": 0.5627376425855514,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6017147310989868,
+          "precision": 0.5346260387811634,
+          "predicted": 722,
+          "recall": 0.6880570409982175,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3726027397260274,
+          "precision": 0.544,
+          "predicted": 125,
+          "recall": 0.2833333333333333,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3876651982378855,
+          "precision": 0.352,
+          "predicted": 500,
+          "recall": 0.43137254901960786,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4724724724724725,
+          "precision": 0.44360902255639095,
+          "predicted": 532,
+          "recall": 0.5053533190578159,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-dynamics",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "084e103da4574813801927966fc0ef68",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.297829875000001,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45293429192085505,
+          "std": 0.041741932634305326
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3481101424512613,
+          "std": 0.05534191947292633
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.545797208,
+        "p50_ms": 2.532875,
+        "p95_ms": 2.633583,
+        "p99_ms": 2.794792
+      },
+      "model_bytes": 8242485,
+      "peak_rss_bytes": 1066467328,
+      "windows": 3008,
+      "accuracy": 0.45179521276595747,
+      "macro_f1": 0.36410538764074574,
+      "per_class": {
+        "carpet": {
+          "f1": 0.02142857142857143,
+          "precision": 0.029411764705882353,
+          "predicted": 102,
+          "recall": 0.016853932584269662,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5453125,
+          "precision": 0.5470219435736677,
+          "predicted": 638,
+          "recall": 0.543613707165109,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.005763688760806916,
+          "precision": 0.01020408163265306,
+          "predicted": 98,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5267034990791897,
+          "precision": 0.5107142857142857,
+          "predicted": 280,
+          "recall": 0.5437262357414449,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5813415574402467,
+          "precision": 0.5122282608695652,
+          "predicted": 736,
+          "recall": 0.6720142602495544,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3490304709141274,
+          "precision": 0.5206611570247934,
+          "predicted": 121,
+          "recall": 0.2625,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3995510662177329,
+          "precision": 0.36853002070393376,
+          "predicted": 483,
+          "recall": 0.4362745098039216,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4837117472852912,
+          "precision": 0.44871794871794873,
+          "predicted": 546,
+          "recall": 0.5246252676659529,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-energy",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "9142a9d71505498abc472b06e9dc8a93",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.425581917,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4573909558585706,
+          "std": 0.03708182110767637
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3520423671924234,
+          "std": 0.06302333365911371
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.5816085,
+        "p50_ms": 2.575834,
+        "p95_ms": 2.638083,
+        "p99_ms": 2.692708
+      },
+      "model_bytes": 8200871,
+      "peak_rss_bytes": 1091698688,
+      "windows": 3008,
+      "accuracy": 0.45711436170212766,
+      "macro_f1": 0.3674528377813731,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 90,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5385190725504861,
+          "precision": 0.5179856115107914,
+          "predicted": 695,
+          "recall": 0.5607476635514018,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.005763688760806916,
+          "precision": 0.01020408163265306,
+          "predicted": 98,
+          "recall": 0.004016064257028112,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 3,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5404411764705882,
+          "precision": 0.5231316725978647,
+          "predicted": 281,
+          "recall": 0.55893536121673,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6106399383191982,
+          "precision": 0.5380434782608695,
+          "predicted": 736,
+          "recall": 0.7058823529411765,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.38333333333333336,
+          "precision": 0.575,
+          "predicted": 120,
+          "recall": 0.2875,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3995433789954338,
+          "precision": 0.37393162393162394,
+          "predicted": 468,
+          "recall": 0.42892156862745096,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4613821138211382,
+          "precision": 0.43907156673114117,
+          "predicted": 517,
+          "recall": 0.4860813704496788,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-frequency",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "53dfc7dda0194bf4a955dff04ed03514",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.0301054999999995,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.44288364569616506,
+          "std": 0.04291835261683284
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3487836803089648,
+          "std": 0.06595927195516657
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.4880727940000003,
+        "p50_ms": 2.468291,
+        "p95_ms": 2.546125,
+        "p99_ms": 2.816375
+      },
+      "model_bytes": 8001764,
+      "peak_rss_bytes": 1068662784,
+      "windows": 3008,
+      "accuracy": 0.4428191489361702,
+      "macro_f1": 0.35947395478025856,
+      "per_class": {
+        "carpet": {
+          "f1": 0.006825938566552901,
+          "precision": 0.008695652173913044,
+          "predicted": 115,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5236641221374045,
+          "precision": 0.5134730538922155,
+          "predicted": 668,
+          "recall": 0.5342679127725857,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 87,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 7,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5553539019963702,
+          "precision": 0.53125,
+          "predicted": 288,
+          "recall": 0.5817490494296578,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5784996133023975,
+          "precision": 0.5109289617486339,
+          "predicted": 732,
+          "recall": 0.6666666666666666,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3697478991596639,
+          "precision": 0.5641025641025641,
+          "predicted": 117,
+          "recall": 0.275,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.38687782805429866,
+          "precision": 0.3592436974789916,
+          "predicted": 476,
+          "recall": 0.41911764705882354,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4548223350253807,
+          "precision": 0.43243243243243246,
+          "predicted": 518,
+          "recall": 0.4796573875802998,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-temporal",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "ae5b9dc48b614c08bd5876cdba8d8a1a",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.2379102500000005,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45261149989516974,
+          "std": 0.033894656593652824
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3477716201665384,
+          "std": 0.05873194509681813
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.5790975,
+        "p50_ms": 2.515541,
+        "p95_ms": 2.828292,
+        "p99_ms": 3.584834
+      },
+      "model_bytes": 8079285,
+      "peak_rss_bytes": 1054556160,
+      "windows": 3008,
+      "accuracy": 0.45246010638297873,
+      "macro_f1": 0.3627331884104379,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 92,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5455938697318008,
+          "precision": 0.5369532428355958,
+          "predicted": 663,
+          "recall": 0.5545171339563862,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 89,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.52994555353902,
+          "precision": 0.5069444444444444,
+          "predicted": 288,
+          "recall": 0.5551330798479087,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5960061443932412,
+          "precision": 0.5236167341430499,
+          "predicted": 741,
+          "recall": 0.6916221033868093,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.37988826815642457,
+          "precision": 0.576271186440678,
+          "predicted": 118,
+          "recall": 0.2833333333333333,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.38127090301003347,
+          "precision": 0.3496932515337423,
+          "predicted": 489,
+          "recall": 0.41911764705882354,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4691607684529828,
+          "precision": 0.4444444444444444,
+          "predicted": 522,
+          "recall": 0.49678800856531047,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-correlation",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "6b5db65bae934cec90f6c8c80e428065",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.0965451680000005,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.45456440550104504,
+          "std": 0.029979345629532722
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.3537939514604259,
+          "std": 0.06115311439136779
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.5268239240000003,
+        "p50_ms": 2.519084,
+        "p95_ms": 2.587583,
+        "p99_ms": 2.655541
+      },
+      "model_bytes": 8173666,
+      "peak_rss_bytes": 1054457856,
+      "windows": 3008,
+      "accuracy": 0.45378989361702127,
+      "macro_f1": 0.36586794593213756,
+      "per_class": {
+        "carpet": {
+          "f1": 0.021739130434782608,
+          "precision": 0.030612244897959183,
+          "predicted": 98,
+          "recall": 0.016853932584269662,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5499231950844854,
+          "precision": 0.5424242424242425,
+          "predicted": 660,
+          "recall": 0.557632398753894,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 101,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5309090909090909,
+          "precision": 0.5087108013937283,
+          "predicted": 287,
+          "recall": 0.5551330798479087,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.5990783410138248,
+          "precision": 0.5263157894736842,
+          "predicted": 741,
+          "recall": 0.6951871657754011,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.3732590529247911,
+          "precision": 0.5630252100840336,
+          "predicted": 119,
+          "recall": 0.2791666666666667,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.39631336405529954,
+          "precision": 0.3739130434782609,
+          "predicted": 460,
+          "recall": 0.4215686274509804,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4557213930348259,
+          "precision": 0.4256505576208178,
+          "predicted": 538,
+          "recall": 0.49036402569593146,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-without-orientation-change",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "5932e893c9f445fb9e755db82d4f667b",
+      "commit": "ff5dfc08d6c015f03926802d904120da96ff73a4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.239772418,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.46920835258646115,
+          "std": 0.025016158405521172
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.37024528613282953,
+          "std": 0.06609030380601573
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.513921232,
+        "p50_ms": 2.498209,
+        "p95_ms": 2.576709,
+        "p99_ms": 2.727375
+      },
+      "model_bytes": 8243019,
+      "peak_rss_bytes": 1041350656,
+      "windows": 3008,
+      "accuracy": 0.46941489361702127,
+      "macro_f1": 0.3821341618188914,
+      "per_class": {
+        "carpet": {
+          "f1": 0.00749063670411985,
+          "precision": 0.011235955056179775,
+          "predicted": 89,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5468392993145469,
+          "precision": 0.5350223546944859,
+          "predicted": 671,
+          "recall": 0.559190031152648,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 92,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": 0.0,
+          "predicted": 5,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5451197053406999,
+          "precision": 0.5285714285714286,
+          "predicted": 280,
+          "recall": 0.5627376425855514,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6176470588235294,
+          "precision": 0.5458276333789329,
+          "predicted": 731,
+          "recall": 0.7112299465240641,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.4461942257217848,
+          "precision": 0.6028368794326241,
+          "predicted": 141,
+          "recall": 0.3541666666666667,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.4097452934662237,
+          "precision": 0.37373737373737376,
+          "predicted": 495,
+          "recall": 0.4534313725490196,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4840370751802266,
+          "precision": 0.4662698412698413,
+          "predicted": 504,
+          "recall": 0.5032119914346895,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-04-no-orientation",
+      "task": "ML-04",
+      "status": "FINISHED",
+      "run_id": "52db4ef4d0314bda974d85d44061cadd",
+      "commit": "727b42ddc095651a4600a4ce78da22c4ab291441",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.random_forest:make_model",
+      "note": "Сравнение: ML-03 Random Forest (127fa6c595f145ebbf3074bd89f7e5a6)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 7.713823209,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5144286153236219,
+          "std": 0.04689070793241294
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.4345146989825954,
+          "std": 0.0669737845874637
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 2.515198226,
+        "p50_ms": 2.502208,
+        "p95_ms": 2.581541,
+        "p99_ms": 2.61775
+      },
+      "model_bytes": 13170370,
+      "peak_rss_bytes": 1282506752,
+      "windows": 3008,
+      "accuracy": 0.5123005319148937,
+      "macro_f1": 0.4376133792990817,
+      "per_class": {
+        "carpet": {
+          "f1": 0.009615384615384616,
+          "precision": 0.03333333333333333,
+          "predicted": 30,
+          "recall": 0.0056179775280898875,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5653266331658291,
+          "precision": 0.47368421052631576,
+          "predicted": 950,
+          "recall": 0.7009345794392523,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.16111111111111112,
+          "precision": 0.26126126126126126,
+          "predicted": 111,
+          "recall": 0.11646586345381527,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5353319057815846,
+          "precision": 0.6127450980392157,
+          "predicted": 204,
+          "recall": 0.4752851711026616,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6443579766536965,
+          "precision": 0.5718232044198895,
+          "predicted": 724,
+          "recall": 0.7379679144385026,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.7680311890838206,
+          "precision": 0.7216117216117216,
+          "predicted": 273,
+          "recall": 0.8208333333333333,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3793969849246231,
+          "precision": 0.38917525773195877,
+          "predicted": 388,
+          "recall": 0.3700980392156863,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4377358490566038,
+          "precision": 0.5304878048780488,
+          "predicted": 328,
+          "recall": 0.37259100642398285,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-05-catboost",
+      "task": "ML-05",
+      "status": "FINISHED",
+      "run_id": "865529bd88ad44f080d50dd8a93eaf22",
+      "commit": "7fc9d590b2d62f49d24940d2424ba705f737bd2c",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-04 Random Forest no-orientation (52db4ef4d0314bda974d85d44061cadd)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 271.333441666,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5380860813891882,
+          "std": 0.03589988145821023
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.46925808576741745,
+          "std": 0.06548468634121145
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.568167384,
+        "p50_ms": 0.5645,
+        "p95_ms": 0.584583,
+        "p99_ms": 0.637458
+      },
+      "model_bytes": 1582598,
+      "peak_rss_bytes": 1438580736,
+      "windows": 3008,
+      "accuracy": 0.5369015957446809,
+      "macro_f1": 0.4724203567566145,
+      "per_class": {
+        "carpet": {
+          "f1": 0.03361344537815126,
+          "precision": 0.06666666666666667,
+          "predicted": 60,
+          "recall": 0.02247191011235955,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5635876840696118,
+          "precision": 0.49413145539906106,
+          "predicted": 852,
+          "recall": 0.6557632398753894,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.2660098522167488,
+          "precision": 0.34394904458598724,
+          "predicted": 157,
+          "recall": 0.21686746987951808,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5265392781316348,
+          "precision": 0.5961538461538461,
+          "predicted": 208,
+          "recall": 0.4714828897338403,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.7020746887966804,
+          "precision": 0.656832298136646,
+          "predicted": 644,
+          "recall": 0.7540106951871658,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.758095238095238,
+          "precision": 0.6982456140350877,
+          "predicted": 285,
+          "recall": 0.8291666666666667,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.4457978075517661,
+          "precision": 0.4430992736077482,
+          "predicted": 413,
+          "recall": 0.4485294117647059,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.48364485981308414,
+          "precision": 0.532133676092545,
+          "predicted": 389,
+          "recall": 0.44325481798715205,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-00",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "2879c0752c944d3d97085767a082e94b",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 5.488015917,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.34175531914893614,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.27135228090457136,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.57966988,
+        "p50_ms": 0.562625,
+        "p95_ms": 0.595958,
+        "p99_ms": 0.893584
+      },
+      "model_bytes": 48126,
+      "peak_rss_bytes": 1238876160,
+      "windows": 752,
+      "accuracy": 0.34175531914893614,
+      "macro_f1": 0.27135228090457136,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.4147465437788018,
+          "precision": 0.42452830188679247,
+          "predicted": 212,
+          "recall": 0.40540540540540543,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": 0.0,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 9,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.41545893719806765,
+          "precision": 0.3006993006993007,
+          "predicted": 143,
+          "recall": 0.671875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7014925373134329,
+          "precision": 0.7230769230769231,
+          "predicted": 65,
+          "recall": 0.6811594202898551,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.1897810218978102,
+          "precision": 0.11981566820276497,
+          "predicted": 217,
+          "recall": 0.45614035087719296,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.44933920704845814,
+          "precision": 0.504950495049505,
+          "predicted": 101,
+          "recall": 0.40476190476190477,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-01",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "e6e88167861b40a6a278182cb15b47f3",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 3.812506916,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.32845744680851063,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.27018646423629944,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.5680666999999999,
+        "p50_ms": 0.561417,
+        "p95_ms": 0.592792,
+        "p99_ms": 0.694333
+      },
+      "model_bytes": 52268,
+      "peak_rss_bytes": 1238876160,
+      "windows": 752,
+      "accuracy": 0.32845744680851063,
+      "macro_f1": 0.27018646423629944,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 2,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.36633663366336633,
+          "precision": 0.4065934065934066,
+          "predicted": 182,
+          "recall": 0.3333333333333333,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.05357142857142857,
+          "precision": 0.5,
+          "predicted": 6,
+          "recall": 0.02830188679245283,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.41379310344827586,
+          "precision": 0.302158273381295,
+          "predicted": 139,
+          "recall": 0.65625,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.6857142857142857,
+          "precision": 0.676056338028169,
+          "predicted": 71,
+          "recall": 0.6956521739130435,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.20261437908496732,
+          "precision": 0.12449799196787148,
+          "predicted": 249,
+          "recall": 0.543859649122807,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.43946188340807174,
+          "precision": 0.5051546391752577,
+          "predicted": 97,
+          "recall": 0.3888888888888889,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-02",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "3756c428ad1846cf95ec7e9fda3e2d54",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 15.290489167,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.32978723404255317,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.2776045258744741,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.5563866700000001,
+        "p50_ms": 0.555375,
+        "p95_ms": 0.563375,
+        "p99_ms": 0.565458
+      },
+      "model_bytes": 252861,
+      "peak_rss_bytes": 1238876160,
+      "windows": 752,
+      "accuracy": 0.32978723404255317,
+      "macro_f1": 0.2776045258744741,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.36764705882352944,
+          "precision": 0.4032258064516129,
+          "predicted": 186,
+          "recall": 0.33783783783783783,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.06896551724137931,
+          "precision": 0.4,
+          "predicted": 10,
+          "recall": 0.03773584905660377,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 15,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.4321608040201005,
+          "precision": 0.31851851851851853,
+          "predicted": 135,
+          "recall": 0.671875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7338129496402878,
+          "precision": 0.7285714285714285,
+          "predicted": 70,
+          "recall": 0.7391304347826086,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.1718213058419244,
+          "precision": 0.10683760683760683,
+          "predicted": 234,
+          "recall": 0.43859649122807015,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.44642857142857145,
+          "precision": 0.5102040816326531,
+          "predicted": 98,
+          "recall": 0.3968253968253968,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-03",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "b3fb2608304c4e60b3e43e3aab4e27e8",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 6.790831125,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.34441489361702127,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.2818053056201178,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.6088270699999999,
+        "p50_ms": 0.599125,
+        "p95_ms": 0.640959,
+        "p99_ms": 0.657292
+      },
+      "model_bytes": 96677,
+      "peak_rss_bytes": 1238876160,
+      "windows": 752,
+      "accuracy": 0.34441489361702127,
+      "macro_f1": 0.2818053056201178,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.3952380952380952,
+          "precision": 0.41919191919191917,
+          "predicted": 198,
+          "recall": 0.3738738738738739,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.01818181818181818,
+          "precision": 0.25,
+          "predicted": 4,
+          "recall": 0.009433962264150943,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 10,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.4236453201970443,
+          "precision": 0.30935251798561153,
+          "predicted": 139,
+          "recall": 0.671875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7801418439716312,
+          "precision": 0.7638888888888888,
+          "predicted": 72,
+          "recall": 0.7971014492753623,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.1917808219178082,
+          "precision": 0.11914893617021277,
+          "predicted": 235,
+          "recall": 0.49122807017543857,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.44545454545454544,
+          "precision": 0.5212765957446809,
+          "predicted": 94,
+          "recall": 0.3888888888888889,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-04",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "c7b0771da38d4c80a1db5a8e1d326305",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 20.24605675,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.35771276595744683,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.30358179553304576,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.56855918,
+        "p50_ms": 0.567625,
+        "p95_ms": 0.576041,
+        "p99_ms": 0.581208
+      },
+      "model_bytes": 389862,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.35771276595744683,
+      "macro_f1": 0.30358179553304576,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 3,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.3894230769230769,
+          "precision": 0.4175257731958763,
+          "predicted": 194,
+          "recall": 0.36486486486486486,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.12698412698412698,
+          "precision": 0.4,
+          "predicted": 20,
+          "recall": 0.07547169811320754,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 12,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.4717948717948718,
+          "precision": 0.3511450381679389,
+          "predicted": 131,
+          "recall": 0.71875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7794117647058824,
+          "precision": 0.7910447761194029,
+          "predicted": 67,
+          "recall": 0.7681159420289855,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.20216606498194944,
+          "precision": 0.12727272727272726,
+          "predicted": 220,
+          "recall": 0.49122807017543857,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.4588744588744589,
+          "precision": 0.5047619047619047,
+          "predicted": 105,
+          "recall": 0.42063492063492064,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-05",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "8fe912d512014dbeb6612c676c524391",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 11.7314865,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.3470744680851064,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.2880093187778563,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.55738749,
+        "p50_ms": 0.554417,
+        "p95_ms": 0.580833,
+        "p99_ms": 0.585875
+      },
+      "model_bytes": 152741,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.3470744680851064,
+      "macro_f1": 0.2880093187778563,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 3,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.4085510688836104,
+          "precision": 0.4321608040201005,
+          "predicted": 199,
+          "recall": 0.38738738738738737,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.06837606837606838,
+          "precision": 0.36363636363636365,
+          "predicted": 11,
+          "recall": 0.03773584905660377,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 13,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.45918367346938777,
+          "precision": 0.3409090909090909,
+          "predicted": 132,
+          "recall": 0.703125,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.746268656716418,
+          "precision": 0.7692307692307693,
+          "predicted": 65,
+          "recall": 0.7246376811594203,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.18309859154929578,
+          "precision": 0.1145374449339207,
+          "predicted": 227,
+          "recall": 0.45614035087719296,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.43859649122807015,
+          "precision": 0.49019607843137253,
+          "predicted": 102,
+          "recall": 0.3968253968253968,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-06",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "18a11a5826224f1699d0146c8cf5201b",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 5.485487917,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.3390957446808511,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.2790375129262571,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.58832872,
+        "p50_ms": 0.576375,
+        "p95_ms": 0.630125,
+        "p99_ms": 0.745875
+      },
+      "model_bytes": 97245,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.3390957446808511,
+      "macro_f1": 0.2790375129262571,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.3712871287128713,
+          "precision": 0.41208791208791207,
+          "predicted": 182,
+          "recall": 0.33783783783783783,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.05454545454545454,
+          "precision": 0.75,
+          "predicted": 4,
+          "recall": 0.02830188679245283,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 5,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.43,
+          "precision": 0.3161764705882353,
+          "predicted": 136,
+          "recall": 0.671875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7466666666666667,
+          "precision": 0.691358024691358,
+          "predicted": 81,
+          "recall": 0.8115942028985508,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.19736842105263158,
+          "precision": 0.1214574898785425,
+          "predicted": 247,
+          "recall": 0.5263157894736842,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.43243243243243246,
+          "precision": 0.5,
+          "predicted": 96,
+          "recall": 0.38095238095238093,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-07",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "a4e5bbec2f2940fcb3a19f5c93a16aec",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 6.254937583,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.3337765957446808,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.27792513366136096,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.57183002,
+        "p50_ms": 0.564625,
+        "p95_ms": 0.597334,
+        "p99_ms": 0.6995
+      },
+      "model_bytes": 77790,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.3337765957446808,
+      "macro_f1": 0.27792513366136096,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.3564356435643564,
+          "precision": 0.3956043956043956,
+          "predicted": 182,
+          "recall": 0.32432432432432434,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.01818181818181818,
+          "precision": 0.25,
+          "predicted": 4,
+          "recall": 0.009433962264150943,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 11,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.42105263157894735,
+          "precision": 0.30344827586206896,
+          "predicted": 145,
+          "recall": 0.6875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7769784172661871,
+          "precision": 0.7714285714285715,
+          "predicted": 70,
+          "recall": 0.782608695652174,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.2052980132450331,
+          "precision": 0.12653061224489795,
+          "predicted": 245,
+          "recall": 0.543859649122807,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.44545454545454544,
+          "precision": 0.5212765957446809,
+          "predicted": 94,
+          "recall": 0.3888888888888889,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-08",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "91acff50082e487cb2df987a696bbf93",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 11.664800042,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.3390957446808511,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.282432098653599,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.5514691899999999,
+        "p50_ms": 0.551208,
+        "p95_ms": 0.55875,
+        "p99_ms": 0.562792
+      },
+      "model_bytes": 152748,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.3390957446808511,
+      "macro_f1": 0.282432098653599,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 3,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.38848920863309355,
+          "precision": 0.4153846153846154,
+          "predicted": 195,
+          "recall": 0.36486486486486486,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.06956521739130435,
+          "precision": 0.4444444444444444,
+          "predicted": 9,
+          "recall": 0.03773584905660377,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 14,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.4365482233502538,
+          "precision": 0.3233082706766917,
+          "predicted": 133,
+          "recall": 0.671875,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.7428571428571429,
+          "precision": 0.7323943661971831,
+          "predicted": 71,
+          "recall": 0.7536231884057971,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.18055555555555555,
+          "precision": 0.11255411255411256,
+          "predicted": 231,
+          "recall": 0.45614035087719296,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.44144144144144143,
+          "precision": 0.5104166666666666,
+          "predicted": 96,
+          "recall": 0.3888888888888889,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-trial-09",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "c6bd6b5ef710463ca7f7f4c59d41f650",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "fixed-validation",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 5.496513792,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.33643617021276595,
+          "std": 0.0
+        },
+        "fold_count": 1,
+        "macro_f1": {
+          "mean": 0.27722716638531186,
+          "std": 0.0
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.57959291,
+        "p50_ms": 0.569917,
+        "p95_ms": 0.595625,
+        "p99_ms": 0.770292
+      },
+      "model_bytes": 100070,
+      "peak_rss_bytes": 1400832000,
+      "windows": 752,
+      "accuracy": 0.33643617021276595,
+      "macro_f1": 0.27722716638531186,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": 0.0,
+          "support": 51
+        },
+        "concrete": {
+          "f1": 0.3802469135802469,
+          "precision": 0.4207650273224044,
+          "predicted": 183,
+          "recall": 0.34684684684684686,
+          "support": 222
+        },
+        "fine_concrete": {
+          "f1": 0.07142857142857142,
+          "precision": 0.6666666666666666,
+          "predicted": 6,
+          "recall": 0.03773584905660377,
+          "support": 106
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 7,
+          "recall": 0.0,
+          "support": 57
+        },
+        "soft_pvc": {
+          "f1": 0.4077669902912621,
+          "precision": 0.29577464788732394,
+          "predicted": 142,
+          "recall": 0.65625,
+          "support": 64
+        },
+        "soft_tiles": {
+          "f1": 0.723404255319149,
+          "precision": 0.7083333333333334,
+          "predicted": 72,
+          "recall": 0.7391304347826086,
+          "support": 69
+        },
+        "tiled": {
+          "f1": 0.20134228187919462,
+          "precision": 0.12448132780082988,
+          "predicted": 241,
+          "recall": 0.5263157894736842,
+          "support": 57
+        },
+        "wood": {
+          "f1": 0.4336283185840708,
+          "precision": 0.49,
+          "predicted": 100,
+          "recall": 0.3888888888888889,
+          "support": 126
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-06-catboost-selected",
+      "task": "ML-06",
+      "status": "FINISHED",
+      "run_id": "a1f20500e15b421ca1079208720bcafc",
+      "commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.catboost:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 68.322981667,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.4954398197914246,
+          "std": 0.0476787621577351
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.4118183739329455,
+          "std": 0.06534201436541233
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.570577416,
+        "p50_ms": 0.562542,
+        "p95_ms": 0.601416,
+        "p99_ms": 0.777417
+      },
+      "model_bytes": 384764,
+      "peak_rss_bytes": 1619361792,
+      "windows": 3008,
+      "accuracy": 0.4933510638297872,
+      "macro_f1": 0.40870838792154507,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 19,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5391304347826087,
+          "precision": 0.44834710743801653,
+          "predicted": 968,
+          "recall": 0.67601246105919,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.10256410256410256,
+          "precision": 0.25396825396825395,
+          "predicted": 63,
+          "recall": 0.0642570281124498,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5113122171945701,
+          "precision": 0.6312849162011173,
+          "predicted": 179,
+          "recall": 0.4296577946768061,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6503067484662577,
+          "precision": 0.5706594885598923,
+          "predicted": 743,
+          "recall": 0.7557932263814616,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.7116788321167883,
+          "precision": 0.6331168831168831,
+          "predicted": 308,
+          "recall": 0.8125,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.35878787878787877,
+          "precision": 0.354916067146283,
+          "predicted": 417,
+          "recall": 0.3627450980392157,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.39588688946015427,
+          "precision": 0.49517684887459806,
+          "predicted": 311,
+          "recall": 0.3297644539614561,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-07-cnn",
+      "task": "ML-07",
+      "status": "FINISHED",
+      "run_id": "704b74b025234d248cae6a7325e428c9",
+      "commit": "b533438310bcbd4f032b7bd68b49b99843993c06",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.cnn:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 29.4835295,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.28811216475114276,
+          "std": 0.07718887867109372
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.19812565774478752,
+          "std": 0.06062619338566929
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.176793536,
+        "p50_ms": 0.167916,
+        "p95_ms": 0.1965,
+        "p99_ms": 0.468833
+      },
+      "model_bytes": 41812,
+      "peak_rss_bytes": 1000095744,
+      "windows": 3008,
+      "accuracy": 0.2882313829787234,
+      "macro_f1": 0.1940862433350237,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 18,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.3118952760387023,
+          "precision": 0.24573991031390136,
+          "predicted": 1115,
+          "recall": 0.42679127725856697,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 61,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.2446043165467626,
+          "precision": 0.23208191126279865,
+          "predicted": 293,
+          "recall": 0.2585551330798479,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6056210335448776,
+          "precision": 0.6162361623616236,
+          "predicted": 542,
+          "recall": 0.5953654188948306,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.035842293906810034,
+          "precision": 0.1282051282051282,
+          "predicted": 39,
+          "recall": 0.020833333333333332,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.005249343832020997,
+          "precision": 0.005649717514124294,
+          "predicted": 354,
+          "recall": 0.004901960784313725,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.34947768281101615,
+          "precision": 0.31399317406143346,
+          "predicted": 586,
+          "recall": 0.39400428265524623,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": null,
+          "NUMEXPR_NUM_THREADS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-07-cnn",
+      "task": "ML-07",
+      "status": "FINISHED",
+      "run_id": "cb553081b6914b7dbe7e7292a6b5b126",
+      "commit": "b533438310bcbd4f032b7bd68b49b99843993c06",
+      "evaluation": "development-group-cv-v1",
+      "factory": "imu_surface.training.cnn:make_model",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 27.483172876,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.28811216475114276,
+          "std": 0.07718887867109372
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.19812565774478752,
+          "std": 0.06062619338566929
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.16655787400000002,
+        "p50_ms": 0.16625,
+        "p95_ms": 0.170375,
+        "p99_ms": 0.176042
+      },
+      "model_bytes": 41812,
+      "peak_rss_bytes": 1035976704,
+      "windows": 3008,
+      "accuracy": 0.2882313829787234,
+      "macro_f1": 0.1940862433350237,
+      "per_class": {
+        "carpet": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 18,
+          "recall": 0.0,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.3118952760387023,
+          "precision": 0.24573991031390136,
+          "predicted": 1115,
+          "recall": 0.42679127725856697,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "predicted": 61,
+          "recall": 0.0,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.2446043165467626,
+          "precision": 0.23208191126279865,
+          "predicted": 293,
+          "recall": 0.2585551330798479,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.6056210335448776,
+          "precision": 0.6162361623616236,
+          "predicted": 542,
+          "recall": 0.5953654188948306,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.035842293906810034,
+          "precision": 0.1282051282051282,
+          "predicted": 39,
+          "recall": 0.020833333333333332,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.005249343832020997,
+          "precision": 0.005649717514124294,
+          "predicted": 354,
+          "recall": 0.004901960784313725,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.34947768281101615,
+          "precision": 0.31399317406143346,
+          "predicted": 586,
+          "recall": 0.39400428265524623,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "adapter.fit including fitted preprocessing and estimator",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "serialized adapter payload plus bundle.json",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    },
+    {
+      "name": "ml-09-soft-voting",
+      "task": "ML-09",
+      "status": "FINISHED",
+      "run_id": "d3f528c5d0ee44b8a156b2ca4e17290d",
+      "commit": "8992e878ad68e799d5495342472b264a9a577008",
+      "evaluation": "development-group-cv-v1",
+      "factory": "soft-voting-v1",
+      "note": "Сравнение: ML-05 CatBoost (865529bd88ad44f080d50dd8a93eaf22)",
+      "lineage": "career-con-2019 sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce, 2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80, seed 42",
+      "evidence": "MLflow summary.json",
+      "fit_seconds": 0.0,
+      "fold_quality": {
+        "accuracy": {
+          "mean": 0.5268885224878074,
+          "std": 0.053093254109369624
+        },
+        "fold_count": 5,
+        "macro_f1": {
+          "mean": 0.4500844188930021,
+          "std": 0.06526631772086577
+        }
+      },
+      "latency": {
+        "mean_ms_per_window": 0.669246658,
+        "p50_ms": 0.668667,
+        "p95_ms": 0.68175,
+        "p99_ms": 0.688917
+      },
+      "model_bytes": 1625043,
+      "peak_rss_bytes": 967213056,
+      "windows": 3008,
+      "accuracy": 0.5249335106382979,
+      "macro_f1": 0.4561951140707333,
+      "per_class": {
+        "carpet": {
+          "f1": 0.018957345971563982,
+          "precision": 0.06060606060606061,
+          "predicted": 33,
+          "recall": 0.011235955056179775,
+          "support": 178
+        },
+        "concrete": {
+          "f1": 0.5387904703726328,
+          "precision": 0.44321608040201005,
+          "predicted": 995,
+          "recall": 0.6869158878504673,
+          "support": 642
+        },
+        "fine_concrete": {
+          "f1": 0.22527472527472528,
+          "precision": 0.3565217391304348,
+          "predicted": 115,
+          "recall": 0.1646586345381526,
+          "support": 249
+        },
+        "hard_tiles": {
+          "f1": null,
+          "precision": null,
+          "predicted": 0,
+          "recall": null,
+          "support": 0
+        },
+        "hard_tiles_large_space": {
+          "f1": 0.5675057208237986,
+          "precision": 0.7126436781609196,
+          "predicted": 174,
+          "recall": 0.4714828897338403,
+          "support": 263
+        },
+        "soft_pvc": {
+          "f1": 0.7188264058679706,
+          "precision": 0.6621621621621622,
+          "predicted": 666,
+          "recall": 0.786096256684492,
+          "support": 561
+        },
+        "soft_tiles": {
+          "f1": 0.7683168316831683,
+          "precision": 0.7320754716981132,
+          "predicted": 265,
+          "recall": 0.8083333333333333,
+          "support": 240
+        },
+        "tiled": {
+          "f1": 0.3386243386243386,
+          "precision": 0.367816091954023,
+          "predicted": 348,
+          "recall": 0.3137254901960784,
+          "support": 408
+        },
+        "wood": {
+          "f1": 0.4732650739476678,
+          "precision": 0.5048543689320388,
+          "predicted": 412,
+          "recall": 0.44539614561027835,
+          "support": 467
+        }
+      },
+      "hardware": {
+        "clock": "perf_counter_ns",
+        "cpu": "arm64",
+        "feature_scope": "extract features from canonical windows without classifier prediction",
+        "fit_scope": "no fit; source fit times copied from completed runs",
+        "inference_scope": "canonicalize indexed samples, predict probabilities and align classes",
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "platform": "macOS-15.7.7-arm64-arm-64bit",
+        "protocol": "in-process-v1",
+        "rss_scope": "process lifetime through evaluation, before run artifact publication",
+        "size_scope": "largest fold; ensemble.json plus both component bundles",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "benchmark": {
+        "batch_size": 1,
+        "repeats": 100,
+        "warmup": 10
+      }
+    }
+  ],
+  "chart_runs": [
+    "aeb70ef8a2224d8fae79aa756a1fdaee",
+    "70ca4e29961645e8b816f1e08d088241",
+    "127fa6c595f145ebbf3074bd89f7e5a6",
+    "52db4ef4d0314bda974d85d44061cadd",
+    "865529bd88ad44f080d50dd8a93eaf22",
+    "a1f20500e15b421ca1079208720bcafc",
+    "cb553081b6914b7dbe7e7292a6b5b126",
+    "d3f528c5d0ee44b8a156b2ca4e17290d"
+  ],
+  "paired_group_bootstrap": {
+    "reference_run": "865529bd88ad44f080d50dd8a93eaf22",
+    "groups": 57,
+    "resamples": 2000,
+    "seed": 42,
+    "interval": "percentile 95%, CatBoost minus alternative, classes with positive support per resample",
+    "differences": {
+      "52db4ef4d0314bda974d85d44061cadd": {
+        "accuracy": [
+          0.004917529287490699,
+          0.042562438821053795
+        ],
+        "macro_f1": [
+          0.018567118767285985,
+          0.05000573702340401
+        ]
+      },
+      "cb553081b6914b7dbe7e7292a6b5b126": {
+        "accuracy": [
+          0.1535834120840164,
+          0.3487897695458234
+        ],
+        "macro_f1": [
+          0.1830287369901502,
+          0.35115910773502307
+        ]
+      },
+      "d3f528c5d0ee44b8a156b2ca4e17290d": {
+        "accuracy": [
+          -0.011053676603369972,
+          0.037186407651888874
+        ],
+        "macro_f1": [
+          -0.0037033207949586735,
+          0.03370085914409522
+        ]
+      }
+    }
+  }
+}
