@@ -249,3 +249,30 @@ uv run --locked --group train python -m imu_surface.train run \
 `artifacts/training/<run-id>/`. Фолдовые bundle содержат модель CatBoost
 в формате CBM. Границы фолдов и признаки заданы конфигурацией.
 [Отчёт ML-05](ml-05-report.md) · [График прогресса](model-development.svg)
+
+## Запуск ML-06
+
+Используйте тот же размеченный снимок и переменные CPU, что в ML-05.
+Перед запуском проверьте параметры [плана Optuna](../../configs/training/ml-06-study.toml).
+Команда создаёт новый каталог исследования. Для завершённого или прерванного
+исследования сохраните существующий каталог и журналы. Повторный запуск в этот
+каталог запрещён.
+
+```bash
+mkdir -p artifacts
+uv run --locked --group train python -m imu_surface.train tune-catboost \
+  configs/training/ml-06-study.toml --journal artifacts/ml-06-journal.md
+```
+
+По умолчанию в `artifacts/ml-06/` сохраняются SQLite Optuna, JSON истории,
+конфигурации и зеркало MLflow. Выбранная конфигурация автоматически запускается
+на пяти прежних фолдах. Для воспроизведения только этой оценки используйте
+[закреплённую конфигурацию](../../configs/training/ml-06-selected.toml).
+
+```bash
+uv run --locked --group train python -m imu_surface.train run \
+  configs/training/ml-06-selected.toml --journal artifacts/ml-06-replay.md
+```
+
+[Отчёт ML-06](ml-06-report.md) · [История trials](ml-06-optuna.json) ·
+[График Optuna](ml-06-optuna.svg) · [График моделей](model-development.svg)

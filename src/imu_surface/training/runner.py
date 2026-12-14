@@ -63,7 +63,21 @@ def evaluate_fold(
     labels = [example.surface for example in fold.train]
     start = perf_counter_ns()
     try:
-        model.fit(train, labels)
+        if getattr(model, "early_stopping_rounds", None) is not None:
+            if config.data.cv is not None:
+                raise ValueError("early stopping is only supported on fixed tuning validation")
+            model.fit(
+                train,
+                labels,
+                validation=(
+                    [example.window for example in fold.validation],
+                    [example.surface for example in fold.validation],
+                ),
+            )
+        else:
+            model.fit(train, labels)
+        if hasattr(model, "tree_count"):
+            evidence["tree_count"] = model.tree_count
         evidence["fit_completed"] = True
     finally:
         evidence["fit_seconds"] = (perf_counter_ns() - start) / 1e9
@@ -189,7 +203,14 @@ def consolidate(report: dict, batch_size: int) -> None:
         report["latency"] = latency_statistics(timings, batch_size)
 
 
-def run_experiment(config_path: Path, journal: Path, output_root: Path, command: list[str]) -> Path:
+def run_experiment(
+    config_path: Path,
+    journal: Path,
+    output_root: Path,
+    command: list[str],
+    *,
+    tuning_data: Development | None = None,
+) -> Path:
     client = tracking_client()
     run = start_run(client)
     run_id = run.info.run_id
@@ -214,6 +235,8 @@ def run_experiment(config_path: Path, journal: Path, output_root: Path, command:
         client.set_tag(run_id, "git_commit", info["git_commit"])
         client.set_tag(run_id, "git_dirty", bool(info["git_status_porcelain"]))
         client.log_param(run_id, "model", config.model.factory)
+        for key, value in config.model.params.items():
+            client.log_param(run_id, f"model.{key}", value)
         for key, value in vars(config.experiment).items():
             client.log_param(run_id, key, value)
         for key, value in vars(config.benchmark).items():
@@ -221,7 +244,13 @@ def run_experiment(config_path: Path, journal: Path, output_root: Path, command:
         client.log_param(run_id, "split_sha256", config.data.split_sha256)
         if config.data.cv_sha256:
             client.log_param(run_id, "cv_sha256", config.data.cv_sha256)
-        development = load_development(config.data)
+        if tuning_data is not None and (
+            config.data.cv is not None
+            or tuning_data.lineage["evaluation"] != "fixed-validation"
+            or tuning_data.lineage["split_sha256"] != config.data.split_sha256
+        ):
+            raise ValueError("preloaded tuning data must match the pinned fixed split")
+        development = tuning_data if tuning_data is not None else load_development(config.data)
         report["data"] = development.lineage
         for key in ("source", "data_version", "schema_version", "split_version", "evaluation"):
             client.log_param(run_id, key, development.lineage[key])

@@ -15,6 +15,7 @@ train = [
     "catboost>=1.2,<2",
     "mlflow-skinny>=3.10,<4",
     "numpy>=2,<3",
+    "optuna>=4,<5",
     "scikit-learn>=1.6,<2",
 ]
 data = [

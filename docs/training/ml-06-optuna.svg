@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="724" height="355" viewBox="0 0 724 355" role="img" aria-labelledby="title description">
+  <title id="title">ML-06. Подбор CatBoost на фиксированной validation</title>
+  <desc id="description">Macro F1 по 10 trials Optuna и лучший результат к текущему trial, шкала в процентах.</desc>
+  <rect x="1" y="1" width="722" height="353" rx="14" fill="#fff" stroke="#d1dce5"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="24" y="34" font-size="20" fill="#182939" font-weight="700">ML-06 · Подбор CatBoost</text>
+    <text x="24" y="58" font-size="13" fill="#536478">Macro F1 · 752 окна из 15 validation-групп</text>
+    <path d="M66 285.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="289.00" font-size="12" fill="#536478" text-anchor="end">26%</text>
+    <path d="M66 255.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="259.00" font-size="12" fill="#536478" text-anchor="end">27%</text>
+    <path d="M66 225.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="229.00" font-size="12" fill="#536478" text-anchor="end">28%</text>
+    <path d="M66 195.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="199.00" font-size="12" fill="#536478" text-anchor="end">29%</text>
+    <path d="M66 165.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="169.00" font-size="12" fill="#536478" text-anchor="end">30%</text>
+    <path d="M66 135.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="139.00" font-size="12" fill="#536478" text-anchor="end">31%</text>
+    <path d="M66 105.00H669" stroke="#e1e7ec"/>
+    <text x="57" y="109.00" font-size="12" fill="#536478" text-anchor="end">32%</text>
+    <path d="M66 250.94H133V250.94H200V232.19H267V219.58H334V154.25H401V154.25H468V154.25H535V154.25H602V154.25H669V154.25" fill="none" stroke="#1d755c" stroke-width="2"/>
+    <circle cx="66" cy="250.94" r="4" fill="#195c9f"><title>Trial 0 · 27,14%</title></circle>
+    <text x="66" y="309" font-size="12" fill="#536478" text-anchor="middle">0</text>
+    <circle cx="133" cy="254.44" r="4" fill="#195c9f"><title>Trial 1 · 27,02%</title></circle>
+    <text x="133" y="309" font-size="12" fill="#536478" text-anchor="middle">1</text>
+    <circle cx="200" cy="232.19" r="4" fill="#195c9f"><title>Trial 2 · 27,76%</title></circle>
+    <text x="200" y="309" font-size="12" fill="#536478" text-anchor="middle">2</text>
+    <circle cx="267" cy="219.58" r="4" fill="#195c9f"><title>Trial 3 · 28,18%</title></circle>
+    <text x="267" y="309" font-size="12" fill="#536478" text-anchor="middle">3</text>
+    <circle cx="334" cy="154.25" r="7" fill="#195c9f"><title>Trial 4 · 30,36%</title></circle>
+    <text x="334" y="309" font-size="12" fill="#536478" text-anchor="middle">4</text>
+    <circle cx="401" cy="200.97" r="4" fill="#195c9f"><title>Trial 5 · 28,80%</title></circle>
+    <text x="401" y="309" font-size="12" fill="#536478" text-anchor="middle">5</text>
+    <circle cx="468" cy="227.89" r="4" fill="#195c9f"><title>Trial 6 · 27,90%</title></circle>
+    <text x="468" y="309" font-size="12" fill="#536478" text-anchor="middle">6</text>
+    <circle cx="535" cy="231.22" r="4" fill="#195c9f"><title>Trial 7 · 27,79%</title></circle>
+    <text x="535" y="309" font-size="12" fill="#536478" text-anchor="middle">7</text>
+    <circle cx="602" cy="217.70" r="4" fill="#195c9f"><title>Trial 8 · 28,24%</title></circle>
+    <text x="602" y="309" font-size="12" fill="#536478" text-anchor="middle">8</text>
+    <circle cx="669" cy="233.32" r="4" fill="#195c9f"><title>Trial 9 · 27,72%</title></circle>
+    <text x="669" y="309" font-size="12" fill="#536478" text-anchor="middle">9</text>
+    <text x="334" y="141.25" font-size="13" fill="#182939" text-anchor="middle" font-weight="700">30,36%</text>
+    <circle cx="27" cy="331" r="4" fill="#195c9f"/>
+    <text x="39" y="335" font-size="12" fill="#536478">Результат trial</text>
+    <path d="M150 331H168" stroke="#1d755c" stroke-width="2"/>
+    <text x="177" y="335" font-size="12" fill="#536478">Лучший к текущему trial</text>
+  </g>
+</svg>

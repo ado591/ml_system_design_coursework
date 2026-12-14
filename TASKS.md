@@ -17,7 +17,7 @@
 | ML-03 | Random Forest на базовых признаках | DONE | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | DONE | ML-03 |
 | ML-05 | CatBoost на признаках ML-04 | DONE | ML-04 |
-| ML-06 | Подбор гиперпараметров и отбор признаков | TODO | ML-05 |
+| ML-06 | Подбор гиперпараметров и отбор признаков | DONE | ML-05 |
 | ML-07 | Базовая 1D CNN | TODO | ML-06 |
 | ML-08 | Улучшенная 1D CNN | TODO | ML-07 |
 | ML-09 | Ансамбль лучших моделей | TODO | ML-08 |
@@ -156,3 +156,18 @@ Fit 271,33 с, p95 инференса 0,585 мс, максимальный bundl
 Holdout исключён. `make check` — Ruff и 43 теста. Проверены назначения и
 вероятности всех OOF-окон. Следующая задача — ML-06.
 [Отчёт](docs/training/ml-05-report.md) · [График](docs/training/model-development.svg)
+
+## Приемка ML-06
+
+Optuna завершила 10 из 10 trials за 95,6 с на закреплённой внутренней
+групповой validation, с early stopping CatBoost и прежними 227 признаками.
+Выбранная по внутреннему Macro F1 конфигурация переобучена на пяти
+утверждённых development-фолдах с 71 деревом. На 3 008 OOF-окнах
+Accuracy составила 49,34%, Macro F1 — 40,87% (−6,37 п.п. к ML-05).
+Исходный CatBoost ML-05 остаётся лучшим классическим вариантом.
+Holdout исключён. MLflow run OOF `a1f20500e15b421ca1079208720bcafc`.
+`make check` — Ruff и 44 теста. Проверены `uv lock --check`, история
+всех trials и восстановление 3 008 прогнозов из пяти bundle.
+ML-07 в очереди.
+[Отчёт](docs/training/ml-06-report.md) · [История Optuna](docs/training/ml-06-optuna.json) ·
+[График моделей](docs/training/model-development.svg)

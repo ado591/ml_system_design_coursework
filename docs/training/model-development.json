@@ -138,5 +138,35 @@
       }
     },
     "transform_version": "imu-extended-v1"
+  },
+  {
+    "task": "ML-06",
+    "model": "CatBoostClassifier",
+    "variant": "optuna-selected",
+    "run_id": "a1f20500e15b421ca1079208720bcafc",
+    "git_commit": "e2ee6301bd54a6635d2a410f4697ca4bb772d3b4",
+    "seed": 42,
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "metrics_version": "arc-01-multiclass-v1",
+    "oof": {
+      "windows": 3008,
+      "accuracy": 0.4933510638297872,
+      "macro_f1": 0.40870838792154507
+    },
+    "fold_quality": {
+      "accuracy": {
+        "mean": 0.4954398197914246,
+        "std": 0.0476787621577351
+      },
+      "fold_count": 5,
+      "macro_f1": {
+        "mean": 0.4118183739329455,
+        "std": 0.06534201436541233
+      }
+    },
+    "transform_version": "imu-extended-v1",
+    "classical_candidate": "ML-05"
   }
 ]
