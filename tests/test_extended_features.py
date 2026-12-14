@@ -135,9 +135,10 @@ def test_experiment_configs_reuse_ml03_and_cover_all_group_ablations(tmp_path):
             config.model.params.get("feature_groups", ())
         )
 
-    assert len(variants) == 14
+    assert len(variants) == 15
     assert not variants["control"]
     assert variants["full"] == variants["no-absolute-orientation"] == set(GROUP_NAMES)
+    assert variants["no-orientation"] == set(GROUP_NAMES) - {"orientation_change"}
     for group in GROUP_NAMES:
         assert variants["without-" + group.replace("_", "-")] == set(GROUP_NAMES) - {group}
 
