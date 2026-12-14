@@ -87,7 +87,9 @@ def assignments(manifest: dict) -> dict[int, Assignment]:
     return by_series
 
 
-def read_development(raw: Path, split: dict[int, Assignment]) -> tuple[Example, ...]:
+def read_examples(
+    raw: Path, split: dict[int, Assignment], partitions: frozenset[str]
+) -> tuple[Example, ...]:
     labels = {}
     seen = set()
     for _, row in csv_rows(raw / LABELS, LABEL_COLUMNS):
@@ -96,7 +98,7 @@ def read_development(raw: Path, split: dict[int, Assignment]) -> tuple[Example, 
             raise DataContractError(f"unknown or duplicate label series {series}")
         seen.add(series)
         assignment = split[series]
-        if assignment.partition == "holdout":
+        if assignment.partition not in partitions:
             continue
         if csv_integer(row["group_id"], "group_id") != assignment.group:
             raise DataContractError(f"group differs from the split for series {series}")
@@ -130,6 +132,19 @@ def read_development(raw: Path, split: dict[int, Assignment]) -> tuple[Example, 
             raise DataContractError(f"series {series}: {error}") from error
         examples.append(Example(series, split[series].group, surface, window))
     return tuple(examples)
+
+
+def verified_examples(
+    raw: Path, split: dict[int, Assignment], hashes: dict, partitions: frozenset[str]
+) -> tuple[Example, ...]:
+    for name in (LABELS, MEASUREMENTS):
+        if file_sha256(raw / name) != hashes[name]:
+            raise DataContractError(f"{name}: SHA-256 differs from the split manifest")
+    examples = read_examples(raw, split, partitions)
+    for name in (LABELS, MEASUREMENTS):
+        if file_sha256(raw / name) != hashes[name]:
+            raise DataContractError(f"{name}: input changed during loading")
+    return examples
 
 
 def make_fold(name: str, examples: tuple[Example, ...], validation: set[int]) -> Fold:
@@ -183,13 +198,7 @@ def load_development(config: DataConfig) -> Development:
         raise DataContractError("data version differs from the manifest input hashes")
 
     split = assignments(manifest)
-    for name in (LABELS, MEASUREMENTS):
-        if file_sha256(config.raw / name) != hashes[name]:
-            raise DataContractError(f"{name}: SHA-256 differs from the split manifest")
-    examples = read_development(config.raw, split)
-    for name in (LABELS, MEASUREMENTS):
-        if file_sha256(config.raw / name) != hashes[name]:
-            raise DataContractError(f"{name}: input changed during loading")
+    examples = verified_examples(config.raw, split, hashes, frozenset({"train", "validation"}))
 
     classes = {example.surface for example in examples}
     train_only_classes = set(manifest["train_only_classes"])
