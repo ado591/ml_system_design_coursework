@@ -13,7 +13,7 @@
 | ARC-03 | Модельная подсистема и альтернативы | DONE | ARC-02 |
 | ML-00 | Контур обучения, MLflow и протокол замеров | DONE | DATA-01, ARC-01 |
 | ML-01 | Dummy Classifier | DONE | ML-00 |
-| ML-02 | Logistic Regression | IN_PROGRESS | ML-01 |
+| ML-02 | Logistic Regression | DONE | ML-01 |
 | ML-03 | Random Forest на базовых признаках | TODO | ML-02 |
 | ML-04 | Random Forest с расширенными признаками | TODO | ML-03 |
 | ML-05 | CatBoost и LightGBM | TODO | ML-04 |
@@ -111,3 +111,14 @@ OOF-прогнозов, профиль, lineage и пять bundle. Pooled Accur
 Macro F1 — 0,043973. Holdout исключен из обучения и оценки. `make check` —
 Ruff и 29 тестов. [Отчёт и воспроизведение](docs/training/ml-01-report.md) ·
 [Точка для графика](docs/training/model-development.json). Следующая ML-задача — ML-02.
+
+## Приемка ML-02
+
+Logistic Regression обучена на 60 признаках `imu-basic-stats-v1` с отдельным
+`StandardScaler` на train каждого из пяти утверждённых фолдов. На 3 008
+OOF-окнах Accuracy 0,334109 (+12,07 п.п.) и Macro F1 0,286288 (+24,23 п.п.)
+относительно ML-01. Run `8126fac1ed9d4064ab58bb69b8c1518d` хранит OOF,
+матрицы, метрики по классам, замеры, провенанс и пять bundle. Holdout исключён.
+`make check` прошёл (Ruff и 32 теста). В development у `hard_tiles` нулевой
+OOF support. Следующая задача — ML-03 на закреплённой версии признаков.
+[Отчёт](docs/training/ml-02-report.md) · [График](docs/training/model-development.svg)

@@ -25,5 +25,33 @@
         "std": 0.0045348631763290495
       }
     }
+  },
+  {
+    "task": "ML-02",
+    "model": "LogisticRegression",
+    "run_id": "8126fac1ed9d4064ab58bb69b8c1518d",
+    "git_commit": "f8dd3d12ec1cf9abcfce58b00bf11c51402b7bda",
+    "seed": 42,
+    "data_version": "sha256:939f6309495cabdb7af8d6b270eda474e479b7c81b6e51336b5e7eb59658f6ce",
+    "split_sha256": "2e03197b6b9fdb6d583f766a981cb7fd49b5e5ff71fae8d5c3b40c10526cbf80",
+    "cv_sha256": "d2ef0444a9b51ed996be8a719195870aef88f5bd6a40bc82b2dd82421ced1a71",
+    "metrics_version": "arc-01-multiclass-v1",
+    "oof": {
+      "windows": 3008,
+      "accuracy": 0.3341090425531915,
+      "macro_f1": 0.28628789221056694
+    },
+    "fold_quality": {
+      "accuracy": {
+        "mean": 0.33187917994972255,
+        "std": 0.044453689176878586
+      },
+      "fold_count": 5,
+      "macro_f1": {
+        "mean": 0.27995910995711804,
+        "std": 0.0712474177354419
+      }
+    },
+    "transform_version": "imu-basic-stats-v1"
   }
 ]

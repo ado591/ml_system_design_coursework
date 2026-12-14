@@ -155,3 +155,22 @@ uv run --locked --group train python -m imu_surface.train run configs/training/m
 Команда создаёт новый MLflow run и добавляет запись в журнал. Ожидается
 3 008 OOF-прогнозов по пяти фолдам. Для сравнения следующих моделей используйте
 тот же SHA-256 CV, метрики, профиль замеров и результат Dummy. [Точка для графика](model-development.json)
+
+## Запуск ML-02
+
+Восстановите тот же снимок DATA-01 и манифест split командами из раздела
+[ML-01](#запуск-ml-01). После восстановления данных из кэша измеренный запуск
+выполнен из чистого коммита следующей командой.
+
+```bash
+export UV_CACHE_DIR="$PWD/.uv-cache" UV_OFFLINE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+uv run --locked --group train python -m imu_surface.train run configs/training/ml-02.toml
+```
+
+Команда сохраняет отдельный MLflow run и 3 008 OOF-прогнозов по тем же пяти
+development-фолдам. Статистики IMU вычисляются по каждому окну независимо.
+`StandardScaler` обучается вместе с моделью внутри фолда, а его параметры
+входят в bundle. [Схема признаков](basic-features-v1.md) ·
+[Результаты ML-02](ml-02-report.md) · [График развития моделей](model-development.svg)
