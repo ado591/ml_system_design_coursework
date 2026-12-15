@@ -21,3 +21,37 @@ jobs:
         run: make sync
       - name: Run lint, tests and synthetic MLflow training smoke
         run: make check
+
+  serving-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Install uv and serving dependencies
+        run: |
+          python -m pip install uv==0.11.3
+          uv sync --locked --no-default-groups --group serve
+      - name: Generate the synthetic bundle and run container smoke
+        run: |
+          uv run --locked --no-default-groups --group serve python tests/serving_fixture.py artifacts/serving-ci > /tmp/serving-ci.env
+          printf '%s\n' 'IMU_ARTIFACT_HOST_DIR=./artifacts/serving-ci' >> /tmp/serving-ci.env
+          docker compose --env-file /tmp/serving-ci.env up --build -d --wait --wait-timeout 60
+          set -a
+          . /tmp/serving-ci.env
+          set +a
+          uv run --locked --no-default-groups --group serve python scripts/smoke_serving.py --artifact artifacts/serving-ci
+      - name: Smoke with a modified payload
+        run: |
+          printf 'changed' >> artifacts/serving-ci/model/payload
+          docker compose --env-file /tmp/serving-ci.env up -d --force-recreate
+          curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 2 -fsS http://127.0.0.1:8000/health
+          uv run --locked --no-default-groups --group serve python scripts/smoke_serving.py --not-ready
+      - name: Compose logs and teardown
+        if: always()
+        run: |
+          if [ -f /tmp/serving-ci.env ]; then
+            docker compose --env-file /tmp/serving-ci.env logs
+            docker compose --env-file /tmp/serving-ci.env down
+          fi

@@ -11,8 +11,8 @@
 | Принятие решения контроллером | [model-and-decision.md](model-and-decision.md) | ARC-01 |
 | Модельная подсистема и альтернативы | [model-subsystem.md](model-subsystem.md) | ARC-03 |
 | Training Pipeline | [training-pipeline.md](training-pipeline.md) | ML-00 |
-| Развертывание | `deployment.md` | SVC-01 |
-| Последовательность критического запроса | `inference-sequence.md` | SVC-01 |
+| Развертывание | [deployment.md](deployment.md) | SVC-01 |
+| Последовательность критического запроса | [inference-sequence.md](inference-sequence.md) | SVC-01 |
 | Мониторинг и обратная связь | `monitoring.md` | OPS-02 |
 
 Подпишите границы, внешних участников, зоны ответственности, направление связей, содержимое
